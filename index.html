@@ -144,6 +144,23 @@ body:has(.stage.wide) nav .nw{display:none}
 .sheet input[type=text]{width:100%;font-size:16px;padding:12px;border-radius:10px;border:2px solid var(--edge);background:var(--bg);color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--deep);color:#fff8e1;border:2px solid #b2976a;padding:10px 18px;border-radius:12px;z-index:40;opacity:0;transition:opacity .25s;pointer-events:none;max-width:calc(100% - 28px);text-align:center}
 .toast.show{opacity:1}
+.stage.wide #livewin{right:64px;bottom:10px;top:auto;width:296px;max-height:46%}
+#livewin .wh h2{background:#5a3f9c}
+.lv{display:grid;grid-template-columns:34px 1fr;gap:4px 10px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+.lv:first-child{border-top:0}
+.lv .ap{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font:500 15px/1 Mitr;color:#fff;grid-row:span 2}
+.lv b{font:500 14px/1.35 Mitr}.lv small{color:var(--mute);font-size:12.5px;line-height:1.4}
+.lv .pb{grid-column:2;height:6px;border-radius:9px;background:var(--line);overflow:hidden}.lv .pb i{display:block;height:100%;background:linear-gradient(90deg,#8b6cf0,#4fd0c0);border-radius:9px;transition:width .6s}
+.lv.run .pb i.ind{width:40%;animation:lvslide 1.4s linear infinite}@keyframes lvslide{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+.lv.done{opacity:.8}.lv.err .ap{outline:2px solid #e4523b}
+.lvempty{color:var(--mute);font-size:13px;margin:6px 0 0}
+.lbub{position:absolute;transform:translate(-50%,-100%) scale(var(--iz,1));transform-origin:50% 100%;background:#1f1840ee;color:#fff8e1;border:2px solid #b7a6ff;border-radius:10px;padding:3px 9px 5px;font:500 11.5px/1.4 Mitr,sans-serif;white-space:nowrap;max-width:240px;pointer-events:none;box-shadow:0 0 14px #8b6cf088}
+.lbub em{font-style:normal;display:inline-block;border-radius:5px;padding:0 5px;margin-right:5px;color:#fff}
+.lbub .pb{height:4px;border-radius:4px;background:#ffffff33;margin-top:3px;overflow:hidden}.lbub .pb i{display:block;height:100%;background:#7cffc0}
+.lbub:after{content:'';position:absolute;left:50%;bottom:-7px;margin-left:-5px;border:5px solid transparent;border-top-color:#b7a6ff}
+.fw{position:absolute;pointer-events:none;transform:translate(-50%,-50%)}
+.vp.xfar .lbub{display:none}
+@media (prefers-reduced-motion:reduce){.lv.run .pb i.ind{animation:none;width:100%;opacity:.5}}
 a.btn{text-decoration:none;display:inline-flex;align-items:center}
 </style>
 </head>
@@ -171,6 +188,10 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
     <div class="bar"><div id="mbar" style="width:0"></div></div>
     <p class="note" id="mdate" style="margin:0"></p>
     <ul class="mis" id="mlist"></ul>
+  </div>
+  <div class="win" id="livewin">
+    <div class="wh"><h2>งานสดของน้อง AI</h2><b id="lvcount">0</b><button data-min aria-label="ย่อหรือขยายหน้าต่างงานสด">–</button></div>
+    <div id="lvlist" aria-live="polite"></div>
   </div>
 </section>
 <p class="note hint">ลากเพื่อเลื่อนดูแผนที่ · กด + − เพื่อซูม · กดป้ายห้องเพื่อดูหน้าที่และผู้ช่วย AI · กดตัวคนหรือชื่อในหน้าต่างทีมเพื่อดูแผนงานวันนี้</p>
@@ -341,6 +362,7 @@ function human(m, x, y, blink, pose){
 }
 function poseFX(pose, x, y, sh, id){
   const t = tick + (id ? id.length * 3 : 0), SK = '#ffd9b8';
+  if (pose === 'cast'){ P(x + 11, y + 8, 3, 1, '#6b4a2e'); for (let k = 0; k < 4; k++){ const q = (t * 2 + k * 3) % 12; P(x + 14 + q, y + 7 - (q >> 1) + (k & 1), 1, 1, ['#ffffff', '#b7a6ff', '#fff3b0', '#7cffc0'][k]); } return; }
   const plate = () => { P(x + 2, y + 11, 8, 1, '#ffffff'); P(x + 3, y + 10, 2, 1, '#c0562f'); P(x + 6, y + 10, 2, 1, '#55c58a'); P(x + 8, y + 10, 1, 1, '#f2c14e'); };
   const bubble = () => { if (t % 6 < 3){ P(x + 11, y - 1, 9, 6, '#ffffff'); O(x + 11, y - 1, 9, 6, K); P(x + 13, y + 2, 1, 1, K); P(x + 15, y + 2, 1, 1, K); P(x + 17, y + 2, 1, 1, K); P(x + 11, y + 5, 2, 1, '#ffffff'); P(x + 10, y + 5, 1, 1, K); } };
   const armUp = (side, hi) => { const ax = side ? x + 10 : x + 1; P(ax, y + hi, 1, 9 - hi, sh); P(ax, y + hi - 1, 1, 1, SK); };
@@ -578,6 +600,9 @@ const shift = id => { const di = RM[id][0] - OLD[id][0], dj = RM[id][1] - OLD[id
 const unshift = () => { SX = SY = 0; };
 const R = (id, d, fn) => S(d + RM[id][0] - OLD[id][0] + RM[id][1] - OLD[id][1], () => { shift(id); fn(); unshift(); });
 const PLZ = [18, 17.5];
+const APPS = {trello: {n: 'Trello', c: '#2f7fd6', g: 'T'}, sheets: {n: 'Google Sheet', c: '#1f9d55', g: '▦'}, web: {n: 'ค้นเว็บ / หาเรฟ', c: '#8b5cf6', g: '◎'}, teams: {n: 'Teams', c: '#5b5fc7', g: 'T'}};
+const PORTAL = {web: [22.7, 14.4], trello: [24.2, 14.2], sheets: [25.6, 14.3], teams: [23.4, 15.9]};
+const LIVE = {list: [], byAgent: {}, seen: {}, busy: {}}; let OVC = 0;
 const GOAL = {qc:[7.4,7.4], web:[19.5,4.7], ad:[30,11.7], brief:[33,23.7], ref:[7.7,14.5], photo:[5.7,26.5], retouch:[18.7,33.5], cafe:[25.6,26.6]};
 const SEG = [[[18.25, 20], [18.25, 37.7]], [[18.25, 40.8], [18.25, 47]]];
 const CT = [20.2, 32.3, 7.8, 4.6], CZ = 2;
@@ -891,6 +916,8 @@ function buildWorld(){
     box(12.5, 22.9, .4, 1.5, 0, 4, '#d9a868', '#8a5a34', '#7a4f2c'); box(13.4, 24.6, 1.5, .4, 0, 4, '#d9a868', '#8a5a34', '#7a4f2c'); });
   DYN.push(t => { P(fp[0] - 2, fp[1] - 6 - (t & 1), 4, 5, '#ff9a3c'); P(fp[0] - 1, fp[1] - 8 - (t % 3), 2, 5, '#ffd95a'); P(fp[0] + (t & 1 ? 2 : -3), fp[1] - 4, 1, 2, '#ff9a3c'); for (let k = 0; k < 3; k++) P(fp[0] + ((t + k) % 3) - 1, fp[1] - 13 - ((t * 2 + k * 5) % 14), 1, 1, 'rgba(255,255,255,.55)'); });
   S(65.5, () => treehouse(35, 28.5));
+  for (const ap in PORTAL){ const [pi, pj] = PORTAL[ap]; S(pi + pj, () => portalFrame(ap)); }
+  DYN.push(t => { for (const ap in PORTAL) portalFX(ap, t); });
   const ORB = [[28.9, 32.3], [32.4, 32.3], [28.9, 36.1], [32.4, 36.1]];
   ORB.forEach(([i, j]) => S(i + j + .2, () => { const p = iso(i, j).map(Math.round); P(p[0] - 1, p[1] - 44, 2, 44, '#5d586e'); P(p[0] - 1, p[1] - 44, 1, 44, '#8a849c'); P(p[0] - 3, p[1] - 2, 6, 2, '#5d586e'); }));
   DYN.push(t => ORB.forEach(([i, j], k) => { const p = iso(i, j).map(Math.round), y = p[1] - 50 + ((t + k * 2) % 8 < 4 ? 0 : -1); ell(p[0], y, 7, 6, 'rgba(255,220,120,.18)'); ell(p[0], y, 4, 4, '#ffd95a'); ell(p[0] - 1, y - 1, 2, 2, '#fff7d0'); if ((t + k) % 5 === 0) P(p[0] + 5, y - 6, 1, 1, '#ffffff'); }));
@@ -995,6 +1022,7 @@ function slotsOf(id){
 }
 function whereNowA(a){
   const id = 'ag:' + a.en, t = nowMin();
+  const J = LIVE.byAgent[a.en]; if (J){ const A = APPS[J.app] || APPS.web; return {room: 'portal_' + (APPS[J.app] ? J.app : 'web'), act: 'live', ic: '', pose: 'cast', why: `${A.n} · ${J.title || 'กำลังทำงาน'}`}; }
   if (a.room === 'cafe' && t >= 720 && t < 780){ const A = ACT.serve; return {room: 'canteen', act: 'serve', ic: A.ic, pose: A.pose, why: 'พักกลางวัน · ' + A.t}; }
   const b = slotsOf(id).find(x => t >= x.a && t < x.a + x.d);
   if (b && b.act !== 'work'){ const A = ACT[b.act]; return {room: A.loc, act: b.act, ic: A.ic, pose: A.pose, run: A.run, why: `${A.t} ${fm(b.a)}–${fm(Math.min(1440, b.a + b.d))}`}; }
@@ -1031,6 +1059,7 @@ Object.assign(LSPOT, {
   shade: [[38.7, 21.8], [40.3, 21.9], [38.1, 20.9]], field: [[29.6, 33.2], [31.4, 33.6], [30.2, 35.2], [31.8, 35.4]]
 });
 LSPOT.canteen.serve = [CS(3.4, .08)];
+for (const ap in PORTAL){ const [pi, pj] = PORTAL[ap]; LSPOT['portal_' + ap] = [[pi - .2, pj + .9], [pi - .95, pj + .75], [pi + .35, pj + 1.5]]; }
 const RING = (() => { const out = []; for (let k = 0; k < 12; k++){ const a = k / 12 * 6.2832, u = .5 + 3.9 * Math.cos(a), v = 35.5 + 4.1 * Math.sin(a); out.push([(u + v) / 2, (v - u) / 2]); } return out; })();
 const ROUTE = {qc: [GOAL.qc], web: [GOAL.web], ad: [GOAL.ad], brief: [[29.5, 22.6], GOAL.brief], ref: [GOAL.ref], photo: [GOAL.photo], retouch: [GOAL.retouch], cafe: [GOAL.cafe],
   canteen: [[18.25, 22.5], [18.25, 35.1], [19.9, 35.2]], river: [[18.25, 22.5], [18.25, 36.95]], tree: [[30.6, 25.2], [37.15, 29.0, 0], [36.6, 28.95, 30]], garden: [], bench: [], lawn: [], camp: [[15.8, 22.4]],
@@ -1096,7 +1125,7 @@ function walkStep(){
     while (left > 0 && f.path.length){ const [px, py] = f.path[0], dx = px - f.x, dy = py - f.y, d = Math.hypot(dx, dy); if (d <= left){ f.x = px; f.y = py; f.path.shift(); left -= d; } else { f.x += dx / d * left; f.y += dy / d * left; left = 0; } }
     f.step = (f.step || 0) + 1; if (f.path.length) moving++; else f.path = null;
   });
-  syncFig(); frame();
+  syncFig(); frame(); if (moving && (++OVC % 10 === 0)) overlay();
   if (!moving){ clearInterval(walkT); walkT = 0; Object.values(FM).forEach(f => { f.x = Math.round(f.x); f.y = Math.round(f.y); }); overlay(); }
 }
 
@@ -1139,7 +1168,56 @@ function overlay(){
   FIG.filter(f => f.m && !f.path).forEach(f => { const st = ST[stOf(f.m.id)]; h += `<button class="who" data-m="${f.m.id}" style="left:${f.x - 10}px;top:${f.y - 20}px;--s:${st.c}" aria-label="${esc(f.m.nick)} ${esc(st.t)}"><span class="ntag"><i></i>${esc(f.m.nick)}</span></button>`; });
   { const a = iso(CT[0] + 3.9, CT[1], CZ + 46), r = ROOMS.find(q => q.id === 'canteen'); h += `<button class="rtag" data-room="canteen" style="left:${a[0]}px;top:${a[1]}px;--c:${r.c}"><i></i>${esc(r.name)}</button>`; }
   { const a = iso(13.3, 18.3, 30); h += `<a class="rtag" href="https://padlet.com/itsarab/padlet-s025ufydt8jbx3q1ontv" target="_blank" rel="noopener" style="left:${a[0]}px;top:${a[1]}px;--c:#ffd95a;text-decoration:none"><i></i>💡 กระดานไอเดีย</a>`; }
+  FIG.filter(f => f.a && !f.path && LIVE.byAgent[f.a.en]).forEach((f, k) => { const J = LIVE.byAgent[f.a.en], A = APPS[J.app] || APPS.web, pr = typeof J.progress === 'number' ? Math.max(0, Math.min(1, J.progress)) : null;
+    h += `<div class="lbub" style="left:${f.x}px;top:${f.y - 40 - (k % 2) * 24}px"><em style="background:${A.c}">${esc(A.n)}</em>${esc(J.title || 'กำลังทำงาน')}${pr !== null ? `<div class="pb"><i style="width:${(pr * 100).toFixed(0)}%"></i></div>` : ''}</div>`; });
   ov.innerHTML = h;
+}
+function portalFrame(ap){
+  const [pi, pj] = PORTAL[ap], p = iso(pi, pj).map(Math.round), x = p[0], y = p[1], A = APPS[ap];
+  ell(x, y + 1, 15, 5, 'rgba(0,0,0,.22)'); P(x - 12, y - 3, 24, 4, '#8a849c'); P(x - 12, y - 3, 24, 1, '#c4bed2'); P(x - 10, y + 1, 20, 2, '#5d586e');
+  for (let a = 0; a < 40; a++){ const q = a / 40 * Math.PI, cx = Math.round(x + Math.cos(q) * 12), cy = Math.round(y - 22 - Math.sin(q) * 20); P(cx - 2, cy - 2, 4, 4, '#a6a0b6'); }
+  P(x - 14, y - 24, 4, 22, '#a6a0b6'); P(x + 10, y - 24, 4, 22, '#8a849c'); P(x - 14, y - 24, 1, 22, '#e2dcec');
+  P(x - 3, y - 45, 6, 5, A.c); P(x - 2, y - 44, 4, 3, tone(A.c, 1.4));
+}
+function portalFX(ap, t){
+  const [pi, pj] = PORTAL[ap], p = iso(pi, pj).map(Math.round), x = p[0], y = p[1], A = APPS[ap], on = LIVE.busy[ap];
+  const c1 = on ? A.c : '#3a3346', c2 = on ? tone(A.c, 1.5) : '#4f4866';
+  for (let r = 0; r < 9; r++){ const w = 20 - r * 2, h = 36 - r * 3.4; ell(x, y - 21, w / 2, h / 2, r % 2 ? c1 : c2); }
+  if (on){ for (let k = 0; k < 6; k++){ const a = t * .5 + k * 1.05, rr = 5 + (k % 3) * 3; P(Math.round(x + Math.cos(a) * rr), Math.round(y - 21 + Math.sin(a) * rr * 1.6), 2, 2, '#ffffff'); }
+    if (A.g === '▦'){ P(x - 5, y - 27, 10, 12, '#ffffff'); for (let k = 0; k < 3; k++) P(x - 5, y - 24 + k * 3, 10, 1, A.c); P(x - 1, y - 27, 1, 12, A.c); }
+    else if (A.g === '◎'){ ell(x, y - 21, 6, 6, '#ffffff'); ell(x, y - 21, 4, 6, A.c); P(x - 6, y - 21, 12, 1, '#ffffff'); P(x, y - 27, 1, 12, '#ffffff'); }
+    else if (ap === 'trello'){ P(x - 6, y - 28, 12, 13, '#ffffff'); P(x - 4, y - 26, 3, 9, A.c); P(x + 1, y - 26, 3, 5, A.c); }
+    else { P(x - 6, y - 28, 12, 13, '#ffffff'); P(x - 4, y - 26, 8, 2, A.c); P(x - 1, y - 26, 2, 9, A.c); }
+    if (t % 4 < 2) for (let k = 0; k < 4; k++) P(x - 10 + k * 7, y - 46 - (t + k * 3) % 8, 1, 1, '#fff3b0'); }
+}
+const agByName = n => AGENTS.find(a => a.n === n || a.en === n || a.en.toLowerCase() === String(n).toLowerCase());
+const ago = iso => { const d = (Date.now() - Date.parse(iso)) / 60000; if (!(d >= 0)) return ''; return d < 1 ? 'เมื่อกี้' : d < 60 ? `${d | 0} นาทีที่แล้ว` : d < 1440 ? `${d / 60 | 0} ชม.ที่แล้ว` : new Date(iso).toLocaleDateString('th-TH', {day: 'numeric', month: 'short'}); };
+function setLive(list){
+  const fresh = d => d.status === 'working' && Date.now() - Date.parse(d.ts || 0) < 3 * 3600e3;
+  LIVE.list = list.filter(d => d && d.agent).sort((a, b) => String(b.ts).localeCompare(String(a.ts)));
+  const by = {}, busy = {}; LIVE.list.filter(fresh).forEach(d => { const a = agByName(d.agent); if (a && !by[a.en]){ by[a.en] = d; busy[APPS[d.app] ? d.app : 'web'] = 1; } });
+  const before = LIVE.seen; LIVE.seen = {}; LIVE.list.forEach(d => { LIVE.seen[d.id] = d.status; });
+  const first = !LIVE.init; LIVE.init = 1;
+  LIVE.list.forEach(d => { if (d.status === 'done' && (first ? Date.now() - Date.parse(d.ended || d.ts || 0) < 120e3 : before[d.id] !== 'done')) celebrate(d); });
+  LIVE.byAgent = by; LIVE.busy = busy; renderLive(); if (typeof layout === 'function') layout(true);
+}
+function renderLive(){
+  const L = $('lvlist'); if (!L) return; const run = LIVE.list.filter(d => d.status === 'working'), rest = LIVE.list.filter(d => d.status !== 'working').slice(0, 6);
+  $('lvcount').textContent = run.length ? `${run.length} งาน` : 'ว่าง';
+  const row = d => { const A = APPS[d.app] || APPS.web, a = agByName(d.agent), pr = typeof d.progress === 'number' ? Math.max(0, Math.min(1, d.progress)) : null, st = d.status === 'working' ? 'run' : d.status === 'error' ? 'err' : 'done';
+    return `<div class="lv ${st}"><span class="ap" style="background:${A.c}" aria-hidden="true">${A.g}</span><b>${esc(a ? a.n : d.agent)} · ${esc(d.title || '')}</b>` +
+      `<small>${esc(A.n)} · ${st === 'run' ? 'กำลังทำ' : st === 'err' ? 'ติดปัญหา' : 'เสร็จแล้ว'}${d.result ? ' · ' + esc(d.result) : d.detail ? ' · ' + esc(d.detail) : ''} · ${ago(st === 'run' ? d.ts : d.ended || d.ts)}</small>` +
+      (st === 'run' ? `<div class="pb"><i class="${pr === null ? 'ind' : ''}" style="${pr === null ? '' : `width:${(pr * 100).toFixed(0)}%`}"></i></div>` : '') + `</div>`; };
+  L.innerHTML = run.length || rest.length ? [...run, ...rest].map(row).join('') : '<p class="lvempty">ตอนนี้ยังไม่มีงานในโปรแกรมอื่น เมื่อน้อง AI เข้าไปทำงานใน Trello, Google Sheet, Teams หรือออกไปหาเรฟ จะเห็นที่นี่และเห็นน้องเดินไปที่ประตูมิติบนลาน</p>';
+}
+function celebrate(d){
+  const a = agByName(d.agent), A = APPS[d.app] || APPS.web; toast(`🎉 ${a ? a.n : d.agent} ${d.result || d.title || 'ทำงานเสร็จแล้ว'}`);
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const [pi, pj] = PORTAL[APPS[d.app] ? d.app : 'web'], p = iso(pi, pj, 60), c = document.createElement('canvas'); c.width = 240; c.height = 240; c.className = 'fw'; c.style.left = p[0] + 'px'; c.style.top = p[1] + 'px'; $('world').appendChild(c);
+  const x = c.getContext('2d'), cols = ['#ffd95a', '#ff8ad0', '#7cffc0', '#8eeaf0', '#b7a6ff', A.c], parts = [];
+  [[120, 110], [80, 80], [165, 90]].forEach(([bx, by], k) => setTimeout(() => { for (let q = 0; q < 34; q++){ const an = q / 34 * 6.283, sp = 1.4 + Math.random() * 1.8; parts.push({x: bx, y: by, vx: Math.cos(an) * sp, vy: Math.sin(an) * sp, l: 1, c: cols[(q + k) % cols.length]}); } }, k * 380));
+  const t0 = performance.now(); (function step(now){ x.clearRect(0, 0, 240, 240); parts.forEach(o => { o.x += o.vx; o.y += o.vy; o.vy += .045; o.vx *= .985; o.l -= .014; if (o.l > 0){ x.globalAlpha = o.l; x.fillStyle = o.c; x.fillRect(Math.round(o.x), Math.round(o.y), 3, 3); } });
+    if (now - t0 < 3200) requestAnimationFrame(step); else c.remove(); })(t0);
 }
 function initWorld(){
   skyD = mk(); g = skyD.getContext('2d'); sky(false); rays(skyD, 'source-over'); skyN = mk(); g = skyN.getContext('2d'); sky(true);
@@ -1302,7 +1380,9 @@ const spy = new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){
 
 let wasWide = null;
 const fit = () => { const w = stage.clientWidth >= 1000; stage.classList.toggle('wide', w); if (w !== wasWide){ wasWide = w; homeView(); } else applyView(); };
-initWorld(); fit(); renderAll();
+initWorld(); fit(); renderAll(); renderLive();
+const pullLive = () => fetch('data/live.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : []).then(j => setLive((Array.isArray(j) ? j : j.jobs || []).map((d, k) => ({id: d.id || String(k), ...d})))).catch(() => {});
+pullLive(); setInterval(pullLive, 30000);
 if (vp.clientWidth < 700 && !matchMedia('(prefers-reduced-motion:reduce)').matches){
   let tm = 0; const stop = () => { clearTimeout(tm); world.style.transition = ''; vp.removeEventListener('pointerdown', stop); };
   setZoom(zFit()); vp.addEventListener('pointerdown', stop);
