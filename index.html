@@ -1284,7 +1284,7 @@ function pill(id){ const s = ST[stOf(id)]; return `<span class="pill" style="--s
 function renderTeam(){
   const counts = {}; MEMBERS.forEach(m=>{const k=stOf(m.id);counts[k]=(counts[k]||0)+1});
   $('summary').innerHTML = Object.keys(ST).filter(k=>counts[k]).map(k=>`<span class="pill" style="--s:${ST[k].c}">${esc(ST[k].t)} ${counts[k]}</span>`).join('');
-  $('teamList').innerHTML = MEMBERS.map(m=>{ const t = (STATE.status[m.id]||{}).task, w = WHERE[m.id] || {}; return `<button class="trow" data-m="${m.id}"><img class="px" src="${mURL(m)}" alt=""><b>${esc(m.nick)}</b>${pill(m.id)}<small>${w.ic ? esc(w.ic + ' ' + w.why) : esc(t || m.brand)}</small></button>`; }).join('');
+  $('teamList').innerHTML = MEMBERS.map(m=>{ const t = (STATE.status[m.id]||{}).task, w = WHERE[m.id] || {}; return `<button class="trow" data-m="${m.id}"><img class="px" src="${mURL(m)}" alt=""><b>${esc(m.nick)}</b>${pill(m.id)}<small>${esc(t || m.brand)}</small></button>`; }).join('');
 }
 function renderAgents(){
   $('agentGrid').innerHTML = AGENTS.map(a=>{const r=ROOMS.find(x=>x.id===a.room);return `<div class="card ag"><img class="px" src="${aURL(a)}" alt=""><div><h3>${esc(a.n)} <small style="font:400 13px 'IBM Plex Sans Thai';color:var(--mute)">${esc(a.en)}</small></h3><p>${esc(a.does)}</p><button class="btn ghost" data-room="${r.id}" style="padding:4px 12px;min-height:36px;font-size:13px">${esc(r.name)}</button></div></div>`}).join('');
