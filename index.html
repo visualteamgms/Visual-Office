@@ -292,7 +292,8 @@ const AGENTS = [
   {n:'น้องโมชั่น', en:'Motion Maker', room:'ad', c:'#7b6cd9', does:'ทำสตอรี่บอร์ดและภาพเคลื่อนไหวสั้นจากภาพสินค้า', p:'ทำสตอรี่บอร์ดวิดีโอ 10 วินาทีของคีย์บอร์ดรุ่น ____'},
   {n:'Recheck', en:'QC Inspector', room:'qc', c:'#ffcf5a', does:'ตรวจภาพ Visual ที่น้อง ๆ ส่งในกลุ่ม Teams Recheck_Visual ทุกชั่วโมง หาคำผิดไทย/อังกฤษ ชื่อรุ่นไม่ตรง ตัวเลขสเปกขัดกัน แล้ววงจุดผิดตอบกลับ', p:'ตรวจงานรุ่น ____ ว่าชื่อไฟล์ ZIP และชื่อรุ่นใน VISUAL กับ GMS ตรงกัน'},
   {n:'น้องซิงก์', en:'Trello Sync', room:'qc', c:'#4cc38a', does:'ย้ายการ์ดที่ DONE ไป Final ทั้ง 2 บอร์ด (ให้คนกดยืนยันก่อนย้าย)', p:'หาการ์ดที่คอมเมนต์ DONE แล้ว และเตรียมย้ายไป Final ทั้ง 2 บอร์ด'},
-  {n:'น้องรีพอร์ต', en:'KPI Reporter', room:'qc', c:'#3a8ee6', does:'ทำ Report จำนวนงานรายเดือนตัดรอบวันที่ 25 และเช็ค KPI เทียบเกณฑ์ 0.80', p:'ทำ Report งานวิชวลเดือนนี้ จากชีต KPI'}
+  {n:'น้องรีพอร์ต', en:'KPI Reporter', room:'qc', c:'#3a8ee6', does:'ทำ Report จำนวนงานรายเดือนตัดรอบวันที่ 25 และเช็ค KPI เทียบเกณฑ์ 0.80', p:'ทำ Report งานวิชวลเดือนนี้ จากชีต KPI'},
+  {n:'น้องอนาไลซ์', en:'Web Analyzer', room:'ref', c:'#5aa0ff', does:'วิเคราะห์หน้าเว็บ EGA · NUBWO · SARU เทียบคู่แข่งและเว็บต้นแบบ (Apple, Xiaomi, Razer, Keychron, NuPhy, Lamzu) สำหรับโปรเจกต์เปลี่ยนหน้าเว็บต้นปี 2027 · อัปเดตทุกวันที่ 5', p:'วิเคราะห์หน้าสินค้ารุ่น ____ ของเราเทียบคู่แข่ง 3 แบรนด์ พร้อมภาพ'}
 ];
 
 const MISSIONS = [
@@ -417,7 +418,8 @@ const KIT = {
   'Motion Maker': {hat:'wizard', hc:'#7b6cd9', hb:'#4d3fa8', body:'robe', c:'#7b6cd9', hair:'#d9d0f0', item:'wand'},
   'QC Inspector': {hat:'knight', hc:'#c9d3d8', hb:'#8f9ca3', body:'armor', c:'#ffcf5a', hair:'#3a2a20', item:'shield', sk:1},
   'Trello Sync': {hat:'feather', hc:'#4cc38a', hb:'#2f8f62', body:'tunic', c:'#4cc38a', hair:'#5a3a22', item:'bag'},
-  'KPI Reporter': {hat:'top', hc:'#27457a', hb:'#ffd95a', body:'tunic', c:'#3a8ee6', hair:'#d8d8d8', glasses:1, item:'chart', sk:1}
+  'KPI Reporter': {hat:'top', hc:'#27457a', hb:'#ffd95a', body:'tunic', c:'#3a8ee6', hair:'#d8d8d8', glasses:1, item:'chart', sk:1},
+  'Web Analyzer': {hat:'wizard', hc:'#5aa0ff', body:'robe', c:'#5aa0ff', hair:'#2b1d16', glasses:1, item:'orb', sk:1}
 };
 const SKIN = ['#ffd9b8', '#f3c7a0', '#d9a37a'];
 function npc(a, x, y, blink){
