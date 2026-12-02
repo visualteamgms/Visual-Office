@@ -207,6 +207,20 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .owlfly{position:absolute;top:2px;left:-30px;font-size:22px;animation:owlfly 1.6s ease-in-out forwards;pointer-events:none}
 @keyframes owlfly{0%{transform:translate(0,10px) rotate(-8deg)}50%{transform:translate(140px,-6px) rotate(6deg)}100%{transform:translate(300px,6px) rotate(-4deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){.owlfly{display:none}}
+.cc.ordbtn{cursor:pointer;text-align:left;font:inherit;background:linear-gradient(160deg,#f3dc9a,#c99a3a);border-color:#fff3b0;color:#3b2508;box-shadow:0 3px 0 #7a5418}
+.cc.ordbtn::before{display:none}
+.cc.ordbtn b{color:#3b2508;text-shadow:none;font-size:20px}.cc.ordbtn span{color:#3b2508}.cc.ordbtn small{color:#5a3a10}
+.cc.ordbtn:hover{filter:brightness(1.06)}
+.stage.wide .crystal{width:min(700px,calc(100% - 400px))}
+.sheet textarea{width:100%;font:16px 'IBM Plex Sans Thai',sans-serif;padding:10px;border-radius:10px;border:2px solid var(--edge);background:var(--bg);color:var(--ink);margin:6px 0;box-sizing:border-box}
+.ordag button{font-size:13px;padding:6px 10px !important;min-height:38px !important}
+.ourg{display:flex;gap:8px;align-items:center;font-size:14px}.ourg input{width:20px;height:20px}
+.ord{display:grid;grid-template-columns:12px 1fr;gap:8px;padding:8px 0;border-top:1px dashed var(--line);font-size:14px}
+.ord .oa{width:10px;height:10px;border-radius:50%;background:var(--c);margin-top:6px}
+.ord small{display:block;color:var(--mute);font-size:12px}.ord p{margin:2px 0}.ores{background:var(--row);border-radius:8px;padding:4px 8px}
+.osmall{min-height:32px !important;padding:2px 10px !important;font-size:12px;margin-top:4px}
+.obadge{transform:translate(-50%,-100%) scale(var(--iz,1));font-size:14px;filter:drop-shadow(0 1px 0 #000a);pointer-events:none;animation:obob 1.6s ease-in-out infinite}
+@keyframes obob{50%{margin-top:-3px}}
 </style>
 </head>
 <body>
@@ -1458,6 +1472,8 @@ if (vp.clientWidth < 700 && !matchMedia('(prefers-reduced-motion:reduce)').match
 $('logo').src = sprURL('logo', 13, 13, () => { P(0, 0, 13, 13, '#2f9c68'); spr(LEAF, 2, 1, {g: '#c9f5dc', G: '#eafff5', d: K}); });
 const rz = new ResizeObserver(fit); rz.observe(stage);
 /* ================= AI Office v2 (ทดลอง) — กระดานคริสตัล · กระจกสื่อสาร · แผนที่ปราสาท ================= */
+const ORD = {list: [], user: null, me: null, names: {}, seen: {}, init: 0};
+const DB = () => (typeof db !== 'undefined' ? db : null);
 const V2 = {feed: [], seen: {}, sentKey: '', room: 'home', init: 0, demo: false};
 const bkkDay = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('en-CA', {timeZone: 'Asia/Bangkok'}); };
 const hhmm = ms => new Date(ms).toLocaleTimeString('th-TH', {timeZone: 'Asia/Bangkok', hour: '2-digit', minute: '2-digit'});
@@ -1484,7 +1500,8 @@ function crystalVals(){
 function renderCrystal(){
   const el = $('crystal'); if (!el) return;
   const vals = crystalVals();
-  if (!el.children.length) el.innerHTML = vals.map(v => `<div class="cc" data-k="${v.k}"><b>0</b><span></span><small></small></div>`).join('');
+  if (!el.children.length) el.innerHTML = vals.map(v => `<div class="cc" data-k="${v.k}"><b>0</b><span></span><small></small></div>`).join('') + `<button class="cc ordbtn" data-ordopen><b>📜</b><span>ม้วนคำสั่ง</span><small id="ordwait">สั่งงานน้อง AI</small></button>`;
+  { const w = ORD.list.filter(o => o.status === 'queued').length, el2 = $('ordwait'); if (el2) el2.textContent = w ? `รอในคิว ${w} ม้วน` : 'สั่งงานน้อง AI'; }
   vals.forEach(v => {
     const c = el.querySelector(`[data-k="${v.k}"]`), b = c.querySelector('b'), from = +b.dataset.v || 0, to = v.n;
     c.querySelector('span').textContent = v.t; c.querySelector('small').textContent = v.s;
@@ -1614,6 +1631,72 @@ renderTabs(); renderCrystal(); feedRender();
 setInterval(() => { renderCrystal(); v2Daily(); if (V2.room !== 'home') renderRoomCard(); }, 3000);
 setTimeout(function amb(){ v2Ambient(); setTimeout(amb, 9000 + Math.random() * 8000); }, 4000);
 setTimeout(v2Ambient, 1500);
+
+/* ================= รอบ 2: ม้วนคำสั่ง (คิวคำสั่งถึงน้อง AI) ================= */
+const OST = {queued: {t: 'รอ Claude รับงาน', c: '#d9b24a'}, taking: {t: 'กำลังทำ', c: '#8b5cf6'}, need_ok: {t: 'รอหัวหน้าอนุมัติ', c: '#ff8a5c'}, done: {t: 'เสร็จแล้ว', c: '#4cc38a'}, cancel: {t: 'ยกเลิก', c: '#9a90a8'}, error: {t: 'ติดปัญหา', c: '#e4523b'}};
+let ordAgent = null;
+async function ordNames(){
+  if (!ORD.user || !ORD.user.profiles) return;
+  const ids = [...new Set(ORD.list.map(o => o.by).filter(Boolean))].filter(id => !(id in ORD.names)); if (!ids.length) return;
+  try { const ps = await ORD.user.profiles(ids); ids.forEach(id => { ORD.names[id] = (ps && ps[id] && ps[id].name) || ''; }); } catch (_){ }
+}
+const byName = id => (id && id === ORD.me ? 'คุณ' : ORD.names[id]) || 'คนในทีม';
+function ordRow(o){
+  const a = agByName(o.agent), s = OST[o.status] || OST.queued, mine = o.by && o.by === ORD.me;
+  return `<div class="ord"><span class="oa" style="--c:${a ? a.c : '#d9b24a'}" aria-hidden="true"></span><div><b>${esc(a ? a.n : String(o.agent || ''))}</b> <span class="pill" style="--s:${s.c}">${esc(s.t)}</span>${o.urgent ? ' <span class="pill" style="--s:#e4523b">ด่วน</span>' : ''}<small>${esc(byName(o.by))} · ${o.at ? ago(o.at) : ''}</small><p>${esc(String(o.text || ''))}</p>${o.result ? `<p class="ores">ผล: ${esc(String(o.result))}</p>` : ''}${mine && o.status === 'queued' ? `<button class="btn ghost osmall" data-ocancel="${esc(o.id)}">ยกเลิกคำสั่งนี้</button>` : ''}</div></div>`;
+}
+function ordSheet(){
+  if (!DB()){ openSheet(`<h2>📜 ม้วนคำสั่ง</h2><p>ส่งคำสั่งถึงน้อง AI ได้เฉพาะในหน้า AI Office บน Claude (ต้องเข้าสู่ระบบ) หน้านี้ดูได้อย่างเดียว</p>`); return; }
+  ordAgent = ordAgent || AGENTS[0].en;
+  openSheet(`<h2>📜 ม้วนคำสั่ง</h2>
+  <p class="note" style="margin-top:0">เขียนคำสั่งถึงน้อง AI แล้วม้วนนี้จะเข้าคิว Claude จะมารับงานเมื่อหัวหน้าสั่ง "รับงานในออฟฟิศ" ในแชต งานที่แก้ของจริง (Trello, Teams, ไฟล์) ต้องรอหัวหน้าอนุมัติก่อนเสมอ</p>
+  <b>ส่งถึง</b>
+  <div class="sbtns ordag" role="radiogroup" aria-label="เลือกน้อง AI">${AGENTS.map(a => `<button role="radio" data-oag="${esc(a.en)}" aria-checked="${ordAgent === a.en}" aria-pressed="${ordAgent === a.en}" style="--s:${a.c}">${esc(a.n)}</button>`).join('')}</div>
+  <label for="ordText"><b>คำสั่ง</b></label>
+  <textarea id="ordText" maxlength="300" rows="3" placeholder="${esc((AGENTS.find(a => a.en === ordAgent) || {}).p || '')}"></textarea>
+  <label class="ourg"><input type="checkbox" id="ordUrg"> งานด่วน</label>
+  <div class="sbtns"><button class="btn" data-osend>ม้วนแล้วส่งเข้าคิว</button></div>
+  <h3>คิวคำสั่งล่าสุด</h3><div id="ordList">${ORD.list.length ? ORD.list.slice(0, 15).map(ordRow).join('') : '<p class="note">ยังไม่มีคำสั่ง</p>'}</div>`);
+}
+function ordRefresh(){ const el = $('ordList'); if (el) el.innerHTML = ORD.list.length ? ORD.list.slice(0, 15).map(ordRow).join('') : '<p class="note">ยังไม่มีคำสั่ง</p>'; renderCrystal(); }
+async function ordSend(){
+  const t = ($('ordText').value || '').trim().slice(0, 300); if (!t){ toast('พิมพ์คำสั่งก่อนนะ'); $('ordText').focus(); return; }
+  const id = 'o' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const doc = {agent: ordAgent, text: t, urgent: !!$('ordUrg').checked, status: 'queued', by: ORD.me || '', at: new Date().toISOString()};
+  const btn = document.querySelector('[data-osend]'); if (btn){ btn.disabled = true; btn.textContent = 'กำลังส่ง…'; }
+  try { await DB().doc('orders/' + id).set(doc); $('ordText').value = ''; toast('📜 ส่งม้วนคำสั่งเข้าคิวแล้ว'); }
+  catch (e){ toast('ส่งไม่สำเร็จ บัญชีนี้อาจไม่มีสิทธิ์เขียน ลองให้หัวหน้าแชร์แบบแก้ไขได้'); }
+  if (btn){ btn.disabled = false; btn.textContent = 'ม้วนแล้วส่งเข้าคิว'; }
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-ordopen]')){ ordSheet(); return; }
+  const g = e.target.closest('[data-oag]'); if (g){ ordAgent = g.dataset.oag; document.querySelectorAll('[data-oag]').forEach(b => { const on = b.dataset.oag === ordAgent; b.setAttribute('aria-pressed', on); b.setAttribute('aria-checked', on); }); const ta = $('ordText'); if (ta) ta.placeholder = (AGENTS.find(a => a.en === ordAgent) || {}).p || ''; return; }
+  if (e.target.closest('[data-osend]')){ ordSend(); return; }
+  const c = e.target.closest('[data-ocancel]'); if (c && DB()){ DB().doc('orders/' + c.dataset.ocancel).update({status: 'cancel'}).then(() => toast('ยกเลิกแล้ว')).catch(() => toast('ยกเลิกไม่สำเร็จ')); }
+});
+function ordFeed(){
+  const first = !ORD.init; ORD.init = 1;
+  ORD.list.slice(0, first ? 5 : 20).slice().reverse().forEach(o => {
+    const k = o.id + ':' + o.status; if (ORD.seen[k]) return; ORD.seen[k] = 1;
+    const a = agByName(o.agent), nm = a ? a.n : String(o.agent || '');
+    const text = o.status === 'queued' ? `📜 ได้รับม้วนคำสั่งจาก ${byName(o.by)}: "${String(o.text || '').slice(0, 60)}"` : o.status === 'taking' ? '📜 รับม้วนคำสั่งแล้ว กำลังลงมือ' : o.status === 'need_ok' ? '📜 เตรียมงานเสร็จ รอหัวหน้าอนุมัติก่อนลงมือจริง' : o.status === 'done' ? `📜 ทำตามคำสั่งเสร็จแล้ว${o.result ? ' · ' + o.result : ''}` : o.status === 'cancel' ? '📜 ม้วนคำสั่งถูกยกเลิก' : '📜 ติดปัญหากับคำสั่งนี้';
+    feedAdd({who: nm, c: a ? a.c : '#d9b24a', text, real: 1, at: Date.parse(o.upd || o.at) || Date.now()}, first);
+  });
+}
+/* ป้ายม้วนกระดาษบนหัวน้อง AI ที่มีคำสั่งรอ */
+function ordBadges(){
+  const ov = $('ov'); if (!ov) return; ov.querySelectorAll('.obadge').forEach(x => x.remove());
+  const wait = {}; ORD.list.filter(o => o.status === 'queued' || o.status === 'taking').forEach(o => { const a = agByName(o.agent); if (a) wait[a.en] = (wait[a.en] || 0) + 1; });
+  FIG.filter(f => f.a && wait[f.a.en]).forEach(f => { const b = document.createElement('span'); b.className = 'obadge'; b.style.left = f.x + 'px'; b.style.top = (f.y - 44) + 'px'; b.textContent = '📜' + (wait[f.a.en] > 1 ? wait[f.a.en] : ''); b.setAttribute('aria-hidden', 'true'); ov.appendChild(b); });
+}
+setInterval(ordBadges, 1500);
+if (window.claude && claude.use){
+  claude.use('user').then(async u => { if (!u) return; ORD.user = u; try { ORD.me = await u.id(); } catch (_){ } }).catch(() => {});
+  claude.use('db').then(d => {
+    if (!d) return;
+    d.collection('orders').orderBy('at', 'desc').limit(30).onSnapshot(async q => { ORD.list = q.docs.map(x => ({id: x.id, ...(x.data() || {})})).filter(o => o.agent); await ordNames(); ordRefresh(); ordFeed(); ordBadges(); }, () => {});
+  }).catch(() => {});
+}
 
 let FORM = '';
 const setFb = () => document.querySelectorAll('#fbCard,[data-fb]').forEach(el => { if (FORM) el.href = FORM; else { el.removeAttribute('target'); el.onclick = e => { e.preventDefault(); toast('ช่องทางนี้กำลังจะเปิดเร็วๆ นี้'); }; } });
