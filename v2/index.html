@@ -237,6 +237,75 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .rcref{border-top:1px dashed var(--line);margin-top:10px;padding-top:8px}
 .rmini{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:6px 0}
 .rmini button{padding:0;border:1px solid var(--edge);border-radius:6px;overflow:hidden;background:#fff;cursor:zoom-in}.rmini img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+/* ===== castle image view ===== */
+.castle{position:absolute;inset:0;overflow:hidden;background:#070b1c;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;z-index:1}
+.castle.drag{cursor:grabbing}
+.castle:focus-visible{outline:3px solid #f0c75e;outline-offset:-3px}
+.cworld{position:absolute;left:0;top:0;width:1672px;height:941px;transform-origin:0 0;will-change:transform}
+#cimg{display:block;width:1672px;height:941px;pointer-events:none}
+.clb{position:absolute;transform:translate(-50%,-50%);min-width:238px;height:62px;display:flex;align-items:center;gap:10px;padding:0 14px 0 18px;background:#10173a;color:#f6ecd6;border:2px solid #c9a04a;border-radius:31px;box-shadow:0 0 0 2px #0b1028,0 6px 18px #000a;cursor:pointer;text-align:left}
+.clb[hidden]{display:none}
+.clb svg{width:30px;height:30px;flex:none;color:#f0c75e}
+.clb b{display:block;font:500 18px/1.2 Mitr,sans-serif;white-space:nowrap}
+.clb small{display:block;font:400 11.5px/1.25 'IBM Plex Sans Thai',sans-serif;color:#c9c2e6;white-space:nowrap}
+.clb em{margin-left:auto;font:500 13px/1 Mitr,sans-serif;font-style:normal;background:#f0c75e;color:#10173a;border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;padding:0 6px}
+.clb em:empty{display:none}
+.clb:hover,.clb:focus-visible,.clb.on{background:#1c2760;border-color:#ffe08a;outline:none;box-shadow:0 0 0 2px #0b1028,0 0 22px #f0c75e99}
+.clb.soft{min-width:0;height:44px;border-radius:22px;padding:0 12px}.clb.soft b{font-size:14px}.clb.soft small{display:none}.clb.soft svg{width:20px;height:20px}
+.cav{position:absolute;transform:translate(-50%,0);display:flex;gap:2px;pointer-events:none}
+.cav button{pointer-events:auto;background:#0b1028d9;border:1px solid #c9a04a99;border-radius:6px;padding:2px 2px 0;cursor:pointer}
+.cav button:hover,.cav button:focus-visible{border-color:#ffe08a;outline:none;background:#1c2760}
+.cav img{display:block;width:18px;height:30px;image-rendering:pixelated}
+.cav span{font:500 11px/30px Mitr,sans-serif;color:#f6ecd6;background:#0b1028d9;border-radius:6px;padding:0 5px}
+.stage:not(.cm) .castle,.stage:not(.cm) .ctabs,.stage:not(.cm) #projwin,.stage:not(.cm) #croom{display:none}
+.stage.cm{--paper:#121a3af0;--ink:#f3e9d0;--mute:#b9b2d6;--line:#2c3563;--edge:#c9a04a;--row:#1c2650;--bg:#0c1126;color:var(--ink)}
+.stage.cm .vp{visibility:hidden}
+.stage.cm .rtabs,.stage.cm #roomcard,.stage.cm #tod{display:none}
+.stage.cm .win{color:var(--ink)}
+.stage.cm .win button{color:inherit}
+.stage.cm .wh h2{background:none;color:#f0c75e;padding:3px 0}
+.stage.cm .strip h1 small,.stage.cm .strip.res,.stage.cm .strip.idea{display:none}
+.stage.cm[data-ctab=rep] .strip.res{display:flex}
+.stage.cm #demoTag{font-size:0;padding:8px 12px}.stage.cm #demoTag::after{content:"ข้อมูลตัวอย่าง";font:500 12px/1 Mitr,sans-serif}
+.ctabs{display:flex;gap:6px;pointer-events:auto;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.ctabs button{flex:none;background:#10173ae6;color:#f3e9d0;border:1.5px solid #3a4580;border-radius:999px;font:500 14px Mitr,sans-serif;padding:0 14px;min-height:40px;cursor:pointer;white-space:nowrap}
+.ctabs button:hover{border-color:#c9a04a}
+.ctabs button:focus-visible,.vsw button:focus-visible,.vsw a:focus-visible{outline:3px solid #ffe9a8;outline-offset:1px}
+.ctabs button[aria-pressed=true]{background:linear-gradient(180deg,#f6d98a,#d9a94a);color:#1b1430;border-color:#ffe9a8}
+.vsw{position:absolute;right:64px;bottom:10px;z-index:3;display:flex;gap:2px;background:#10173aee;border:2px solid #c9a04a;border-radius:999px;padding:3px}
+.vsw button,.vsw a{background:none;border:0;color:#f3e9d0;font:500 13px Mitr,sans-serif;padding:0 12px;min-height:36px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
+.vsw button[aria-pressed=true]{background:#f0c75e;color:#1b1430}
+.vsw a:hover,.vsw button:hover{box-shadow:inset 0 0 0 1px #c9a04a}
+.replinks a,.replinks button{text-decoration:none;display:inline-flex;align-items:center;font-size:13px;min-height:36px;padding:4px 12px}
+.stage.wide #livewin{bottom:62px}
+.stage.wide.cm .hud{right:600px;align-items:center}
+.stage.wide.cm .win{display:none}
+.stage.wide.cm[data-ctab=home] #missions,.stage.wide.cm[data-ctab=mis] #missions{display:block;left:10px;right:auto;top:auto;bottom:10px;width:290px;max-height:48%}
+.stage.wide.cm[data-ctab=mis] #livewin{display:block}
+.stage.wide.cm[data-ctab=team] #teamwin{display:block;top:var(--hudb,62px);max-height:calc(100% - var(--hudb,62px) - 16px)}
+.stage.wide.cm[data-ctab=proj] #projwin{display:block;left:10px;top:var(--hudb,62px);width:300px;max-height:calc(100% - var(--hudb,62px) - 16px)}
+.stage.wide.cm[data-ctab=rep] #owlwin{display:block;left:10px;top:var(--hudb,62px);bottom:auto;width:300px;max-height:calc(100% - var(--hudb,62px) - 16px)}
+.stage.wide.cm #croom:not([hidden]){display:block;left:auto;right:10px;top:66px;width:300px;max-height:calc(100% - 200px)}
+.stage.wide.cm .crystal{left:auto;right:10px;top:10px;bottom:auto;width:auto;gap:6px;flex-wrap:nowrap}
+.stage.wide.cm .cc{flex:none;display:grid;grid-template-columns:auto auto;column-gap:7px;align-items:center;padding:3px 13px 3px 10px;height:46px;border-radius:999px;background:#10173aee;border:1.5px solid #c9a04a;box-shadow:none}
+.stage.wide.cm .cc::before{content:var(--i);position:static;grid-row:1/3;width:auto;height:auto;clip-path:none;background:none;opacity:1;font-size:17px}
+.stage.wide.cm .cc b{font-size:16px;line-height:1.1;text-shadow:none}.stage.wide.cm .cc b i{font-size:11px}
+.stage.wide.cm .cc span{font-size:0;line-height:1}
+.stage.wide.cm .cc span::after{content:var(--l);font:400 10.5px/1 'IBM Plex Sans Thai',sans-serif;color:#c9c2e6}
+.stage.wide.cm .cc small{display:none}
+.cc[data-k=dt]{--i:"📝";--l:"Daily Task"}.cc[data-k=run]{--i:"🪄";--l:"AI ทำงาน"}.cc[data-k=done]{--i:"✅";--l:"เสร็จวันนี้"}.cc[data-k=mis]{--i:"🎯";--l:"ภารกิจ"}
+.stage.wide.cm .cc.ordbtn{display:flex;gap:6px;background:linear-gradient(180deg,#f6d98a,#d9a94a);border-color:#ffe9a8}
+.stage.wide.cm .cc.ordbtn b{font-size:16px}.stage.wide.cm .cc.ordbtn span{font:500 13px Mitr,sans-serif;color:#3b2508}.stage.wide.cm .cc.ordbtn span::after{content:none}
+#demoTag[hidden]{display:none !important}
+.stage:not(.cm) #owlwin .replinks{display:none}
+.stage.wide.cm #missions{width:272px !important;padding:8px 10px}
+.stage.wide.cm #missions .bar{display:none}
+.stage.wide.cm .mis{margin:2px 0 0}
+.stage.wide.cm .mis label{min-height:30px;padding:2px 8px;margin-top:3px;font-size:13px;gap:8px}
+.stage.wide.cm .mis input{width:18px;height:18px}
+.stage.wide.cm .mis span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage.wide.cm .cc.ordbtn{flex-direction:row;align-items:center}
+@media (max-width:999px){.stage.cm .hud{gap:6px}.stage.cm .ctabs{order:5;width:100%}}
 </style>
 </head>
 <body>
@@ -245,6 +314,9 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
   <div class="mapbox">
     <div class="vp" id="vp" tabindex="0" aria-label="แผนที่ออฟฟิศ ลากหรือกดลูกศรเพื่อเลื่อนดู">
       <div class="world" id="world"><canvas id="cv" width="1760" height="1080" aria-hidden="true"></canvas><div class="ov" id="ov"></div></div>
+    </div>
+    <div class="castle" id="castle" tabindex="0" aria-label="ภาพปราสาท ลากเพื่อเลื่อน หมุนลูกกลิ้งหรือบีบนิ้วเพื่อซูม กดป้ายห้องเพื่อซูมเข้าไปดู">
+      <div class="cworld" id="cworld"><img id="cimg" src="castle.jpg" alt="ปราสาทเวทมนตร์ยามค่ำคืน ที่ตั้งห้องทำงานทั้ง 10 ห้องของทีมวิชวล" draggable="false"><div id="clabels"></div></div>
     </div>
     <header class="hud">
       <div class="strip"><img class="px" id="logo" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><h1>Visual Team · AI Agent Office <small style="font:500 13px Mitr;color:#8b5cf6">v2 ทดลอง</small></h1></div><span class="strip demo" id="demoTag" hidden>ข้อมูลตัวอย่าง · ช่วงทดลอง</span>
@@ -270,9 +342,12 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
     <div class="wh"><h2>งานสดของน้อง AI</h2><b id="lvcount">0</b><button data-min aria-label="ย่อหรือขยายหน้าต่างงานสด">–</button></div>
     <div id="lvlist" aria-live="polite"></div>
   </div>
+  <div class="win" id="projwin"><div class="wh"><h2>โปรเจกต์ & คำสั่ง</h2></div><div id="projbody"></div></div>
+  <div class="win roomcard" id="croom" hidden></div>
   <div class="win roomcard" id="roomcard" hidden></div>
   <div class="win" id="owlwin">
     <div class="wh"><h2>🦉 กระจกสื่อสาร</h2><b id="owlcount"></b><button data-min aria-label="ย่อหรือขยายหน้าต่างกระจกสื่อสาร">–</button></div>
+    <div class="sbtns replinks"><a class="btn ghost" href="#log">บันทึก Daily Task</a><a class="btn ghost" href="https://claude.ai/artifact/NgEcwitMwabLrmUbkV37wL" target="_blank" rel="noopener">สรุปรายเดือน ↗</a></div>
     <div id="owllist" aria-live="polite"></div>
   </div>
 </section>
@@ -1756,6 +1831,109 @@ if (window.claude && claude.use) claude.use('db').then(d => {
     renderTabs(); refBoard(); if (V2.room === 'ref') renderRoomCard();
   }, () => {});
 }).catch(() => {});
+
+/* ================= รอบ 4: หน้าแรกแบบภาพปราสาท (ซูม/เลื่อนได้ กดป้ายห้องได้) ================= */
+const CI = {
+  crown: 'M3 19h18M4 16 3 7l5 4 4-7 4 7 5-4-1 9z', palette: 'M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2.2-.6-1.4.3-2.8 1.8-2.8H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10zM7.5 12h.01M9.5 7.8h.01M14.5 7.8h.01',
+  book: 'M3 7l9-3 9 3-9 3zM3 12l9 3 9-3M3 17l9 3 9-3', monitor: 'M3 5h18v11H3zM9 20h6M12 16v4', clap: 'M3 10h18v10H3zM3 10 5 5l16 2-1 3M8.5 5.5l2 4.5M14 6.3l2 3.7',
+  bars: 'M5 20v-8M10 20V8M15 20v-6M20 20V4', shield: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',
+  people: 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3 3-5 6-5s6 2 6 5M15 15c3 0 7 1 7 5',
+  person: 'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-7 8-7s8 3 8 7', cup: 'M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h2a2 2 0 0 1 0 5h-2M8 3v3M12 3v3', moon: 'M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z'
+};
+const ico = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${CI[k]}"/></svg>`;
+const CR = [
+  {id: 'cmd', n: 'หอคอยบัญชาการ', en: 'Command Center', ic: 'crown', lx: 929, ly: 184, fx: 800, fy: 300, d: 'ศูนย์รับม้วนคำสั่งและงานสด น้อง AI ที่กำลังทำงานในโปรแกรมอื่นจะมารวมที่นี่'},
+  {id: 'creative', n: 'หอสร้างสรรค์', en: 'Creative Studio', ic: 'palette', lx: 476, ly: 274, fx: 470, fy: 360, d: 'ถ่ายภาพสินค้า ไดคัท รีทัช และทำ PNG'},
+  {id: 'library', n: 'หอสมุดเวทมนตร์', en: 'Research Library', ic: 'book', lx: 245, ly: 418, fx: 240, fy: 500, d: 'หา Ref เทรนด์ และวิเคราะห์หน้าเว็บคู่แข่ง'},
+  {id: 'visual', n: 'หอวิชวล', en: 'Visual Department', ic: 'monitor', lx: 649, ly: 400, fx: 640, fy: 485, d: 'ทำภาพหน้าเว็บ Visual และใบสเปค'},
+  {id: 'motion', n: 'หอภาพเคลื่อนไหว', en: 'AD & Motion', ic: 'clap', lx: 1118, ly: 342, fx: 1120, fy: 425, d: 'AD ทุกแพลตฟอร์มและภาพเคลื่อนไหว'},
+  {id: 'data', n: 'หอดูดาวข้อมูล', en: 'Data & Analytics', ic: 'bars', lx: 1452, ly: 294, fx: 1445, fy: 395, d: 'Report รายเดือน KPI และสรุป Daily Task'},
+  {id: 'qc', n: 'หอควบคุมคุณภาพ', en: 'Quality & System', ic: 'shield', lx: 1140, ly: 502, fx: 1135, fy: 585, d: 'ตรวจงานก่อนส่ง (Recheck) และซิงก์การ์ด Trello'},
+  {id: 'meeting', n: 'ห้องประชุมใหญ่', en: 'Meeting Hall', ic: 'people', lx: 1487, ly: 524, fx: 1470, fy: 615, d: 'รับบรีฟและประชุมทีม'},
+  {id: 'lead', n: 'ห้องหัวหน้าทีม', en: 'Team Leader Office', ic: 'person', lx: 726, ly: 584, fx: 720, fy: 655, d: 'ห้องทำงานของหัวหน้าทีม แจกงานและดูภาพรวม'},
+  {id: 'lounge', n: 'ห้องพักผ่อน', en: 'Lounge & Café', ic: 'cup', lx: 417, ly: 612, fx: 420, fy: 685, d: 'มุมพัก กินข้าวกลางวัน และน้องคาเฟ่คอยเตือนส่ง Daily Task'},
+  {id: 'yard', n: 'ลานและสะพาน', en: 'Courtyard', ic: 'moon', lx: 1010, ly: 792, fx: 1000, fy: 780, d: 'เดินเล่น พักสายตา รอบปราสาท', soft: 1}
+];
+const CMAP = {ref: 'library', brief: 'meeting', cafe: 'lounge', canteen: 'lounge', photo: 'creative', retouch: 'creative', web: 'visual', ad: 'motion'};
+const URL3D = /github\.io$/.test(location.hostname) ? '3d/' : 'https://claude.ai/artifact/2j7gpNg5AQaM1geLqQvkeG';
+const CW0 = 1672, CH0 = 941, C = {z: 1, x: 0, y: 0, room: null, tab: 'home', view: 'castle'};
+const castle = $('castle'), cworld = $('cworld'), hudEl = document.querySelector('.hud');
+function croomOf(id, a){ const w = WHERE[id]; if (!w || !w.room) return null; const r = String(w.room);
+  if (r.indexOf('portal_') === 0) return 'cmd'; if (r === 'qc') return a ? (a.en === 'KPI Reporter' ? 'data' : 'qc') : 'lead'; return CMAP[r] || 'yard'; }
+function cWho(){ const by = {}; CR.forEach(r => { by[r.id] = []; });
+  MEMBERS.forEach(m => { const r = croomOf(m.id, null); if (r) by[r].push({m, why: (WHERE[m.id] || {}).why}); });
+  AGENTS.forEach(a => { const r = croomOf('ag:' + a.en, a); if (r) by[r].push({a, why: (WHERE['ag:' + a.en] || {}).why}); }); return by; }
+const cCover = () => Math.max(castle.clientWidth / CW0, castle.clientHeight / CH0), cMin = () => Math.min(castle.clientWidth / CW0, castle.clientHeight / CH0);
+function cApply(anim){ const vw = castle.clientWidth, vh = castle.clientHeight; if (!vw || !vh) return;
+  C.z = Math.max(cMin(), Math.min(cCover() * 4, C.z)); const w = CW0 * C.z, h = CH0 * C.z;
+  C.x = w <= vw ? (vw - w) / 2 : Math.min(0, Math.max(vw - w, C.x)); C.y = h <= vh ? (vh - h) / 2 : Math.min(0, Math.max(vh - h, C.y));
+  cworld.style.transition = anim && !matchMedia('(prefers-reduced-motion:reduce)').matches ? 'transform .8s cubic-bezier(.3,.7,.2,1)' : '';
+  cworld.style.transform = `translate(${C.x.toFixed(1)}px,${C.y.toFixed(1)}px) scale(${C.z.toFixed(4)})`; castle.classList.toggle('near', C.z > cCover() * 1.5); }
+function cZoomAt(nz, px, py, anim){ nz = Math.max(cMin(), Math.min(cCover() * 4, nz)); const lx = (px - C.x) / C.z, ly = (py - C.y) / C.z; C.z = nz; C.x = px - lx * nz; C.y = py - ly * nz; cApply(anim); }
+function cHome(anim){ C.z = cCover(); C.x = (castle.clientWidth - CW0 * C.z) / 2; C.y = (castle.clientHeight - CH0 * C.z) / 2; cApply(anim); }
+function cFocus(x, y, mult){ C.z = cCover() * mult; C.x = castle.clientWidth / 2 - x * C.z; C.y = castle.clientHeight / 2 - y * C.z; cApply(true); }
+function cBuild(){ $('clabels').innerHTML = CR.map(r => `<button class="clb${r.soft ? ' soft' : ''}" data-croom="${r.id}" style="left:${r.lx}px;top:${r.ly}px">${ico(r.ic)}<span><b>${esc(r.n)}</b><small>(${esc(r.en)})</small></span><em></em></button><div class="cav" data-cav="${r.id}" style="left:${r.lx}px;top:${r.ly + (r.soft ? 26 : 35)}px"></div>`).join(''); }
+function cRender(){ if (C.view !== 'castle') return; const by = cWho();
+  CR.forEach(r => { const L = by[r.id], b = castle.querySelector(`.clb[data-croom="${r.id}"]`), av = castle.querySelector(`[data-cav="${r.id}"]`); if (!b) return;
+    b.querySelector('em').textContent = L.length || ''; b.classList.toggle('on', C.room === r.id); b.hidden = !!r.soft && !L.length; b.setAttribute('aria-label', `${r.n} มี ${L.length} คน กดเพื่อซูมเข้าไปดู`);
+    const sig = L.map(p => p.m ? p.m.id : p.a.en).join(','); if (av.dataset.sig === sig) return; av.dataset.sig = sig;
+    av.innerHTML = L.slice(0, 7).map(p => p.m ? `<button data-m="${p.m.id}" title="${esc(p.m.nick)}" aria-label="${esc(p.m.nick)}"><img src="${mURL(p.m)}" alt=""></button>` : `<button data-croom="${r.id}" title="${esc(p.a.n)}" aria-label="${esc(p.a.n)}"><img src="${aURL(p.a)}" alt=""></button>`).join('') + (L.length > 7 ? `<span>+${L.length - 7}</span>` : ''); });
+  if (C.room) cCard(); }
+function cCard(){ const el = $('croom'); if (!C.room){ el.hidden = true; return; } const r = CR.find(x => x.id === C.room), L = cWho()[r.id]; el.hidden = false;
+  el.innerHTML = `<div class="wh"><h2>${esc(r.n)}</h2><button class="x" data-cclose aria-label="กลับภาพรวมปราสาท">×</button></div><p class="rcd">${esc(r.en)} · ${esc(r.d)}</p><b class="rch">อยู่ในห้องตอนนี้ (${L.length})</b>` +
+    (L.length ? `<ul class="rcl">${L.map(p => p.m ? `<li><span class="pill" style="--s:${ST[stOf(p.m.id)].c}">${esc(p.m.nick)}</span>${esc(String(p.why || ''))}</li>` : `<li><span class="pill ai" style="--s:${p.a.c}">${esc(p.a.n)}</span>${esc(String(p.why || ''))}</li>`).join('')}</ul>` : '<p class="rcd">ตอนนี้ไม่มีใครอยู่ในห้อง</p>') +
+    `<div class="sbtns replinks">${r.id === 'cmd' ? '<button class="btn" data-ordopen>ม้วนคำสั่ง</button>' : ''}${r.id === 'library' ? '<button class="btn" data-refs="">คลังเรฟ</button>' : ''}${r.id === 'data' ? '<a class="btn" href="https://claude.ai/artifact/NgEcwitMwabLrmUbkV37wL" target="_blank" rel="noopener">สรุปรายเดือน ↗</a>' : ''}</div>`; }
+function cGo(id){ C.room = id && CR.some(r => r.id === id) ? id : null; if (!C.room) cHome(true); else { const r = CR.find(x => x.id === C.room); cFocus(r.fx, r.fy, r.soft ? 1.8 : 2.3); } cRender(); cCard(); }
+function cLayout(){ requestAnimationFrame(() => { stage.style.setProperty('--hudb', Math.round(hudEl.getBoundingClientRect().bottom - stage.getBoundingClientRect().top + 8) + 'px'); }); }
+const CTABS = [['home', 'ภาพรวมปราสาท', null], ['team', 'ทีม & Agent', 'teamwin'], ['mis', 'ภารกิจ', 'missions'], ['proj', 'โปรเจกต์', 'projwin'], ['rep', 'รายงาน', 'owlwin']];
+function setCtab(t, scroll){ C.tab = CTABS.some(x => x[0] === t) ? t : 'home'; stage.dataset.ctab = C.tab; document.querySelectorAll('[data-ctab-btn]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ctabBtn === C.tab));
+  if (C.tab === 'proj') renderProj(); cLayout();
+  if (scroll && !stage.classList.contains('wide')){ const w = CTABS.find(x => x[0] === C.tab)[2]; (w ? $(w) : stage).scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start'}); } }
+function renderProj(){ const el = $('projbody'); if (!el) return;
+  if (!DB()){ el.innerHTML = '<p class="rcd">ม้วนคำสั่งและคลังเรฟใช้ได้เฉพาะหน้า AI Office บน Claude หน้านี้ดูได้อย่างเดียว</p>'; return; }
+  const q = ORD.list.filter(o => o.status === 'queued').length, tk = ORD.list.filter(o => o.status === 'taking').length, ok = ORD.list.filter(o => o.status === 'need_ok').length;
+  el.innerHTML = `<p class="rcd">รอในคิว ${q} · กำลังทำ ${tk} · รออนุมัติ ${ok} · คลังเรฟ ${REFS.list.length} ชุด</p><div class="sbtns replinks"><button class="btn" data-ordopen>ม้วนคำสั่ง</button><button class="btn ghost" data-refs="">คลังเรฟ</button></div>` +
+    (ORD.list.length ? ORD.list.slice(0, 4).map(o => { const a = agByName(o.agent), s = OST[o.status] || OST.queued; return `<div class="ord"><span class="oa" style="--c:${a ? a.c : '#d9b24a'}" aria-hidden="true"></span><div><b>${esc(a ? a.n : String(o.agent || ''))}</b> <span class="pill" style="--s:${s.c}">${esc(s.t)}</span><p>${esc(String(o.text || '').slice(0, 90))}</p></div></div>`; }).join('') : '<p class="rcd">ยังไม่มีคำสั่ง</p>'); }
+function setView(v, keep){ C.view = v === 'pixel' ? 'pixel' : 'castle'; stage.classList.toggle('cm', C.view === 'castle'); if (!keep) try { localStorage.setItem('v2-view', C.view); } catch (_){ }
+  document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === C.view)); cLayout();
+  if (C.view === 'castle'){ cHome(false); cRender(); } else { C.room = null; $('croom').hidden = true; fit(); applyView(); } }
+{ /* build chrome */
+  cBuild();
+  const tabs = document.createElement('div'); tabs.className = 'ctabs'; tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', 'เมนูปราสาท');
+  tabs.innerHTML = CTABS.map(([id, n]) => `<button data-ctab-btn="${id}" aria-pressed="false">${esc(n)}</button>`).join(''); hudEl.insertBefore(tabs, hudEl.children[1] || null);
+  const sw = document.createElement('div'); sw.className = 'vsw'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'เลือกมุมมอง');
+  sw.innerHTML = `<button data-view="castle">ปราสาท</button><button data-view="pixel">แผนที่พิกเซล</button><a href="${URL3D}" target="_blank" rel="noopener">โหมด 3D ↗</a>`; document.querySelector('.mapbox').appendChild(sw);
+  /* pan & zoom */
+  const pts = new Map(); let drag = null, moved = false, pd = 0;
+  const rel = e => { const r = castle.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  castle.addEventListener('pointerdown', e => { if (e.button > 0) return; pts.set(e.pointerId, [e.clientX, e.clientY]); cworld.style.transition = '';
+    if (pts.size === 1){ drag = [e.clientX, e.clientY, C.x, C.y]; moved = false; } else if (pts.size === 2){ const [a, b] = [...pts.values()]; pd = Math.hypot(a[0] - b[0], a[1] - b[1]); } });
+  castle.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size === 2){ moved = true; const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), r = castle.getBoundingClientRect(); if (pd > 0) cZoomAt(C.z * d / pd, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top); pd = d; return; }
+    if (!drag) return; const dx = e.clientX - drag[0], dy = e.clientY - drag[1];
+    if (!moved && Math.hypot(dx, dy) > 6){ moved = true; castle.classList.add('drag'); try { castle.setPointerCapture(e.pointerId); } catch (_){ } }
+    if (moved){ C.x = drag[2] + dx; C.y = drag[3] + dy; cApply(); } });
+  const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pd = 0; if (!pts.size){ drag = null; castle.classList.remove('drag'); setTimeout(() => { moved = false; }, 0); } else { const p = [...pts.values()][0]; drag = [p[0], p[1], C.x, C.y]; } };
+  castle.addEventListener('pointerup', up); castle.addEventListener('pointercancel', up);
+  castle.addEventListener('click', e => { if (moved){ e.stopPropagation(); e.preventDefault(); } }, true);
+  castle.addEventListener('wheel', e => { if (e.deltaY > 0 && C.z <= cMin() + 1e-4) return; e.preventDefault(); const [px, py] = rel(e); cZoomAt(C.z * Math.exp(-e.deltaY * .0016), px, py); }, {passive: false});
+  castle.addEventListener('dblclick', e => { if (e.target.closest('button')) return; const [px, py] = rel(e); cZoomAt(C.z * 1.8, px, py, true); });
+  castle.addEventListener('keydown', e => { if (e.target !== castle) return; const k = {ArrowLeft: [70, 0], ArrowRight: [-70, 0], ArrowUp: [0, 70], ArrowDown: [0, -70]}[e.key];
+    if (k){ e.preventDefault(); C.x += k[0]; C.y += k[1]; cApply(); } else if (e.key === '+' || e.key === '='){ cZoomAt(C.z * 1.4, castle.clientWidth / 2, castle.clientHeight / 2, true); } else if (e.key === '-'){ cZoomAt(C.z / 1.4, castle.clientWidth / 2, castle.clientHeight / 2, true); } else if (e.key === 'Escape' && C.room) cGo(null); });
+  document.addEventListener('click', e => { const t = e.target; if (moved && castle.contains(t)) return;
+    if (stage.classList.contains('cm')){ const mid = [castle.clientWidth / 2, castle.clientHeight / 2];
+      const z = t.closest('#zin') ? 1.5 : t.closest('#zout') ? 1 / 1.5 : 0; if (z){ cZoomAt(C.z * z, mid[0], mid[1], true); e.stopPropagation(); return; }
+      if (t.closest('#zall')){ C.z = cMin(); cApply(true); e.stopPropagation(); return; } if (t.closest('#zfit')){ cGo(null); e.stopPropagation(); return; } }
+    const v = t.closest('[data-view]'); if (v){ setView(v.dataset.view); return; }
+    const ct = t.closest('[data-ctab-btn]'); if (ct){ setCtab(ct.dataset.ctabBtn, true); if (ct.dataset.ctabBtn === 'home' && C.room) cGo(null); return; }
+    if (t.closest('[data-cclose]')){ cGo(null); return; }
+    const cr = t.closest('[data-croom]'); if (cr) cGo(cr.dataset.croom); }, true);
+  new ResizeObserver(() => { if (C.view !== 'castle') return; if (C.room){ const r = CR.find(x => x.id === C.room); cFocus(r.fx, r.fy, r.soft ? 1.8 : 2.3); } else cHome(false); cLayout(); }).observe(castle);
+  let v0 = 'castle'; try { v0 = localStorage.getItem('v2-view') || 'castle'; } catch (_){ }
+  setCtab('home'); setView(v0, true);
+  setInterval(() => { cRender(); if (C.tab === 'proj') renderProj(); document.querySelectorAll('#crystal .cc').forEach(c => { const s = c.querySelector('span'), m = c.querySelector('small'); if (s) c.title = s.textContent + (m && m.textContent ? ' · ' + m.textContent : ''); }); }, 3000);
+  setTimeout(cRender, 600);
+}
 
 let FORM = '';
 const setFb = () => document.querySelectorAll('#fbCard,[data-fb]').forEach(el => { if (FORM) el.href = FORM; else { el.removeAttribute('target'); el.onclick = e => { e.preventDefault(); toast('ช่องทางนี้กำลังจะเปิดเร็วๆ นี้'); }; } });

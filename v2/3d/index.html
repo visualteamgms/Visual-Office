@@ -64,7 +64,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#140c2b;color:var(--in
   <div class="row"><span id="fps">– <small>fps</small></span><span class="note" id="fpsNote">กำลังวัดความลื่น…</span></div>
   <div class="row"><b>คุณภาพ</b><button data-q="high">สูง</button><button data-q="mid">กลาง</button><button data-q="low">ต่ำ</button></div>
   <div class="row"><button id="tod">☾ กลางคืน</button><button id="spin" aria-pressed="false">หมุนเอง</button></div>
-  <div class="row"><a id="back2d" href="../">← กลับออฟฟิศ 2D</a></div>
+  <div class="row"><a id="back2d" href="../">← กลับหน้าปราสาท</a></div>
 </div>
 <script type="module">
 import * as THREE from 'three';
@@ -83,18 +83,19 @@ $('loadTxt').textContent = 'สร้างห้องและแสงไฟ'
 
 /* ---------- data (ชื่อห้อง สมาชิก และน้อง AI ชุดเดียวกับออฟฟิศ 2D) ---------- */
 const ROOMS = [
-  {id:'qc', n:'หอคอยอาจารย์ใหญ่', d:'QC & ระบบ', c:'#ffcf5a', r:[1,1,6,6], kind:'tower'},
-  {id:'web', n:'ห้องร่ายมนตร์', d:'หน้าเว็บ & สเปค', c:'#5fd0b0', r:[16,-2,7,6], kind:'desks'},
-  {id:'ad', n:'หอคอยภาพเคลื่อนไหว', d:'AD & Motion', c:'#ff9a8a', r:[29,5,5,6], kind:'desks'},
-  {id:'brief', n:'ห้องโถงสภา', d:'บรีฟ & ประชุม', c:'#a6e3c4', r:[32,17,4,6], kind:'table'},
-  {id:'ref', n:'หอสมุดคัมภีร์', d:'Ref & เทรนด์', c:'#7fd1a8', r:[1,12,6,5], kind:'library'},
-  {id:'photo', n:'ห้องลูกแก้ว', d:'สตูดิโอถ่ายภาพ', c:'#8fc7ff', r:[-1,24,6,5], kind:'studio'},
-  {id:'retouch', n:'ห้องปรุงยา', d:'ไดคัท & รีทัช', c:'#b7a6ff', r:[12,31,6,5], kind:'potion'},
-  {id:'cafe', n:'ร้านน้ำชาเวทมนตร์', d:'ลาวน์จ', c:'#ffcf5a', r:[25,27,5,4], kind:'cafe'},
-  {id:'canteen', n:'ห้องโถงใหญ่', d:'บุฟเฟ่ต์', c:'#ff9a3c', r:[20.2,32.3,7.8,4.6], kind:'canteen', open:1}
+  {id:'cmd', n:'หอคอยบัญชาการ', d:'Command Center · ม้วนคำสั่ง & งานสด', c:'#ffcf5a', r:[1,1,6,6], kind:'tower'},
+  {id:'visual', n:'หอวิชวล', d:'Visual Department · หน้าเว็บ & สเปค', c:'#5fd0b0', r:[16,-2,7,6], kind:'desks'},
+  {id:'motion', n:'หอภาพเคลื่อนไหว', d:'AD & Motion', c:'#ff9a8a', r:[29,5,5,6], kind:'desks'},
+  {id:'meeting', n:'ห้องประชุมใหญ่', d:'Meeting Hall · บรีฟ & ประชุม', c:'#a6e3c4', r:[32,17,4,6], kind:'table'},
+  {id:'library', n:'หอสมุดเวทมนตร์', d:'Research Library · Ref & เทรนด์', c:'#7fd1a8', r:[1,12,6,5], kind:'library'},
+  {id:'creative', n:'หอสร้างสรรค์', d:'Creative Studio · ถ่ายภาพ ไดคัท รีทัช', c:'#8fc7ff', r:[-1,24,6,5], kind:'studio'},
+  {id:'lead', n:'ห้องหัวหน้าทีม', d:'Team Leader Office', c:'#e0b552', r:[7.5,24.5,4.5,4.5], kind:'tower'},
+  {id:'qc', n:'หอควบคุมคุณภาพ', d:'Quality & System', c:'#b7a6ff', r:[12,31,6,5], kind:'desks'},
+  {id:'lounge', n:'ห้องพักผ่อน', d:'Lounge & Café', c:'#ffcf5a', r:[25,27,5,4], kind:'cafe'},
+  {id:'data', n:'หอดูดาวข้อมูล', d:'Data & Analytics · Report & KPI', c:'#ff9a3c', r:[20.2,32.3,7,4.6], kind:'tower'}
 ];
-const MEMBERS = [{id:'best',n:'Best',room:'qc',c:'#1f5b45'},{id:'tham',n:'Tham',room:'web',c:'#4aa3df'},{id:'achi',n:'Achi',room:'web',c:'#f2a541'},{id:'noey',n:'Noey',room:'web',c:'#e86f8a'},{id:'p',n:'P',room:'web',c:'#2fb39a'},{id:'boss',n:'Boss',room:'ad',c:'#7b6cd9'},{id:'boo',n:'อาบูบากัส',room:'ad',c:'#ff7a6b'},{id:'puff',n:'Pub',room:'photo',c:'#3d7dd8'},{id:'bill',n:'Bill',room:'photo',c:'#ffbf3f'}];
-const AGENTS = [{n:'น้องรีฟ',room:'ref',c:'#2f9c68'},{n:'น้องเทรนด์',room:'ref',c:'#1fa3a3'},{n:'น้องบรีฟ',room:'brief',c:'#3a8ee6'},{n:'น้องคาเฟ่',room:'cafe',c:'#e9a820'},{n:'น้องช็อต',room:'photo',c:'#4f7bd9'},{n:'น้องคัท',room:'retouch',c:'#8b6cf0'},{n:'น้องเว็บ',room:'web',c:'#2fb39a'},{n:'น้องสเปค',room:'web',c:'#e86f8a'},{n:'น้องแอด',room:'ad',c:'#ff7a6b'},{n:'น้องโมชั่น',room:'ad',c:'#7b6cd9'},{n:'Recheck',room:'qc',c:'#ffcf5a'},{n:'น้องซิงก์',room:'qc',c:'#4cc38a'},{n:'น้องรีพอร์ต',room:'qc',c:'#3a8ee6'},{n:'น้องอนาไลซ์',room:'ref',c:'#5aa0ff'}];
+const MEMBERS = [{id:'best',n:'Best',room:'lead',c:'#1f5b45'},{id:'tham',n:'Tham',room:'visual',c:'#4aa3df'},{id:'achi',n:'Achi',room:'visual',c:'#f2a541'},{id:'noey',n:'Noey',room:'visual',c:'#e86f8a'},{id:'p',n:'P',room:'visual',c:'#2fb39a'},{id:'boss',n:'Boss',room:'motion',c:'#7b6cd9'},{id:'boo',n:'อาบูบากัส',room:'motion',c:'#ff7a6b'},{id:'puff',n:'Pub',room:'creative',c:'#3d7dd8'},{id:'bill',n:'Bill',room:'creative',c:'#ffbf3f'}];
+const AGENTS = [{n:'น้องรีฟ',room:'library',c:'#2f9c68'},{n:'น้องเทรนด์',room:'library',c:'#1fa3a3'},{n:'น้องอนาไลซ์',room:'library',c:'#5aa0ff'},{n:'น้องบรีฟ',room:'meeting',c:'#3a8ee6'},{n:'น้องคาเฟ่',room:'lounge',c:'#e9a820'},{n:'น้องช็อต',room:'creative',c:'#4f7bd9'},{n:'น้องคัท',room:'creative',c:'#8b6cf0'},{n:'น้องเว็บ',room:'visual',c:'#2fb39a'},{n:'น้องสเปค',room:'visual',c:'#e86f8a'},{n:'น้องแอด',room:'motion',c:'#ff7a6b'},{n:'น้องโมชั่น',room:'motion',c:'#7b6cd9'},{n:'Recheck',room:'qc',c:'#ffcf5a'},{n:'น้องซิงก์',room:'qc',c:'#4cc38a'},{n:'น้องรีพอร์ต',room:'data',c:'#3a8ee6'}];
 const CX = 17.5, CZ = 17.5, P = (i, j) => [i - CX, j - CZ];
 
 /* ---------- renderer ---------- */
@@ -334,7 +335,7 @@ renderTabs();
 
 /* ---------- day / night ---------- */
 const bkkHour = () => +new Date().toLocaleString('en-GB', {timeZone: 'Asia/Bangkok', hour: '2-digit', hour12: false});
-let night = (() => { const h = bkkHour(); return h >= 18 || h < 6; })();
+let night = true; /* ธีมปราสาทยามค่ำคืน เปิดมาเป็นกลางคืนเสมอ กดปุ่มสลับเป็นกลางวันได้ */
 function setNight(n){ night = n;
   skyU.top.value.set(n ? '#0b0a2a' : '#3b2a7a'); skyU.mid.value.set(n ? '#2a1a5a' : '#c77dba'); skyU.bot.value.set(n ? '#120a33' : '#5a3a8a'); scene.fog.color.set(n ? '#1a1040' : '#c77dba');
   stars.material.opacity = n ? .9 : 0; sun.intensity = n ? .45 : 2.6; sun.color.set(n ? '#9fb4ff' : '#ffd9a8'); hemi.intensity = n ? .28 : .9; renderer.toneMappingExposure = n ? .95 : 1.05; bloom.strength = n ? .9 : .45;
