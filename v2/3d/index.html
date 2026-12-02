@@ -149,7 +149,7 @@ const add = (geo, mat, x, y, z, o = {}) => { const m = new THREE.Mesh(geo, mat);
 const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
 
 /* ---------- sky ---------- */
-const skyU = {top: {value: new THREE.Color('#3b2a7a')}, mid: {value: new THREE.Color('#c77dba')}, bot: {value: new THREE.Color('#ffb48a')}};
+const skyU = {top: {value: new THREE.Color('#3b2a7a')}, mid: {value: new THREE.Color('#c77dba')}, bot: {value: new THREE.Color('#5a3a8a')}};
 const sky = new THREE.Mesh(new THREE.SphereGeometry(300, 32, 16), new THREE.ShaderMaterial({side: THREE.BackSide, depthWrite: false, uniforms: skyU,
   vertexShader: 'varying vec3 v;void main(){v=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader: 'uniform vec3 top,mid,bot;varying vec3 v;void main(){float h=v.y;vec3 c=h>0.?mix(mid,top,smoothstep(0.,.55,h)):mix(mid,bot,smoothstep(0.,-.35,h));gl_FragColor=vec4(c,1.);}'}));
@@ -291,7 +291,7 @@ renderTabs();
 const bkkHour = () => +new Date().toLocaleString('en-GB', {timeZone: 'Asia/Bangkok', hour: '2-digit', hour12: false});
 let night = (() => { const h = bkkHour(); return h >= 18 || h < 6; })();
 function setNight(n){ night = n;
-  skyU.top.value.set(n ? '#0b0a2a' : '#3b2a7a'); skyU.mid.value.set(n ? '#2a1a5a' : '#c77dba'); skyU.bot.value.set(n ? '#120a33' : '#ffb48a'); scene.fog.color.set(n ? '#1a1040' : '#c77dba');
+  skyU.top.value.set(n ? '#0b0a2a' : '#3b2a7a'); skyU.mid.value.set(n ? '#2a1a5a' : '#c77dba'); skyU.bot.value.set(n ? '#120a33' : '#5a3a8a'); scene.fog.color.set(n ? '#1a1040' : '#c77dba');
   stars.material.opacity = n ? .9 : 0; sun.intensity = n ? .45 : 2.6; sun.color.set(n ? '#9fb4ff' : '#ffd9a8'); hemi.intensity = n ? .28 : .9; renderer.toneMappingExposure = n ? .95 : 1.05;
   warm.forEach(l => l.intensity = n ? 7 : .6); glowWins.forEach(w => w.material.emissiveIntensity = n ? 2.2 : .25); lanterns.forEach(l => l.material.emissiveIntensity = n ? 2.4 : 0);
   const h = bkkHour(), work = h >= 9 && h < 18; PEOPLE.forEach(p => { if (!p.ai) p.g.visible = work || !n ? work : false; });
