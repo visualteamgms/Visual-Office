@@ -221,6 +221,22 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .osmall{min-height:32px !important;padding:2px 10px !important;font-size:12px;margin-top:4px}
 .obadge{transform:translate(-50%,-100%) scale(var(--iz,1));font-size:14px;filter:drop-shadow(0 1px 0 #000a);pointer-events:none;animation:obob 1.6s ease-in-out infinite}
 @keyframes obob{50%{margin-top:-3px}}
+.refboard{pointer-events:auto;transform:translate(-50%,-100%) scale(var(--iz,1));transform-origin:50% 100%;display:flex;align-items:center;gap:6px;background:#2a1d4d;color:#fff3d6;border:2px solid #d9b24a;border-radius:10px;padding:3px 8px 3px 3px;font:500 12px/1.3 Mitr,sans-serif;box-shadow:0 2px 0 #140c2a,0 0 14px #ffd95a55;white-space:nowrap;cursor:pointer}
+.refboard img{width:40px;height:26px;object-fit:cover;border-radius:6px}
+.refboard b{color:#ffd95a;font-weight:500}
+.refboard:hover{background:#3a2a6a}
+.rtabs .reftab{background:#173826;border-color:#d9b24a}
+.rset{border-top:2px dashed var(--line);padding-top:12px;margin-top:12px}
+.rsh{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.rsh small{color:var(--mute);width:100%}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:10px 0}
+.rimg{display:flex;flex-direction:column;gap:4px;background:var(--bg);border:2px solid var(--edge);border-radius:10px;padding:4px;cursor:zoom-in;text-align:left;font:12px 'IBM Plex Sans Thai',sans-serif;color:var(--ink)}
+.rimg img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#fff}
+.rimg:hover{border-color:#d9b24a}
+.rbig{display:block;width:100%;height:auto;border-radius:10px;border:2px solid var(--edge);background:#fff}
+.sheet a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.rcref{border-top:1px dashed var(--line);margin-top:10px;padding-top:8px}
+.rmini{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:6px 0}
+.rmini button{padding:0;border:1px solid var(--edge);border-radius:6px;overflow:hidden;background:#fff;cursor:zoom-in}.rmini img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
 </style>
 </head>
 <body>
@@ -1474,6 +1490,7 @@ const rz = new ResizeObserver(fit); rz.observe(stage);
 /* ================= AI Office v2 (ทดลอง) — กระดานคริสตัล · กระจกสื่อสาร · แผนที่ปราสาท ================= */
 const ORD = {list: [], user: null, me: null, names: {}, seen: {}, init: 0};
 const DB = () => (typeof db !== 'undefined' ? db : null);
+const OV2 = () => { let o = document.getElementById('ov2'); if (!o){ o = document.createElement('div'); o.id = 'ov2'; o.className = 'ov'; o.style.pointerEvents = 'none'; $('world').appendChild(o); } return o; };
 const V2 = {feed: [], seen: {}, sentKey: '', room: 'home', init: 0, demo: false};
 const bkkDay = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('en-CA', {timeZone: 'Asia/Bangkok'}); };
 const hhmm = ms => new Date(ms).toLocaleTimeString('th-TH', {timeZone: 'Asia/Bangkok', hour: '2-digit', minute: '2-digit'});
@@ -1586,7 +1603,7 @@ function flyTo(px, py, z){
 function renderTabs(){
   const el = $('rtabs'); if (!el) return;
   const list = [{id: 'home', n: 'ภาพรวมปราสาท', c: '#ffd95a'}, ...ROOMS.map(r => ({id: r.id, n: short(r), c: r.c}))];
-  el.innerHTML = list.map(r => `<button data-fly="${r.id}" aria-pressed="${V2.room === r.id}" style="--c:${r.c}"><i></i>${esc(r.n)}</button>`).join('');
+  el.innerHTML = list.map(r => `<button data-fly="${r.id}" aria-pressed="${V2.room === r.id}" style="--c:${r.c}"><i></i>${esc(r.n)}</button>`).join('') + (DB() ? `<button data-refs="" class="reftab" style="--c:#7fd1a8">📚 คลังเรฟ</button>` : '');
 }
 function renderRoomCard(){
   const el = $('roomcard'); if (!el) return;
@@ -1685,7 +1702,7 @@ function ordFeed(){
 }
 /* ป้ายม้วนกระดาษบนหัวน้อง AI ที่มีคำสั่งรอ */
 function ordBadges(){
-  const ov = $('ov'); if (!ov) return; ov.querySelectorAll('.obadge').forEach(x => x.remove());
+  const ov = OV2(); ov.querySelectorAll('.obadge').forEach(x => x.remove());
   const wait = {}; ORD.list.filter(o => o.status === 'queued' || o.status === 'taking').forEach(o => { const a = agByName(o.agent); if (a) wait[a.en] = (wait[a.en] || 0) + 1; });
   FIG.filter(f => f.a && wait[f.a.en]).forEach(f => { const b = document.createElement('span'); b.className = 'obadge'; b.style.left = f.x + 'px'; b.style.top = (f.y - 44) + 'px'; b.textContent = '📜' + (wait[f.a.en] > 1 ? wait[f.a.en] : ''); b.setAttribute('aria-hidden', 'true'); ov.appendChild(b); });
 }
@@ -1697,6 +1714,48 @@ if (window.claude && claude.use){
     d.collection('orders').orderBy('at', 'desc').limit(30).onSnapshot(async q => { ORD.list = q.docs.map(x => ({id: x.id, ...(x.data() || {})})).filter(o => o.agent); await ordNames(); ordRefresh(); ordFeed(); ordBadges(); }, () => {});
   }).catch(() => {});
 }
+
+/* ================= คลังคัมภีร์เรฟ (เรฟที่น้อง AI หามาโชว์ในหอสมุด) ================= */
+const REFS = {list: [], init: 0, seen: {}};
+const okImg = u => typeof u === 'string' && /^\/_blob\/[A-Za-z0-9]+$/.test(u);
+const okLink = u => typeof u === 'string' && /^https:\/\//.test(u);
+function refGallery(focusId){
+  if (!REFS.list.length){ openSheet(`<h2>📚 คลังคัมภีร์เรฟ</h2><p class="note">ยังไม่มีเรฟในคลัง เมื่อน้อง AI หาเรฟเสร็จ ชุดเรฟจะมาวางไว้ที่หอสมุดคัมภีร์</p>`); return; }
+  openSheet(`<h2>📚 คลังคัมภีร์เรฟ</h2><p class="note" style="margin-top:0">เรฟที่น้อง AI หามา วางไว้ที่หอสมุดคัมภีร์ · กดภาพเพื่อดูใหญ่</p>` + REFS.list.map(r => { const a = agByName(r.agent), imgs = (Array.isArray(r.images) ? r.images : []).filter(x => x && okImg(x.u));
+    return `<section class="rset" id="rset-${esc(r.id)}"><div class="rsh"><b>${esc(String(r.title || 'ชุดเรฟ'))}</b><span class="pill" style="--s:${a ? a.c : '#2f9c68'}">${esc(a ? a.n : 'น้องรีฟ')}</span><small>${esc(String(r.kind || ''))} · ${imgs.length} ภาพ · ${r.at ? ago(r.at) : ''}</small></div>
+    <div class="rgrid">${imgs.map((x, k) => `<button class="rimg" data-rimg="${esc(r.id)}|${k}" aria-label="ดูภาพ ${esc(String(x.c || k + 1))}"><img src="${x.u}" alt="" loading="lazy"><span>${k + 1}. ${esc(String(x.c || ''))}</span></button>`).join('')}</div>
+    <div class="sbtns">${okLink(r.pick) ? `<a class="btn" href="${esc(r.pick)}" target="_blank" rel="noopener">เปิดหน้าคลิกเลือก</a>` : ''}${okLink(r.src) ? `<a class="btn ghost" href="${esc(r.src)}" target="_blank" rel="noopener">ที่มา</a>` : ''}</div></section>`; }).join(''));
+  if (focusId){ const el = document.getElementById('rset-' + focusId); if (el) el.scrollIntoView(); }
+}
+function refView(id, k){
+  const r = REFS.list.find(x => x.id === id); if (!r) return; const imgs = (r.images || []).filter(x => x && okImg(x.u)); k = (k + imgs.length) % imgs.length; const x = imgs[k];
+  openSheet(`<h2>${esc(String(r.title || ''))} · ${k + 1}/${imgs.length}</h2><p class="note" style="margin-top:0">${esc(String(x.c || ''))}</p><img class="rbig" src="${x.u}" alt="${esc(String(r.title || ''))} ${esc(String(x.c || ''))}">
+  <div class="sbtns"><button class="btn ghost" data-rimg="${esc(id)}|${k - 1}">← ก่อนหน้า</button><button class="btn ghost" data-rimg="${esc(id)}|${k + 1}">ถัดไป →</button><button class="btn" data-refs="${esc(id)}">กลับคลังเรฟ</button></div>`);
+}
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-refs]'); if (g){ refGallery(g.dataset.refs); return; }
+  const i = e.target.closest('[data-rimg]'); if (i){ const [id, k] = i.dataset.rimg.split('|'); refView(id, +k); }
+});
+/* ป้ายชั้นหนังสือเรฟบนแผนที่ ข้างหอสมุด */
+function refBoard(){
+  const ov = OV2(); ov.querySelectorAll('.refboard').forEach(x => x.remove());
+  if (!REFS.list.length || !RM.ref) return; const r = REFS.list[0], im = (r.images || []).find(x => x && okImg(x.u)), [i0, j0, w, h] = RM.ref, p = iso(i0 + w, j0 + h * .5, FZ + WH + 22);
+  const b = document.createElement('button'); b.className = 'refboard'; b.dataset.refs = r.id; b.style.left = p[0] + 'px'; b.style.top = p[1] + 'px';
+  b.innerHTML = `${im ? `<img src="${im.u}" alt="">` : ''}<span>📚 เรฟใหม่ <b>${esc(String(r.title || ''))}</b></span>`; b.setAttribute('aria-label', 'เปิดคลังคัมภีร์เรฟ ' + String(r.title || '')); ov.appendChild(b);
+}
+
+/* ในการ์ดห้องหอสมุด โชว์เรฟล่าสุด */
+const _rc = renderRoomCard;
+renderRoomCard = function(){ _rc(); if (V2.room !== 'ref' || !REFS.list.length) return; const el = $('roomcard'); if (!el || el.hidden) return; const r = REFS.list[0], imgs = (r.images || []).filter(x => x && okImg(x.u)).slice(0, 4);
+  const d = document.createElement('div'); d.className = 'rcref'; d.innerHTML = `<b class="rch">📚 เรฟล่าสุด · ${esc(String(r.title || ''))}</b><div class="rmini">${imgs.map((x, k) => `<button data-rimg="${esc(r.id)}|${k}" aria-label="ดูภาพ ${k + 1}"><img src="${x.u}" alt=""></button>`).join('')}</div><button class="btn ghost" data-refs="${esc(r.id)}" style="min-height:36px;padding:4px 12px;font-size:13px">ดูคลังเรฟทั้งหมด</button>`; el.appendChild(d); };
+if (window.claude && claude.use) claude.use('db').then(d => {
+  if (!d) return;
+  d.collection('refs').orderBy('at', 'desc').limit(12).onSnapshot(q => {
+    REFS.list = q.docs.map(x => ({id: x.id, ...(x.data() || {})})); const first = !REFS.init; REFS.init = 1;
+    REFS.list.forEach(r => { if (REFS.seen[r.id]) return; REFS.seen[r.id] = 1; const a = agByName(r.agent); if (!first || Date.now() - Date.parse(r.at || 0) < 6 * 3600e3) feedAdd({who: a ? a.n : 'น้องรีฟ', c: a ? a.c : '#2f9c68', real: 1, text: `📚 วางคัมภีร์เรฟชุดใหม่ "${String(r.title || '')}" ไว้ที่หอสมุดแล้ว`, at: Date.parse(r.at) || Date.now()}, first); });
+    renderTabs(); refBoard(); if (V2.room === 'ref') renderRoomCard();
+  }, () => {});
+}).catch(() => {});
 
 let FORM = '';
 const setFb = () => document.querySelectorAll('#fbCard,[data-fb]').forEach(el => { if (FORM) el.href = FORM; else { el.removeAttribute('target'); el.onclick = e => { e.preventDefault(); toast('ช่องทางนี้กำลังจะเปิดเร็วๆ นี้'); }; } });
