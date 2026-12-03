@@ -25,25 +25,83 @@
   "task": "Dicut PNG สีไฟใหม่ EGA Type K14T · ทำ Visual EGA Type K14T · ทำ Spec EGA Type K14T"
  },
  "best": {
-  "at": "3 ธ.ค. 10:08",
+  "at": "3 ธ.ค. 13:35 จาก Daily Task",
   "day": "2026-12-03",
-  "s": "none",
+  "plan": [
+   {
+    "t": "9:00–10:00",
+    "w": "Morning Brief อัพเดตงานกับทีม"
+   },
+   {
+    "t": "10:00–11:00",
+    "w": "ใส่ข้อมูล Recheck ข้อมูล ส่งงาน"
+   },
+   {
+    "t": "11:00–12:00",
+    "w": "Standard Microphone"
+   },
+   {
+    "t": "13:00–15:00",
+    "w": "หารูปแบบการทำงานของAI ให้เข้ากับทีม"
+   },
+   {
+    "t": "15:00–16:00",
+    "w": "ตรวจงานทีม"
+   },
+   {
+    "t": "16:00–17:00",
+    "w": "ใส่ข้อมูล Recheck ข้อมูล ส่งงาน"
+   },
+   {
+    "t": "17:00–18:00",
+    "w": "Ai Agent team"
+   }
+  ],
+  "s": "busy",
   "src": "daily",
-  "task": "ยังไม่ส่ง Daily Task"
+  "task": "Morning Brief อัพเดตงานกับทีม · ใส่ข้อมูล Recheck ข้อมูล ส่งงาน · Standard Microphone · หารูปแบบการทำงานของAI ให้เข้ากับทีม · ตรวจงานทีม · Ai Agent team"
  },
  "bill": {
-  "at": "3 ธ.ค. 10:08",
+  "at": "3 ธ.ค. 13:35 จาก Daily Task",
   "day": "2026-12-03",
-  "s": "none",
+  "plan": [
+   {
+    "t": "9:00–12:00",
+    "w": "Dicut EGA GC1PRO / 2 Colors"
+   },
+   {
+    "t": "13:00–17:00",
+    "w": "Dicut EGA GC1PRO / 2 Colors"
+   },
+   {
+    "t": "17:00–18:00",
+    "w": "PNG EGA GC1PRO / 2 Colors"
+   }
+  ],
+  "s": "busy",
   "src": "daily",
-  "task": "ยังไม่ส่ง Daily Task"
+  "task": "Dicut EGA GC1PRO / 2 Colors · PNG EGA GC1PRO / 2 Colors"
  },
  "boo": {
-  "at": "3 ธ.ค. 10:08",
+  "at": "3 ธ.ค. 13:35 จาก Daily Task",
   "day": "2026-12-03",
-  "s": "none",
+  "plan": [
+   {
+    "t": "9:00–10:00",
+    "w": "เช็คงานติดตามงาน"
+   },
+   {
+    "t": "10:00–12:00",
+    "w": "ทำ Brochure Premium งาน MBK EGA,Saru,Nubwo"
+   },
+   {
+    "t": "13:00–14:00",
+    "w": "ทำ Brochure Premium งาน MBK EGA,Saru,Nubwo"
+   }
+  ],
+  "s": "busy",
   "src": "daily",
-  "task": "ยังไม่ส่ง Daily Task"
+  "task": "เช็คงานติดตามงาน · ทำ Brochure Premium งาน MBK EGA,Saru,Nubwo"
  },
  "boss": {
   "at": "3 ธ.ค. 10:08 จาก Daily Task",
@@ -80,11 +138,25 @@
   "task": "ทำVisual GGOC9U 60CM WH · ทำVisual GOC12U 45CM WH"
  },
  "p": {
-  "at": "3 ธ.ค. 10:08",
+  "at": "3 ธ.ค. 13:35 จาก Daily Task",
   "day": "2026-12-03",
-  "s": "none",
+  "plan": [
+   {
+    "t": "9:00–12:00",
+    "w": "แต่งรูป หน้า WEB KX98 สีเทา"
+   },
+   {
+    "t": "13:00–14:00",
+    "w": "แต่งรูป หน้า WEB KX98 สีเทา"
+   },
+   {
+    "t": "14:00–18:00",
+    "w": "ทำ WEB KX98"
+   }
+  ],
+  "s": "busy",
   "src": "daily",
-  "task": "ยังไม่ส่ง Daily Task"
+  "task": "แต่งรูป หน้า WEB KX98 สีเทา · ทำ WEB KX98"
  },
  "puff": {
   "at": "3 ธ.ค. 10:08 จาก Daily Task",
@@ -108,10 +180,32 @@
   "task": "แก้ web nubwo nk55 · ทำ Visual nubwo nk55"
  },
  "tham": {
-  "at": "3 ธ.ค. 10:08",
+  "at": "3 ธ.ค. 13:35 จาก Daily Task",
   "day": "2026-12-03",
-  "s": "none",
+  "plan": [
+   {
+    "t": "9:00–10:00",
+    "w": "Dicut MPC3"
+   },
+   {
+    "t": "10:00–11:00",
+    "w": "Retouch MPC3"
+   },
+   {
+    "t": "11:00–12:00",
+    "w": "Dicut MPC4"
+   },
+   {
+    "t": "13:00–14:00",
+    "w": "Retouch MPC4"
+   },
+   {
+    "t": "14:00–18:00",
+    "w": "Wrist Rest"
+   }
+  ],
+  "s": "busy",
   "src": "daily",
-  "task": "ยังไม่ส่ง Daily Task"
+  "task": "Dicut MPC3 · Retouch MPC3 · Dicut MPC4 · Retouch MPC4 · Wrist Rest"
  }
 }
