@@ -1,149 +1,135 @@
 {
  "achi": {
-  "at": "15 ธ.ค. 10:08 จาก Daily Task",
-  "day": "2026-12-15",
+  "at": "16 ธ.ค. 10:07 จาก Daily Task",
+  "day": "2026-12-16",
   "plan": [
    {
     "t": "9:00–10:00",
-    "w": "ทำ VISUAL Nubwo M180"
+    "w": "ทำ VISUAL GLINK GL070"
    },
    {
     "t": "10:00–11:00",
-    "w": "ทำ SPEC Nubwo M180"
+    "w": "ทำ SPEC GLINK GL070"
    },
    {
     "t": "11:00–12:00",
-    "w": "รองานใหม่"
+    "w": "ทำ VISUAL GLINK GAC5-2"
    },
    {
-    "t": "13:00–18:00",
-    "w": "รองานใหม่"
+    "t": "13:00–17:00",
+    "w": "ทำ VISUAL GLINK GAC5-2"
+   },
+   {
+    "t": "17:00–18:00",
+    "w": "ทำ VISUAL GLINK GAC12-2"
    }
   ],
   "s": "busy",
   "src": "daily",
-  "task": "ทำ VISUAL Nubwo M180 · ทำ SPEC Nubwo M180 · รองานใหม่"
+  "task": "ทำ VISUAL GLINK GL070 · ทำ SPEC GLINK GL070 · ทำ VISUAL GLINK GAC5-2…"
  },
  "best": {
-  "at": "15 ธ.ค. 10:08",
-  "day": "2026-12-15",
+  "at": "16 ธ.ค. 10:07",
+  "day": "2026-12-16",
   "s": "none",
   "src": "daily",
   "task": "ยังไม่ส่ง Daily Task"
  },
  "bill": {
-  "at": "15 ธ.ค. 10:08",
-  "day": "2026-12-15",
+  "at": "16 ธ.ค. 10:07",
+  "day": "2026-12-16",
   "s": "none",
   "src": "daily",
   "task": "ยังไม่ส่ง Daily Task"
  },
  "boo": {
-  "at": "15 ธ.ค. 10:08 จาก Daily Task",
-  "day": "2026-12-15",
-  "plan": [
-   {
-    "t": "9:00–10:00",
-    "w": "เช็คงานติดตามงาน"
-   },
-   {
-    "t": "10:00–12:00",
-    "w": "ทำหน้าเว็บ Ceflar_MX40"
-   },
-   {
-    "t": "13:00–18:00",
-    "w": "ทำหน้าเว็บ Ceflar_MX40"
-   }
-  ],
-  "s": "busy",
+  "at": "16 ธ.ค. 10:07",
+  "day": "2026-12-16",
+  "s": "none",
   "src": "daily",
-  "task": "เช็คงานติดตามงาน · ทำหน้าเว็บ Ceflar_MX40"
+  "task": "ยังไม่ส่ง Daily Task"
  },
  "boss": {
-  "at": "15 ธ.ค. 10:08 จาก Daily Task",
-  "day": "2026-12-15",
+  "at": "16 ธ.ค. 10:07 จาก Daily Task",
+  "day": "2026-12-16",
   "plan": [
    {
     "t": "9:00–12:00",
-    "w": "ทำหน้าWEB_Chat Noir Wrist Rest - WRC1"
+    "w": "แก้ไขหน้าWEB_Chat Noir Wrist Rest - WRC1"
    },
    {
     "t": "13:00–18:30",
-    "w": "ทำหน้าWEB_Chat Noir Wrist Rest - WRC1"
+    "w": "แก้ไขหน้าWEB_Chat Noir Wrist Rest - WRC1"
    }
   ],
   "s": "busy",
   "src": "daily",
-  "task": "ทำหน้าWEB_Chat Noir Wrist Rest - WRC1"
+  "task": "แก้ไขหน้าWEB_Chat Noir Wrist Rest - WRC1"
  },
  "noey": {
-  "at": "15 ธ.ค. 10:08 จาก Daily Task",
-  "day": "2026-12-15",
+  "at": "16 ธ.ค. 10:07 จาก Daily Task",
+  "day": "2026-12-16",
   "plan": [
    {
-    "t": "9:00–10:00",
-    "w": "ทำหน้าVisual MPC3/MPC4"
-   },
-   {
-    "t": "10:00–11:00",
-    "w": "ทำ SPEC MPC3/MPC4"
-   },
-   {
-    "t": "11:00–12:00",
+    "t": "9:00–12:00",
     "w": "ไดคัท Cefrlar KT-250"
    },
    {
-    "t": "13:00–15:00",
-    "w": "ไดคัท Cefrlar KT-250"
-   },
-   {
-    "t": "15:00–17:00",
-    "w": "วางหน้าเว็บ Cefrlar KT-250"
+    "t": "13:00–17:00",
+    "w": "วางหน้าเว็บCefrlar KT-250"
    }
   ],
   "s": "busy",
   "src": "daily",
-  "task": "ทำหน้าVisual MPC3/MPC4 · ทำ SPEC MPC3/MPC4 · ไดคัท Cefrlar KT-250…"
+  "task": "ไดคัท Cefrlar KT-250 · วางหน้าเว็บCefrlar KT-250"
  },
  "p": {
-  "at": "15 ธ.ค. 10:08",
-  "day": "2026-12-15",
+  "at": "16 ธ.ค. 10:07",
+  "day": "2026-12-16",
   "s": "none",
   "src": "daily",
   "task": "ยังไม่ส่ง Daily Task"
  },
  "puff": {
-  "at": "15 ธ.ค. 10:08 จาก Daily Task",
-  "day": "2026-12-15",
+  "at": "16 ธ.ค. 10:07 จาก Daily Task",
+  "day": "2026-12-16",
   "plan": [
    {
-    "t": "9:00–12:00",
-    "w": "ถ่าย MHC-01"
+    "t": "9:00–10:00",
+    "w": "ไปถ่ายงานที่โกดัง 8:30 เตรียมอุปกรณ์ GC12U-60 GWC-01 (อ่านไม่ชัด)"
+   },
+   {
+    "t": "10:00–12:00",
+    "w": "ไปถ่ายงานที่โกดัง GC12U-60 GWC-01 GC6U-45"
    },
    {
     "t": "13:00–18:00",
-    "w": "ต่อ DICUT"
+    "w": "เริ่มงานใหม่"
    }
   ],
   "s": "busy",
   "src": "daily",
-  "task": "ถ่าย MHC-01 · ต่อ DICUT"
+  "task": "ไปถ่ายงานที่โกดัง 8:30 เตรียมอุปกรณ์ GC12U-60 GWC-01 (อ่านไม่ชัด)…"
  },
  "tham": {
-  "at": "15 ธ.ค. 10:08 จาก Daily Task",
-  "day": "2026-12-15",
+  "at": "16 ธ.ค. 10:07 จาก Daily Task",
+  "day": "2026-12-16",
   "plan": [
    {
     "t": "9:00–12:00",
     "w": "หน้าเว็ป VK4"
    },
    {
-    "t": "13:00–18:00",
+    "t": "13:00–17:00",
     "w": "หน้าเว็ป VK4"
+   },
+   {
+    "t": "17:00–18:00",
+    "w": "ตรวจเว็ป VK4"
    }
   ],
   "s": "busy",
   "src": "daily",
-  "task": "หน้าเว็ป VK4"
+  "task": "หน้าเว็ป VK4 · ตรวจเว็ป VK4"
  }
 }
