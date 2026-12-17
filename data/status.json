@@ -1,135 +1,109 @@
 {
  "achi": {
-  "at": "16 ธ.ค. 10:07 จาก Daily Task",
-  "day": "2026-12-16",
+  "at": "17 ธ.ค. 10:10 จาก Daily Task",
+  "day": "2026-12-17",
   "plan": [
    {
-    "t": "9:00–10:00",
-    "w": "ทำ VISUAL GLINK GL070"
+    "t": "9:00–12:00",
+    "w": "Dicut & Retouch GLINK GAC12-2"
    },
    {
-    "t": "10:00–11:00",
-    "w": "ทำ SPEC GLINK GL070"
+    "t": "13:00–16:00",
+    "w": "Dicut & Retouch GLINK GAC5-2WB1.8M"
    },
    {
-    "t": "11:00–12:00",
+    "t": "16:00–18:00",
     "w": "ทำ VISUAL GLINK GAC5-2"
-   },
-   {
-    "t": "13:00–17:00",
-    "w": "ทำ VISUAL GLINK GAC5-2"
-   },
-   {
-    "t": "17:00–18:00",
-    "w": "ทำ VISUAL GLINK GAC12-2"
    }
   ],
   "s": "busy",
   "src": "daily",
-  "task": "ทำ VISUAL GLINK GL070 · ทำ SPEC GLINK GL070 · ทำ VISUAL GLINK GAC5-2…"
+  "task": "Dicut & Retouch GLINK GAC12-2 · Dicut & Retouch GLINK GAC5-2WB1.8M · ทำ VISUAL G…"
  },
  "best": {
-  "at": "16 ธ.ค. 10:07",
-  "day": "2026-12-16",
+  "at": "17 ธ.ค. 10:10",
+  "day": "2026-12-17",
   "s": "none",
   "src": "daily",
   "task": "ยังไม่ส่ง Daily Task"
  },
  "bill": {
-  "at": "16 ธ.ค. 10:07",
-  "day": "2026-12-16",
+  "at": "17 ธ.ค. 10:10",
+  "day": "2026-12-17",
   "s": "none",
   "src": "daily",
   "task": "ยังไม่ส่ง Daily Task"
  },
  "boo": {
-  "at": "16 ธ.ค. 10:07",
-  "day": "2026-12-16",
+  "at": "17 ธ.ค. 10:10",
+  "day": "2026-12-17",
   "s": "none",
   "src": "daily",
   "task": "ยังไม่ส่ง Daily Task"
  },
  "boss": {
-  "at": "16 ธ.ค. 10:07 จาก Daily Task",
-  "day": "2026-12-16",
+  "at": "17 ธ.ค. 10:10 จาก Daily Task",
+  "day": "2026-12-17",
   "plan": [
    {
     "t": "9:00–12:00",
-    "w": "แก้ไขหน้าWEB_Chat Noir Wrist Rest - WRC1"
+    "w": "ถ่ายภาพทำหน้าWEB_Chat Noir - KCC1"
    },
    {
     "t": "13:00–18:30",
-    "w": "แก้ไขหน้าWEB_Chat Noir Wrist Rest - WRC1"
+    "w": "ถ่ายภาพทำหน้าWEB_Chat Noir - KCC1"
    }
   ],
   "s": "busy",
   "src": "daily",
-  "task": "แก้ไขหน้าWEB_Chat Noir Wrist Rest - WRC1"
+  "task": "ถ่ายภาพทำหน้าWEB_Chat Noir - KCC1"
  },
  "noey": {
-  "at": "16 ธ.ค. 10:07 จาก Daily Task",
-  "day": "2026-12-16",
+  "at": "17 ธ.ค. 10:10 จาก Daily Task",
+  "day": "2026-12-17",
   "plan": [
    {
     "t": "9:00–12:00",
-    "w": "ไดคัท Cefrlar KT-250"
+    "w": "วางหน้าเว็บCefrlar KT-250"
    },
    {
-    "t": "13:00–17:00",
+    "t": "13:00–18:00",
     "w": "วางหน้าเว็บCefrlar KT-250"
    }
   ],
   "s": "busy",
   "src": "daily",
-  "task": "ไดคัท Cefrlar KT-250 · วางหน้าเว็บCefrlar KT-250"
+  "task": "วางหน้าเว็บCefrlar KT-250"
  },
  "p": {
-  "at": "16 ธ.ค. 10:07",
-  "day": "2026-12-16",
+  "at": "17 ธ.ค. 10:10",
+  "day": "2026-12-17",
   "s": "none",
   "src": "daily",
   "task": "ยังไม่ส่ง Daily Task"
  },
  "puff": {
-  "at": "16 ธ.ค. 10:07 จาก Daily Task",
-  "day": "2026-12-16",
-  "plan": [
-   {
-    "t": "9:00–10:00",
-    "w": "ไปถ่ายงานที่โกดัง 8:30 เตรียมอุปกรณ์ GC12U-60 GWC-01 (อ่านไม่ชัด)"
-   },
-   {
-    "t": "10:00–12:00",
-    "w": "ไปถ่ายงานที่โกดัง GC12U-60 GWC-01 GC6U-45"
-   },
-   {
-    "t": "13:00–18:00",
-    "w": "เริ่มงานใหม่"
-   }
-  ],
-  "s": "busy",
-  "src": "daily",
-  "task": "ไปถ่ายงานที่โกดัง 8:30 เตรียมอุปกรณ์ GC12U-60 GWC-01 (อ่านไม่ชัด)…"
- },
- "tham": {
-  "at": "16 ธ.ค. 10:07 จาก Daily Task",
-  "day": "2026-12-16",
+  "at": "17 ธ.ค. 10:10 จาก Daily Task",
+  "day": "2026-12-17",
   "plan": [
    {
     "t": "9:00–12:00",
-    "w": "หน้าเว็ป VK4"
+    "w": "DICUT GHD-070"
    },
    {
-    "t": "13:00–17:00",
-    "w": "หน้าเว็ป VK4"
-   },
-   {
-    "t": "17:00–18:00",
-    "w": "ตรวจเว็ป VK4"
+    "t": "13:00–18:00",
+    "w": "ขึ้นงานใหม่ DAICUT"
    }
   ],
   "s": "busy",
   "src": "daily",
-  "task": "หน้าเว็ป VK4 · ตรวจเว็ป VK4"
+  "task": "DICUT GHD-070 · ขึ้นงานใหม่ DAICUT"
+ },
+ "tham": {
+  "at": "17 ธ.ค. 10:10",
+  "day": "2026-12-17",
+  "s": "none",
+  "src": "daily",
+  "task": "ยังไม่ส่ง Daily Task"
  }
 }
