@@ -1,109 +1,235 @@
 {
  "achi": {
-  "at": "17 ธ.ค. 10:10 จาก Daily Task",
-  "day": "2026-12-17",
+  "at": "18 ธ.ค. 11:18 จาก Daily Task",
+  "day": "2026-12-18",
   "plan": [
    {
-    "t": "9:00–12:00",
-    "w": "Dicut & Retouch GLINK GAC12-2"
-   },
-   {
-    "t": "13:00–16:00",
-    "w": "Dicut & Retouch GLINK GAC5-2WB1.8M"
-   },
-   {
-    "t": "16:00–18:00",
+    "t": "9:00–10:00",
     "w": "ทำ VISUAL GLINK GAC5-2"
+   },
+   {
+    "t": "10:00–11:00",
+    "w": "ทำ SPEC GLINK GAC5-2"
+   },
+   {
+    "t": "11:00–12:00",
+    "w": "ทำ VISUAL GLINK GAC12-2"
+   },
+   {
+    "t": "13:00–14:00",
+    "w": "ทำ VISUAL GLINK GAC12-2"
+   },
+   {
+    "t": "14:00–15:00",
+    "w": "ทำ SPEC GLINK GAC12-2"
+   },
+   {
+    "t": "15:00–17:00",
+    "w": "ทำ VISUAL GLINK GAC5-2WB1.8M"
+   },
+   {
+    "t": "17:00–18:00",
+    "w": "ทำ SPEC GLINK GAC5-2WB1.8M"
    }
   ],
   "s": "busy",
   "src": "daily",
-  "task": "Dicut & Retouch GLINK GAC12-2 · Dicut & Retouch GLINK GAC5-2WB1.8M · ทำ VISUAL G…"
+  "task": "ทำ VISUAL GLINK GAC5-2 · ทำ SPEC GLINK GAC5-2 · ทำ VISUAL GLINK GAC12-2 · ทำ SP…"
  },
  "best": {
-  "at": "17 ธ.ค. 10:10",
-  "day": "2026-12-17",
-  "s": "none",
+  "at": "18 ธ.ค. 11:18 จาก Daily Task",
+  "day": "2026-12-18",
+  "plan": [
+   {
+    "t": "9:00–10:00",
+    "w": "Morning Brief อัพเดตงานกับทีม"
+   },
+   {
+    "t": "10:00–11:00",
+    "w": "แจกจ่ายงาน/เช็คข้อมูล/อัพเดตงาน ในTrello"
+   },
+   {
+    "t": "11:00–12:00",
+    "w": "ตรวจงานทีม GAC5-2"
+   },
+   {
+    "t": "13:00–14:00",
+    "w": "Standard Ceflar"
+   },
+   {
+    "t": "14:00–15:00",
+    "w": "เช็คข้อมูล/อัพเดตงาน ในTrello"
+   },
+   {
+    "t": "15:00–16:00",
+    "w": "ตรวจงานทีม KCC1"
+   },
+   {
+    "t": "16:00–17:00",
+    "w": "หารูปแบบการทำงานของAI ให้เข้ากับทีม"
+   },
+   {
+    "t": "17:00–18:00",
+    "w": "ประชุม Glink"
+   }
+  ],
+  "s": "busy",
   "src": "daily",
-  "task": "ยังไม่ส่ง Daily Task"
+  "task": "Morning Brief อัพเดตงานกับทีม · แจกจ่ายงาน/เช็คข้อมูล/อัพเดตงาน ในTrello · ตรวจ…"
  },
  "bill": {
-  "at": "17 ธ.ค. 10:10",
-  "day": "2026-12-17",
-  "s": "none",
+  "at": "18 ธ.ค. 11:18 จาก Daily Task",
+  "day": "2026-12-18",
+  "plan": [
+   {
+    "t": "9:00–10:00",
+    "w": "Update โปรแกรม"
+   },
+   {
+    "t": "10:00–12:00",
+    "w": "Dicut NKC1 / 2 Colors"
+   },
+   {
+    "t": "13:00–18:00",
+    "w": "Dicut NKC1 / 2 Colors"
+   }
+  ],
+  "s": "busy",
   "src": "daily",
-  "task": "ยังไม่ส่ง Daily Task"
+  "task": "Update โปรแกรม · Dicut NKC1 / 2 Colors"
  },
  "boo": {
-  "at": "17 ธ.ค. 10:10",
-  "day": "2026-12-17",
-  "s": "none",
+  "at": "18 ธ.ค. 11:18 จาก Daily Task",
+  "day": "2026-12-18",
+  "plan": [
+   {
+    "t": "9:00–10:00",
+    "w": "เช็คงานติดตามงาน"
+   },
+   {
+    "t": "10:00–12:00",
+    "w": "ทำ Visual Ceflar_MX60"
+   },
+   {
+    "t": "13:00–18:00",
+    "w": "ทำ Visual Ceflar_MX60"
+   }
+  ],
+  "s": "busy",
   "src": "daily",
-  "task": "ยังไม่ส่ง Daily Task"
+  "task": "เช็คงานติดตามงาน · ทำ Visual Ceflar_MX60"
  },
  "boss": {
-  "at": "17 ธ.ค. 10:10 จาก Daily Task",
-  "day": "2026-12-17",
+  "at": "18 ธ.ค. 11:18 จาก Daily Task",
+  "day": "2026-12-18",
   "plan": [
    {
     "t": "9:00–12:00",
-    "w": "ถ่ายภาพทำหน้าWEB_Chat Noir - KCC1"
+    "w": "ถ่ายภาพวางหน้าWEB_Chat Noir - KCC1"
    },
    {
     "t": "13:00–18:30",
-    "w": "ถ่ายภาพทำหน้าWEB_Chat Noir - KCC1"
+    "w": "ถ่ายภาพวางหน้าWEB_Chat Noir - KCC1"
    }
   ],
   "s": "busy",
   "src": "daily",
-  "task": "ถ่ายภาพทำหน้าWEB_Chat Noir - KCC1"
+  "task": "ถ่ายภาพวางหน้าWEB_Chat Noir - KCC1"
  },
  "noey": {
-  "at": "17 ธ.ค. 10:10 จาก Daily Task",
-  "day": "2026-12-17",
+  "at": "18 ธ.ค. 11:18 จาก Daily Task",
+  "day": "2026-12-18",
   "plan": [
    {
-    "t": "9:00–12:00",
-    "w": "วางหน้าเว็บCefrlar KT-250"
+    "t": "9:00–11:00",
+    "w": "วางหน้าเว็บCeflar KT-250"
    },
    {
-    "t": "13:00–18:00",
-    "w": "วางหน้าเว็บCefrlar KT-250"
+    "t": "11:00–12:00",
+    "w": "ส่งตรวจหน้าเว็บCeflar KT-250"
+   },
+   {
+    "t": "13:00–14:00",
+    "w": "แก้หน้าเว็บCeflar KT-250"
+   },
+   {
+    "t": "14:00–15:00",
+    "w": "ทำ Visual Ceflar KT-250"
+   },
+   {
+    "t": "15:00–16:00",
+    "w": "ทำ Spec Ceflar KT-250"
+   },
+   {
+    "t": "16:00–18:00",
+    "w": "รองานใหม่"
    }
   ],
   "s": "busy",
   "src": "daily",
-  "task": "วางหน้าเว็บCefrlar KT-250"
+  "task": "วางหน้าเว็บCeflar KT-250 · ส่งตรวจหน้าเว็บCeflar KT-250 · แก้หน้าเว็บCeflar KT-…"
  },
  "p": {
-  "at": "17 ธ.ค. 10:10",
-  "day": "2026-12-17",
-  "s": "none",
-  "src": "daily",
-  "task": "ยังไม่ส่ง Daily Task"
- },
- "puff": {
-  "at": "17 ธ.ค. 10:10 จาก Daily Task",
-  "day": "2026-12-17",
+  "at": "18 ธ.ค. 11:18 จาก Daily Task",
+  "day": "2026-12-18",
   "plan": [
    {
-    "t": "9:00–12:00",
-    "w": "DICUT GHD-070"
+    "t": "9:00–15:00",
+    "w": "วางหน้าweb GC2 Pro"
    },
    {
-    "t": "13:00–18:00",
-    "w": "ขึ้นงานใหม่ DAICUT"
+    "t": "15:00–18:00",
+    "w": "ถ่ายมุมหน้าweb GC2 Pro"
    }
   ],
   "s": "busy",
   "src": "daily",
-  "task": "DICUT GHD-070 · ขึ้นงานใหม่ DAICUT"
+  "task": "วางหน้าweb GC2 Pro · ถ่ายมุมหน้าweb GC2 Pro"
+ },
+ "puff": {
+  "at": "18 ธ.ค. 11:18 จาก Daily Task",
+  "day": "2026-12-18",
+  "plan": [
+   {
+    "t": "9:00–10:00",
+    "w": "DAICUT GC6U-45 + PNG"
+   },
+   {
+    "t": "10:00–12:00",
+    "w": "DAICUT SHAEL01-SHAEL02"
+   },
+   {
+    "t": "13:00–14:00",
+    "w": "DAICUT SHAEL01-SHAEL02"
+   },
+   {
+    "t": "14:00–18:00",
+    "w": "ขึ้นงาน DAICUT ใหม่"
+   }
+  ],
+  "s": "busy",
+  "src": "daily",
+  "task": "DAICUT GC6U-45 + PNG · DAICUT SHAEL01-SHAEL02 · ขึ้นงาน DAICUT ใหม่"
  },
  "tham": {
-  "at": "17 ธ.ค. 10:10",
-  "day": "2026-12-17",
-  "s": "none",
+  "at": "18 ธ.ค. 11:18 จาก Daily Task",
+  "day": "2026-12-18",
+  "plan": [
+   {
+    "t": "9:00–12:00",
+    "w": "หน้าเว็ป VK4"
+   },
+   {
+    "t": "13:00–15:00",
+    "w": "Visual Spec"
+   },
+   {
+    "t": "15:00–18:00",
+    "w": "ตัวอย่างVM1"
+   }
+  ],
+  "s": "busy",
   "src": "daily",
-  "task": "ยังไม่ส่ง Daily Task"
+  "task": "หน้าเว็ป VK4 · Visual Spec · ตัวอย่างVM1"
  }
 }
