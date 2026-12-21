@@ -1,235 +1,97 @@
 {
  "achi": {
-  "at": "18 ธ.ค. 11:18 จาก Daily Task",
-  "day": "2026-12-18",
-  "plan": [
-   {
-    "t": "9:00–10:00",
-    "w": "ทำ VISUAL GLINK GAC5-2"
-   },
-   {
-    "t": "10:00–11:00",
-    "w": "ทำ SPEC GLINK GAC5-2"
-   },
-   {
-    "t": "11:00–12:00",
-    "w": "ทำ VISUAL GLINK GAC12-2"
-   },
-   {
-    "t": "13:00–14:00",
-    "w": "ทำ VISUAL GLINK GAC12-2"
-   },
-   {
-    "t": "14:00–15:00",
-    "w": "ทำ SPEC GLINK GAC12-2"
-   },
-   {
-    "t": "15:00–17:00",
-    "w": "ทำ VISUAL GLINK GAC5-2WB1.8M"
-   },
-   {
-    "t": "17:00–18:00",
-    "w": "ทำ SPEC GLINK GAC5-2WB1.8M"
-   }
-  ],
-  "s": "busy",
+  "at": "21 ธ.ค. 10:10",
+  "day": "2026-12-21",
+  "s": "none",
   "src": "daily",
-  "task": "ทำ VISUAL GLINK GAC5-2 · ทำ SPEC GLINK GAC5-2 · ทำ VISUAL GLINK GAC12-2 · ทำ SP…"
+  "task": "ยังไม่ส่ง Daily Task"
  },
  "best": {
-  "at": "18 ธ.ค. 11:18 จาก Daily Task",
-  "day": "2026-12-18",
-  "plan": [
-   {
-    "t": "9:00–10:00",
-    "w": "Morning Brief อัพเดตงานกับทีม"
-   },
-   {
-    "t": "10:00–11:00",
-    "w": "แจกจ่ายงาน/เช็คข้อมูล/อัพเดตงาน ในTrello"
-   },
-   {
-    "t": "11:00–12:00",
-    "w": "ตรวจงานทีม GAC5-2"
-   },
-   {
-    "t": "13:00–14:00",
-    "w": "Standard Ceflar"
-   },
-   {
-    "t": "14:00–15:00",
-    "w": "เช็คข้อมูล/อัพเดตงาน ในTrello"
-   },
-   {
-    "t": "15:00–16:00",
-    "w": "ตรวจงานทีม KCC1"
-   },
-   {
-    "t": "16:00–17:00",
-    "w": "หารูปแบบการทำงานของAI ให้เข้ากับทีม"
-   },
-   {
-    "t": "17:00–18:00",
-    "w": "ประชุม Glink"
-   }
-  ],
-  "s": "busy",
+  "at": "21 ธ.ค. 10:10",
+  "day": "2026-12-21",
+  "s": "none",
   "src": "daily",
-  "task": "Morning Brief อัพเดตงานกับทีม · แจกจ่ายงาน/เช็คข้อมูล/อัพเดตงาน ในTrello · ตรวจ…"
+  "task": "ยังไม่ส่ง Daily Task"
  },
  "bill": {
-  "at": "18 ธ.ค. 11:18 จาก Daily Task",
-  "day": "2026-12-18",
-  "plan": [
-   {
-    "t": "9:00–10:00",
-    "w": "Update โปรแกรม"
-   },
-   {
-    "t": "10:00–12:00",
-    "w": "Dicut NKC1 / 2 Colors"
-   },
-   {
-    "t": "13:00–18:00",
-    "w": "Dicut NKC1 / 2 Colors"
-   }
-  ],
-  "s": "busy",
-  "src": "daily",
-  "task": "Update โปรแกรม · Dicut NKC1 / 2 Colors"
- },
- "boo": {
-  "at": "18 ธ.ค. 11:18 จาก Daily Task",
-  "day": "2026-12-18",
-  "plan": [
-   {
-    "t": "9:00–10:00",
-    "w": "เช็คงานติดตามงาน"
-   },
-   {
-    "t": "10:00–12:00",
-    "w": "ทำ Visual Ceflar_MX60"
-   },
-   {
-    "t": "13:00–18:00",
-    "w": "ทำ Visual Ceflar_MX60"
-   }
-  ],
-  "s": "busy",
-  "src": "daily",
-  "task": "เช็คงานติดตามงาน · ทำ Visual Ceflar_MX60"
- },
- "boss": {
-  "at": "18 ธ.ค. 11:18 จาก Daily Task",
-  "day": "2026-12-18",
+  "at": "21 ธ.ค. 10:10 จาก Daily Task",
+  "day": "2026-12-21",
   "plan": [
    {
     "t": "9:00–12:00",
-    "w": "ถ่ายภาพวางหน้าWEB_Chat Noir - KCC1"
+    "w": "Dicut NKC1 / 2 Colors"
    },
    {
-    "t": "13:00–18:30",
-    "w": "ถ่ายภาพวางหน้าWEB_Chat Noir - KCC1"
+    "t": "13:00–17:00",
+    "w": "Dicut NKC1 / 2 Colors"
+   },
+   {
+    "t": "17:00–18:00",
+    "w": "PNG NKC1 / 2 Colors"
    }
   ],
   "s": "busy",
   "src": "daily",
-  "task": "ถ่ายภาพวางหน้าWEB_Chat Noir - KCC1"
+  "task": "Dicut NKC1 / 2 Colors · PNG NKC1 / 2 Colors"
+ },
+ "boo": {
+  "at": "21 ธ.ค. 10:10",
+  "day": "2026-12-21",
+  "s": "none",
+  "src": "daily",
+  "task": "ยังไม่ส่ง Daily Task"
+ },
+ "boss": {
+  "at": "21 ธ.ค. 10:10",
+  "day": "2026-12-21",
+  "s": "none",
+  "src": "daily",
+  "task": "ยังไม่ส่ง Daily Task"
  },
  "noey": {
-  "at": "18 ธ.ค. 11:18 จาก Daily Task",
-  "day": "2026-12-18",
-  "plan": [
-   {
-    "t": "9:00–11:00",
-    "w": "วางหน้าเว็บCeflar KT-250"
-   },
-   {
-    "t": "11:00–12:00",
-    "w": "ส่งตรวจหน้าเว็บCeflar KT-250"
-   },
-   {
-    "t": "13:00–14:00",
-    "w": "แก้หน้าเว็บCeflar KT-250"
-   },
-   {
-    "t": "14:00–15:00",
-    "w": "ทำ Visual Ceflar KT-250"
-   },
-   {
-    "t": "15:00–16:00",
-    "w": "ทำ Spec Ceflar KT-250"
-   },
-   {
-    "t": "16:00–18:00",
-    "w": "รองานใหม่"
-   }
-  ],
-  "s": "busy",
+  "at": "21 ธ.ค. 10:10",
+  "day": "2026-12-21",
+  "s": "none",
   "src": "daily",
-  "task": "วางหน้าเว็บCeflar KT-250 · ส่งตรวจหน้าเว็บCeflar KT-250 · แก้หน้าเว็บCeflar KT-…"
+  "task": "ยังไม่ส่ง Daily Task"
  },
  "p": {
-  "at": "18 ธ.ค. 11:18 จาก Daily Task",
-  "day": "2026-12-18",
-  "plan": [
-   {
-    "t": "9:00–15:00",
-    "w": "วางหน้าweb GC2 Pro"
-   },
-   {
-    "t": "15:00–18:00",
-    "w": "ถ่ายมุมหน้าweb GC2 Pro"
-   }
-  ],
-  "s": "busy",
+  "at": "21 ธ.ค. 10:10",
+  "day": "2026-12-21",
+  "s": "none",
   "src": "daily",
-  "task": "วางหน้าweb GC2 Pro · ถ่ายมุมหน้าweb GC2 Pro"
+  "task": "ยังไม่ส่ง Daily Task"
  },
  "puff": {
-  "at": "18 ธ.ค. 11:18 จาก Daily Task",
-  "day": "2026-12-18",
+  "at": "21 ธ.ค. 10:10",
+  "day": "2026-12-21",
+  "s": "none",
+  "src": "daily",
+  "task": "ยังไม่ส่ง Daily Task"
+ },
+ "tham": {
+  "at": "21 ธ.ค. 10:10 จาก Daily Task",
+  "day": "2026-12-21",
   "plan": [
    {
     "t": "9:00–10:00",
-    "w": "DAICUT GC6U-45 + PNG"
+    "w": "หาเรฟ VM1"
    },
    {
     "t": "10:00–12:00",
-    "w": "DAICUT SHAEL01-SHAEL02"
+    "w": "ตัวอย่างVM1"
    },
    {
     "t": "13:00–14:00",
-    "w": "DAICUT SHAEL01-SHAEL02"
+    "w": "ส่งตรวจ"
    },
    {
     "t": "14:00–18:00",
-    "w": "ขึ้นงาน DAICUT ใหม่"
+    "w": "WEB BM1"
    }
   ],
   "s": "busy",
   "src": "daily",
-  "task": "DAICUT GC6U-45 + PNG · DAICUT SHAEL01-SHAEL02 · ขึ้นงาน DAICUT ใหม่"
- },
- "tham": {
-  "at": "18 ธ.ค. 11:18 จาก Daily Task",
-  "day": "2026-12-18",
-  "plan": [
-   {
-    "t": "9:00–12:00",
-    "w": "หน้าเว็ป VK4"
-   },
-   {
-    "t": "13:00–15:00",
-    "w": "Visual Spec"
-   },
-   {
-    "t": "15:00–18:00",
-    "w": "ตัวอย่างVM1"
-   }
-  ],
-  "s": "busy",
-  "src": "daily",
-  "task": "หน้าเว็ป VK4 · Visual Spec · ตัวอย่างVM1"
+  "task": "หาเรฟ VM1 · ตัวอย่างVM1 · ส่งตรวจ · WEB BM1"
  }
 }
