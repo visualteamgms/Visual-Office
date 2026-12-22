@@ -1,97 +1,131 @@
 {
  "achi": {
-  "at": "21 ธ.ค. 10:10",
-  "day": "2026-12-21",
-  "s": "none",
+  "at": "22 ธ.ค. 10:10 จาก Daily Task",
+  "day": "2026-12-22",
+  "plan": [
+   {
+    "t": "9:00–10:00",
+    "w": "ทำ VISUAL Ceflar CFJK4S"
+   },
+   {
+    "t": "10:00–11:00",
+    "w": "ทำ VISUAL Ceflar XTJM-1"
+   },
+   {
+    "t": "11:00–12:00",
+    "w": "ทำ VISUAL Ceflar XTJS-2"
+   },
+   {
+    "t": "13:00–14:00",
+    "w": "ทำ SPEC Ceflar CFJK4S"
+   },
+   {
+    "t": "14:00–15:00",
+    "w": "ทำ SPEC Ceflar XTJM-1"
+   },
+   {
+    "t": "15:00–16:00",
+    "w": "ทำ SPEC Ceflar XTJM-2"
+   },
+   {
+    "t": "16:00–18:00",
+    "w": "Dicut and Retouch Ceflar CSH-39"
+   }
+  ],
+  "s": "busy",
   "src": "daily",
-  "task": "ยังไม่ส่ง Daily Task"
+  "task": "ทำ VISUAL Ceflar CFJK4S · ทำ VISUAL Ceflar XTJM-1 · ทำ VISUAL Ceflar XTJS-2…"
  },
  "best": {
-  "at": "21 ธ.ค. 10:10",
-  "day": "2026-12-21",
+  "at": "22 ธ.ค. 10:10",
+  "day": "2026-12-22",
   "s": "none",
   "src": "daily",
   "task": "ยังไม่ส่ง Daily Task"
  },
  "bill": {
-  "at": "21 ธ.ค. 10:10 จาก Daily Task",
-  "day": "2026-12-21",
-  "plan": [
-   {
-    "t": "9:00–12:00",
-    "w": "Dicut NKC1 / 2 Colors"
-   },
-   {
-    "t": "13:00–17:00",
-    "w": "Dicut NKC1 / 2 Colors"
-   },
-   {
-    "t": "17:00–18:00",
-    "w": "PNG NKC1 / 2 Colors"
-   }
-  ],
-  "s": "busy",
+  "at": "22 ธ.ค. 10:10",
+  "day": "2026-12-22",
+  "s": "none",
   "src": "daily",
-  "task": "Dicut NKC1 / 2 Colors · PNG NKC1 / 2 Colors"
+  "task": "ยังไม่ส่ง Daily Task"
  },
  "boo": {
-  "at": "21 ธ.ค. 10:10",
-  "day": "2026-12-21",
+  "at": "22 ธ.ค. 10:10",
+  "day": "2026-12-22",
   "s": "none",
   "src": "daily",
   "task": "ยังไม่ส่ง Daily Task"
  },
  "boss": {
-  "at": "21 ธ.ค. 10:10",
-  "day": "2026-12-21",
-  "s": "none",
+  "at": "22 ธ.ค. 10:10 จาก Daily Task",
+  "day": "2026-12-22",
+  "plan": [
+   {
+    "t": "9:00–12:00",
+    "w": "ทำแก้ไขหน้าWEB_Chat Noir - KCC1"
+   },
+   {
+    "t": "13:00–18:30",
+    "w": "ทำแก้ไขหน้าWEB_Chat Noir - KCC1"
+   }
+  ],
+  "s": "busy",
   "src": "daily",
-  "task": "ยังไม่ส่ง Daily Task"
+  "task": "ทำแก้ไขหน้าWEB_Chat Noir - KCC1"
  },
  "noey": {
-  "at": "21 ธ.ค. 10:10",
-  "day": "2026-12-21",
-  "s": "none",
+  "at": "22 ธ.ค. 10:10 จาก Daily Task",
+  "day": "2026-12-22",
+  "plan": [
+   {
+    "t": "9:00–10:00",
+    "w": "แก้ visual GWM-017"
+   },
+   {
+    "t": "10:00–11:00",
+    "w": "แก้ SPEC GWM-017"
+   },
+   {
+    "t": "11:00–12:00",
+    "w": "ทำVisual Glink08"
+   },
+   {
+    "t": "13:00–16:00",
+    "w": "ทำVisual Glink08"
+   },
+   {
+    "t": "16:00–17:00",
+    "w": "ทำSpecGlink08"
+   },
+   {
+    "t": "17:00–18:00",
+    "w": "ทำ visual GHD020 V2 USB Mini"
+   }
+  ],
+  "s": "busy",
   "src": "daily",
-  "task": "ยังไม่ส่ง Daily Task"
+  "task": "แก้ visual GWM-017 · แก้ SPEC GWM-017 · ทำVisual Glink08 · ทำSpecGlink08"
  },
  "p": {
-  "at": "21 ธ.ค. 10:10",
-  "day": "2026-12-21",
+  "at": "22 ธ.ค. 10:10",
+  "day": "2026-12-22",
   "s": "none",
   "src": "daily",
   "task": "ยังไม่ส่ง Daily Task"
  },
  "puff": {
-  "at": "21 ธ.ค. 10:10",
-  "day": "2026-12-21",
+  "at": "22 ธ.ค. 10:10",
+  "day": "2026-12-22",
   "s": "none",
   "src": "daily",
   "task": "ยังไม่ส่ง Daily Task"
  },
  "tham": {
-  "at": "21 ธ.ค. 10:10 จาก Daily Task",
-  "day": "2026-12-21",
-  "plan": [
-   {
-    "t": "9:00–10:00",
-    "w": "หาเรฟ VM1"
-   },
-   {
-    "t": "10:00–12:00",
-    "w": "ตัวอย่างVM1"
-   },
-   {
-    "t": "13:00–14:00",
-    "w": "ส่งตรวจ"
-   },
-   {
-    "t": "14:00–18:00",
-    "w": "WEB BM1"
-   }
-  ],
-  "s": "busy",
+  "at": "22 ธ.ค. 10:10",
+  "day": "2026-12-22",
+  "s": "none",
   "src": "daily",
-  "task": "หาเรฟ VM1 · ตัวอย่างVM1 · ส่งตรวจ · WEB BM1"
+  "task": "ยังไม่ส่ง Daily Task"
  }
 }
