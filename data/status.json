@@ -1,15 +1,11 @@
 {
  "achi": {
-  "at": "29 ธ.ค. 10:08 จาก Daily Task",
-  "day": "2026-12-29",
+  "at": "30 ธ.ค. 10:10 จาก Daily Task",
+  "day": "2026-12-30",
   "plan": [
    {
-    "t": "9:00–11:00",
-    "w": "ปรับแก้ Ref WEB Nubwo NBL29"
-   },
-   {
-    "t": "11:00–12:00",
-    "w": "เริ่มทำ WEB Nubwo NBL29"
+    "t": "9:00–12:00",
+    "w": "ทำ WEB Nubwo NBL29"
    },
    {
     "t": "13:00–18:00",
@@ -18,120 +14,138 @@
   ],
   "s": "busy",
   "src": "daily",
-  "task": "ปรับแก้ Ref WEB Nubwo NBL29 · เริ่มทำ WEB Nubwo NBL29 · ทำ WEB Nubwo NBL29"
+  "task": "ทำ WEB Nubwo NBL29"
  },
  "best": {
-  "at": "29 ธ.ค. 10:08 จาก Daily Task",
-  "day": "2026-12-29",
+  "at": "30 ธ.ค. 10:10 จาก Daily Task",
+  "day": "2026-12-30",
   "plan": [
    {
     "t": "9:00–10:00",
-    "w": "Morning Brief อัพเดตงานกับทีม/ตรวจงาน PMX300"
+    "w": "Morning Brief อัพเดตงานกับทีม"
    },
    {
     "t": "10:00–11:00",
-    "w": "ตรวจงาน บรีฟงานถ่าย"
+    "w": "ไดคัท GCA-17"
    },
    {
     "t": "11:00–12:00",
-    "w": "Dicut NSP02"
+    "w": "Report ประจำเดือนธันวาคม"
    },
    {
     "t": "13:00–15:00",
     "w": "เซทระบบหาREF ด้วย AI"
    },
    {
-    "t": "15:00–17:00",
-    "w": "อัพเดตเทรนด์หน้าเว็บประจำปี 2027"
-   },
-   {
-    "t": "17:00–18:00",
-    "w": "ตรวจงาน ใส่ข้อมูล Recheck ข้อมูล ส่งงาน"
+    "t": "15:00–18:00",
+    "w": "วางแนวทางระบบการทำงานในปี2027"
    }
   ],
   "s": "busy",
   "src": "daily",
-  "task": "Morning Brief อัพเดตงานกับทีม/ตรวจงาน PMX300 · ตรวจงาน บรีฟงานถ่าย · Dicut NSP02"
+  "task": "Morning Brief อัพเดตงานกับทีม · ไดคัท GCA-17 · Report ประจำเดือนธันวาคม"
  },
  "bill": {
-  "at": "29 ธ.ค. 10:08 จาก Daily Task",
-  "day": "2026-12-29",
+  "at": "30 ธ.ค. 10:10 จาก Daily Task",
+  "day": "2026-12-30",
   "plan": [
    {
     "t": "9:00–10:00",
-    "w": "PNG EGA JJK SS2 MM10 + Dicut PMX-900"
+    "w": "เริ่ม Dicut LUMIRA LS-903"
    },
    {
-    "t": "10:00–12:00",
-    "w": "Dicut CEFLAR PMX-900"
+    "t": "10:00–11:00",
+    "w": "Dicut LUMIRA LS-903"
    },
    {
-    "t": "13:00–18:00",
-    "w": "Dicut CEFLAR PMX-900"
+    "t": "11:00–12:00",
+    "w": "เริ่ม Dicut LUMIRA LS-905"
+   },
+   {
+    "t": "13:00–14:30",
+    "w": "เริ่ม Dicut LUMIRA LS-904"
+   },
+   {
+    "t": "14:30–16:00",
+    "w": "Dicut LUMIRA LS-904"
+   },
+   {
+    "t": "16:00–17:00",
+    "w": "เริ่ม Dicut LUMIRA LS-905"
+   },
+   {
+    "t": "17:00–18:00",
+    "w": "Dicut LUMIRA LS-905"
    }
   ],
   "s": "busy",
   "src": "daily",
-  "task": "PNG EGA JJK SS2 MM10 + Dicut PMX-900 · Dicut CEFLAR PMX-900"
+  "task": "เริ่ม Dicut LUMIRA LS-903 · Dicut LUMIRA LS-903 · เริ่ม Dicut LUMIRA LS-905"
  },
  "boo": {
-  "at": "29 ธ.ค. 10:08",
-  "day": "2026-12-29",
+  "at": "30 ธ.ค. 10:10",
+  "day": "2026-12-30",
   "s": "none",
   "src": "daily",
   "task": "ยังไม่ส่ง Daily Task"
  },
  "boss": {
-  "at": "29 ธ.ค. 10:08 จาก Daily Task",
-  "day": "2026-12-29",
+  "at": "30 ธ.ค. 10:10 จาก Daily Task",
+  "day": "2026-12-30",
   "plan": [
    {
     "t": "9:00–12:00",
-    "w": "แก้ไขหน้าWEB_NBL30"
+    "w": "หาเรฟ_NKC1"
    },
    {
     "t": "13:00–18:30",
-    "w": "แก้ไขหน้าWEB_NBL30"
+    "w": "หาเรฟ_NKC1"
    }
   ],
   "s": "busy",
   "src": "daily",
-  "task": "แก้ไขหน้าWEB_NBL30"
+  "task": "หาเรฟ_NKC1"
  },
  "noey": {
-  "at": "29 ธ.ค. 10:08",
-  "day": "2026-12-29",
-  "s": "none",
+  "at": "30 ธ.ค. 10:10 จาก Daily Task",
+  "day": "2026-12-30",
+  "plan": [
+   {
+    "t": "9:00–12:00",
+    "w": "ทำ Visual GC6U45"
+   },
+   {
+    "t": "13:00–18:00",
+    "w": "ทำ Visual GC6U45"
+   }
+  ],
+  "s": "busy",
   "src": "daily",
-  "task": "ยังไม่ส่ง Daily Task"
+  "task": "ทำ Visual GC6U45"
  },
  "p": {
-  "at": "29 ธ.ค. 10:08",
-  "day": "2026-12-29",
+  "at": "30 ธ.ค. 10:10",
+  "day": "2026-12-30",
   "s": "none",
   "src": "daily",
   "task": "ยังไม่ส่ง Daily Task"
  },
  "puff": {
-  "at": "29 ธ.ค. 10:08 จาก Daily Task",
-  "day": "2026-12-29",
+  "at": "30 ธ.ค. 10:10 จาก Daily Task",
+  "day": "2026-12-30",
   "plan": [
    {
     "t": "9:00–12:00",
-    "w": "เริ่มถ่าย-Glink"
-   },
-   {
-    "t": "13:00–18:00",
-    "w": "เริ่มถ่าย-Glink"
+    "w": "ไดคัด PPC6-24 GL-010"
    }
   ],
   "s": "busy",
   "src": "daily",
-  "task": "เริ่มถ่าย-Glink"
+  "task": "ไดคัด PPC6-24 GL-010"
  },
  "tham": {
-  "at": "29 ธ.ค. 10:08",
-  "day": "2026-12-29",
+  "at": "30 ธ.ค. 10:10",
+  "day": "2026-12-30",
   "s": "none",
   "src": "daily",
   "task": "ยังไม่ส่ง Daily Task"
