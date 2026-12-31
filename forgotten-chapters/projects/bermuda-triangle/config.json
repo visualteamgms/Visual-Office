@@ -1095,11 +1095,11 @@
    },
    "params": {
     "gone": 60,
-    "lead": -1.6
+    "lead": -0.9
    }
   },
   "y": 150,
-  "w": 840,
+  "w": 840, "shade": 0.4,
   "lines": [
    {
     "t": "THE BERMUDA",
