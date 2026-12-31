@@ -22,7 +22,7 @@ export function build(renderer, { view = 'wide' } = {}) {
     const dc = Math.hypot(x - cam.position.x, z - cam.position.z); return { x, z, y: h(x, z), ry, kind: b.k, ph: b.k === 'graze' ? t * 0.28 + b.ph : (t * b.v) / (b.k === 'run' ? 0.46 : 1.05) + b.ph, s: b.s, lod: dc < (wide ? 21 : 26) ? 'mid' : 'low' };
   }, { cast: true, maxMid: 700 });
   const heroes = wide ? [] : farm ? [new HeroEmu(scene, { seed: 4 })] : [new HeroEmu(scene, {}), new HeroEmu(scene, { seed: 2, scale: 0.95 }), new HeroEmu(scene, { seed: 3, scale: 1.03 })];
-  const F = farm ? person('farmer') : null; if (F) { F.position.set(0.05, 0, 0); scene.add(F); }
+  const F = farm ? person('farmer') : null; if (F) { F.position.set(0.05, 0, 0); scene.add(F); F.rig.hips.children[1].scale.set(1.035, 0.8, 0.75); }
   const fx = warmFx(new Puffs(520)); scene.add(fx.mesh); const R = rng(9); for (let i = 0; i < (wide ? 210 : 120); i++) fx.puff({ o: [R.range(wide ? -24 : -9, wide ? 24 : 9), 0.3, wide ? R.range(-60, -6) : R.range(-26, -7)], v: [R.range(-0.4, 0.4), 0.3, 0], t: R.range(-5, 6), life: R.range(3, 6), s0: 0.7, s1: wide ? 4.2 : 2.6, a: 0.2, col: R.pick(DUST), wind: [farm ? -1 : 1, 0.05, 0.1], rise: 0.12 });
   S.update = (t, dur, p) => {
     L.env.tick(t); wheat.tick(t + 5); wp.tick(t); flock.update(t); fx.update(t, cam); const u = clamp(t / dur), e = easeInOut(u);
@@ -30,7 +30,7 @@ export function build(renderer, { view = 'wide' } = {}) {
     if (farm) {
       const a = p.hat ?? 0.9, k0 = smooth(a - 0.75, a, t), k1 = smooth(a, a + 1.15, t), shake = smooth(a + 1.0, a + 1.4, t) * Math.sin((t - a) * 3.4) * 0.16, hx = lerp(lerp(-0.25, -0.16, k0), -0.12, k1), hy = lerp(lerp(-0.08, 0.72, k0), 0.2, k1), hz = lerp(lerp(0.06, 0.18, k0), 0.33, k1);
       stance(F, { hands: [[hx, hy, hz], [0.225, -0.09, 0.06 + 0.02 * Math.sin(t)]], poles: [[-1, -0.25, -0.1]], head: [0.03 - 0.06 * k1, 0.1 * (1 - k1) + shake + 0.35 * (1 - smooth(0.0, 0.7, t)), 0.02 * Math.sin(t)], look: [0.25 * Math.sin(t * 1.7) * k1, 0.05], blink: Math.max(blinks(t, 0.2), t > a + 1.55 && t < a + 1.8 ? 1 : 0), brow: 0.25 + 0.75 * k1, breathe: Math.sin(t * 2) + k1, hat: k1 > 0 ? [hx + 0.03, hy + 0.05, hz + 0.1, 1.05, 0, 0.12, k1] : null, wrist: [-0.4 * k1, 0], roll: 0.015 * Math.sin(t * 0.8) });
-      const v = speedOf('run') * 0.72, X = 3.6 - v * (t - 0.75); heroes[0].set(pose('run', (t / 0.46) * 0.72)); heroes[0].g.position.set(X, 0, 1.25); heroes[0].g.rotation.y = -Math.PI / 2; heroes[0].g.visible = Math.abs(X) < 4.4;
+      const v = speedOf('run') * 0.72, X = 3.6 - v * (t - 0.75); heroes[0].set(pose('run', (t / 0.46) * 0.72)); heroes[0].g.position.set(X, 0, -1.7); heroes[0].g.rotation.y = -Math.PI / 2; heroes[0].g.visible = Math.abs(X) < 4.4;
       cam.fov = 25; cam.position.set(lerp(0.75, 0.45, e), lerp(1.55, 1.6, e), lerp(4.5, 3.35, e)); cam.lookAt(lerp(0.1, 0.05, e), lerp(1.24, 1.38, e), 0); S.look.focus = cam.position.distanceTo(V(0, 1.55, 0.1)); S.look.aperture = 0.22; return;
     }
     // crops: one feeding by the gap, one stepping over the fallen rail, one trotting behind
