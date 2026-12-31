@@ -58,9 +58,9 @@ const Rule = ({ w, k, accent }) => (<svg width={w} height="22" viewBox={`0 0 ${w
 /** elegant key fact: lines [{t, size, at, hot}] rise softly between two gilt rules */
 const Stat = ({ c, t, accent }) => {
   const k = t - c.start, out = interpolate(t, [c.end - 0.35, c.end], [1, 0], cl), r = interpolate(k, [0, 0.7], [0, 1], { ...cl, easing: ease });
-  return (<div style={{ position: 'absolute', left: 60, right: 60, top: c.y ?? 300, textAlign: 'center', opacity: out }}><Rule w={c.w ?? 560} k={r} accent={accent} />
+  return (<div style={{ position: 'absolute', left: 60, right: 60, top: c.y ?? 300, textAlign: 'center', opacity: out }}>{c.shade ? <div style={{ position: 'absolute', left: -60, right: -60, top: -190, bottom: -190, opacity: r * c.shade, background: 'radial-gradient(ellipse 62% 50% at 50% 50%, rgba(10,18,34,.92), rgba(10,18,34,.55) 45%, rgba(10,18,34,0) 100%)' }} /> : null}<div style={{ position: 'relative' }}><Rule w={c.w ?? 560} k={r} accent={accent} />
     {c.lines.map((l, i) => { const at = l.at ?? i * 0.2, p = interpolate(k, [at, at + 0.5], [0, 1], { ...cl, easing: ease }); return (<div key={i} style={{ ...SERIF, fontSize: l.size ?? 104, lineHeight: 1.12, letterSpacing: `${0.03 + 0.05 * p}em`, marginRight: `-${0.03 + 0.05 * p}em`, whiteSpace: 'nowrap', color: l.hot ? accent : SERIF.color, opacity: p, transform: `translateY(${(1 - p) * 26}px)` }}>{l.t}</div>); })}
-    <Rule w={c.w ?? 560} k={r} accent={accent} /></div>);
+    <Rule w={c.w ?? 560} k={r} accent={accent} /></div></div>);
 };
 /** small channel mark: open-book glyph and spaced capitals */
 const Brand = ({ c, t, accent }) => { const o = interpolate(t, [c.start, c.start + 0.5, c.end - 0.4, c.end], [0, c.opacity ?? 0.9, c.opacity ?? 0.9, 0], cl); return (<div style={{ position: 'absolute', left: 0, right: 0, top: c.y ?? 1510, textAlign: 'center', opacity: o }}><svg width="64" height="44" viewBox="0 0 64 44" style={{ display: 'block', margin: '0 auto 10px', filter: 'drop-shadow(0 2px 5px rgba(8,12,24,.8))' }}><path d="M32 9 C24 2 12 2 4 5 V36 C12 33 24 33 32 40 C40 33 52 33 60 36 V5 C52 2 40 2 32 9 Z M32 9 V40" fill="rgba(16,26,46,.45)" stroke={accent} strokeWidth="3.4" strokeLinejoin="round" /></svg><div style={{ ...SERIF, fontSize: 36, letterSpacing: '.3em', marginRight: '-.3em' }}>{c.text.toUpperCase()}</div></div>); };

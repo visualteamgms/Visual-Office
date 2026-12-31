@@ -15,5 +15,11 @@ import * as arrive from './arrive.js';
 import * as scatter from './scatter.js';
 import * as chase from './chase.js';
 import * as hill from './hill.js';
+import * as air from './air.js';
+import * as cockpit from './cockpit.js';
+import * as radio from './radio.js';
+import * as airfield from './airfield.js';
+import * as earth from './earth.js';
+import * as deep from './deep.js';
 /** Register new scene modules here; each exports build(renderer, options) -> {scene, camera, look, sunDir, update(t, dur, params)} */
-export const SCENES = { harbour, gun, school, globe, throne, gate, letter, street, book, dawn, portrait, map, herd, arrive, scatter, chase, hill };
+export const SCENES = { harbour, gun, school, globe, throne, gate, letter, street, book, dawn, portrait, map, herd, arrive, scatter, chase, hill, air, cockpit, radio, airfield, earth, deep };

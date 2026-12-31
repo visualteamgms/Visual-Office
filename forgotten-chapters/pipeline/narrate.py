@@ -2,7 +2,7 @@
 
 Produces .cache/<slug>/narration.wav (48 kHz) and words.json.
 """
-import difflib, json, re, sys
+import difflib, hashlib, json, re, subprocess, sys
 from pathlib import Path
 import numpy as np, soundfile as sf
 from scipy.signal import resample_poly, butter, sosfilt
@@ -95,18 +95,65 @@ def soothing(a):
     return a / np.abs(a).max() * 0.85
 
 
-def run(cfg, out: Path):
+def kokoro_speaker(v):
     from kokoro_onnx import Kokoro
-    k = Kokoro(str(ROOT / "models/kokoro-v1.0.onnx"), str(ROOT / "models/voices-v1.0.bin"))
-    v = cfg["voice"]
-    style = sum(k.get_voice_style(n) * w for n, w in v["blend"].items())
-    rec = recogniser()
+    k = Kokoro(str(ROOT / "models/kokoro-v1.0.onnx"), str(ROOT / "models/voices-v1.0.bin")); style = sum(k.get_voice_style(n) * w for n, w in v["blend"].items())
+    def speak(L):
+        a, sr = k.create(L.get("say", L["text"]), voice=style, speed=v["speed"] * L.get("speed", 1), lang=v["lang"]); return trim(a, sr), sr
+    return speak
+
+
+def movement(a, sr):
+    """Pitch (Hz) and its spread in semitones: a flat reading is what makes a voice sound synthetic."""
+    a = sosfilt(butter(2, [60, 900], "bp", fs=sr, output="sos"), a); w, th, o = int(.04 * sr), np.sqrt((a ** 2).mean()) * .6, []
+    for i in range(0, len(a) - w, int(.012 * sr)):
+        x = a[i:i + w] - a[i:i + w].mean()
+        if np.sqrt((x ** 2).mean()) < th: continue
+        r = np.correlate(x, x, "full")[w - 1:]; lo, hi = sr // 220, sr // 62; k = lo + r[lo:hi].argmax()
+        if r[k] > .5 * r[0]: o.append(sr / k)
+    return (float(np.median(o)), float(12 * np.log2(np.percentile(o, 90) / np.percentile(o, 10)))) if len(o) > 5 else (0., 0.)
+
+
+RUBBER = 'rubberband' in subprocess.run(['ffmpeg', '-hide_banner', '-filters'], capture_output=True, text=True).stdout
+def pocket_speaker(v, rec, log):
+    """Pocket TTS continues a short recording of a real voice. Each line gets several takes; the clearest, most natural one is kept."""
+    import sherpa_onnx as so
+    d = ROOT / "models/pocket-tts"; f = lambda n: str(d / n)
+    tts = so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(num_threads=4, pocket=so.OfflineTtsPocketModelConfig(lm_flow=f("lm_flow.onnx"), lm_main=f("lm_main.onnx"), encoder=f("encoder.onnx"), decoder=f("decoder.onnx"), text_conditioner=f("text_conditioner.onnx"), vocab_json=f("vocab.json"), token_scores_json=f("token_scores.json")))))
+    ref, rsr = sf.read(ROOT / v["reference"], dtype="float32")
+    def speak(L):
+        text = L.get("say", L["text"]); want = [norm(w) for w in re.split(r"[\s\-]+", text) if norm(w)]; best = None
+        for seed in ([L["take"]] if "take" in L else range(1, v.get("takes", 5) + 1)):
+            g = so.GenerationConfig(); g.reference_audio = ref; g.reference_sample_rate = rsr; g.num_steps = v.get("steps", 8); g.extra = {"seed": str(seed), "temperature": str(L.get("temperature", v.get("temperature", .7)))}
+            ck = ROOT / ".cache/takes" / (hashlib.sha1(json.dumps([text, v["reference"], g.num_steps, g.extra]).encode()).hexdigest() + ".wav")
+            if not ck.exists(): r = tts.generate(text, g); ck.parent.mkdir(parents=True, exist_ok=True); sf.write(ck, np.array(r.samples), r.sample_rate, subtype="FLOAT")
+            a, sr = sf.read(ck, dtype="float64"); a = trim(a, sr); h, _ = heard_words(rec, resample_poly(a, 2, 3).astype(np.float32), 16000)
+            m = difflib.SequenceMatcher(None, "".join(want), "".join(x[0] for x in h), autojunk=False).ratio(); f0, rng = movement(a, sr); wps = len(want) / (len(a) / sr)
+            score = 3 * m + .05 * min(rng, 9) - .8 * abs(np.log(f0 / v.get("pitch", f0 or 1))) - .45 * abs(wps - L.get("rate", v.get("rate", 2.6))) if f0 else -9
+            log.append(f"{L['id']} take {seed}: match {m:.2f} pitch {f0:.0f} Hz movement {rng:.1f} st, {wps:.2f} words/s, score {score:.2f}")
+            if best is None or score > best[0]: best = (score, a, sr)
+        a, sr = best[1], best[2]; slow = max(.92, min(1, v.get("ceiling", 3.0) / (len(want) / (len(a) / sr))))   # ease hurried lines by at most 8 %
+        if slow < .995: q = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "f64le", "-ar", str(sr), "-ac", "1", "-i", "-", "-af", f"rubberband=tempo={slow:.4f}:formant=preserved:pitchq=quality" if RUBBER else f"atempo={slow:.4f}", "-f", "f64le", "-"], input=a.astype("<f8").tobytes(), capture_output=True, check=True); a = np.frombuffer(q.stdout, "<f8").copy()
+        return a, sr
+    return speak
+
+
+def human(a):
+    """Light touch for a voice that is already natural: close-mic warmth, no levelling, faint room so pauses are never digital silence."""
+    from scipy.ndimage import uniform_filter1d
+    f = lambda x, *b: sosfilt(butter(*b, fs=SR, output="sos"), x)
+    a = f(a, 2, 55, "hp"); a = a + .22 * f(a, 1, [90, 240], "bp") + .10 * f(a, 1, [5000, 11000], "bp"); s = f(a, 2, [5200, 9500], "bp"); e = np.sqrt(uniform_filter1d(s ** 2, 480) + 1e-10); a = a - s * (1 - np.minimum(1, (.013 / e) ** .5))
+    env = np.sqrt(uniform_filter1d(a ** 2, 9600) + 1e-9); a = a * uniform_filter1d(np.where(env > .02, (.09 / np.maximum(env, .02)) ** .2, (.09 / .02) ** .2), 9600); a = a / np.abs(a).max() * .85
+    n = np.random.default_rng(3).normal(size=len(a)); room = f(n, 1, [90, 1400], "bp"); return a + room / np.sqrt((room ** 2).mean()) * 10 ** (-63 / 20)
+
+
+def run(cfg, out: Path):
+    v = cfg["voice"]; rec = recogniser(); log = []; speak = pocket_speaker(v, rec, log) if v["engine"] == "pocket" else kokoro_speaker(v)
     lead = cfg.get("lead", 0.12)
     t, chunks, words, lines, heard = lead, [np.zeros(int(lead * SR))], [], [], []
     for L in cfg["narration"]:
-        a, sr = k.create(L.get("say", L["text"]), voice=style, speed=v["speed"] * L.get("speed", 1), lang=v["lang"])
-        a = trim(a, sr)
-        w, txt, m = align(L, a.astype(np.float32), sr, rec, t)
+        a, sr = speak(L)
+        w, txt, m = align(L, resample_poly(a, 2, 3).astype(np.float32) if sr == 24000 else a.astype(np.float32), 16000 if sr == 24000 else sr, rec, t)
         heard.append({"id": L["id"], "heard": txt, "match": round(m, 2)})
         a48 = resample_poly(a, SR // 8000, sr // 8000)
         a48 *= L.get("gain", 1) * 0.1 / np.sqrt((a48[np.abs(a48) > 0.01] ** 2).mean())
@@ -114,10 +161,10 @@ def run(cfg, out: Path):
         lines.append({"id": L["id"], "s": round(t, 3), "e": round(t + len(a48) / SR, 3)})
         words += w; chunks += [a48, np.zeros(n)]
         t += (len(a48) + n) / SR
-    a = (soothing if v.get("tone") == "soothing" else master)(np.concatenate(chunks))
+    a = {"soothing": soothing, "human": human}.get(v.get("tone"), master)(np.concatenate(chunks))
     sf.write(out / "narration.wav", a, SR, subtype="PCM_24")
     speech = sum(l["e"] - l["s"] for l in lines)
-    info = {"end": round(t, 3), "wpm": round(len(words) / t * 60), "words": words, "lines": lines, "heard": heard}
+    info = {"end": round(t, 3), "wpm": round(len(words) / t * 60), "words": words, "lines": lines, "heard": heard, "takes": log}
     (out / "words.json").write_text(json.dumps(info, indent=1, ensure_ascii=False))
     return info
 

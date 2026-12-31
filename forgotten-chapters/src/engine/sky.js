@@ -10,25 +10,27 @@ export function makeSky(preset, sunDir) {
   const p = SKIES[preset]; const C = (c) => ({ value: new THREE.Color(c) });
   const m = new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, fog: false,
-    uniforms: { zenith: C(p.zenith), mid: C(p.mid), horizon: C(p.horizon), sunC: C(p.sun), cloud: C(p.cloud), shade: C(p.shade), cover: { value: p.cover }, sun: { value: sunDir.clone().normalize() }, t: { value: 0 } },
+    uniforms: { zenith: C(p.zenith), mid: C(p.mid), horizon: C(p.horizon), sunC: C(p.sun), cloud: C(p.cloud), shade: C(p.shade), cover: { value: p.cover }, stars: { value: p.stars ?? 0 }, moon: { value: p.moon ?? 0 }, streak: { value: p.streak ?? 1 }, sun: { value: sunDir.clone().normalize() }, t: { value: 0 } },
     vertexShader: 'varying vec3 d;void main(){d=position;vec4 q=projectionMatrix*mat4(mat3(modelViewMatrix))*vec4(position,1.);gl_Position=q.xyww;}',
-    fragmentShader: GLSL_NOISE + `varying vec3 d;uniform vec3 zenith,mid,horizon,sunC,cloud,shade,sun;uniform float cover,t;
+    fragmentShader: GLSL_NOISE + `varying vec3 d;uniform vec3 zenith,mid,horizon,sunC,cloud,shade,sun;uniform float cover,t,stars,moon,streak;
     void main(){vec3 r=normalize(d);float h=max(r.y,0.);
       vec3 c=mix(horizon,mid,smoothstep(0.,.2,h));c=mix(c,zenith,smoothstep(.12,.75,h));
       float s=max(dot(r,sun),0.);
-      vec2 uv=r.xz/(h+.13)*.85+vec2(t*.012,t*.004);
+      if(stars>0.){vec3 g=r*150.,i=floor(g),f=fract(g)-.5;float q=h31(i);vec3 o=vec3(h31(i+7.3),h31(i+3.1),h31(i+9.7))-.5;float tw=.75+.25*sin(t*(1.+q*2.)+q*90.);c+=vec3(.8,.9,1.)*stars*smoothstep(.17,.0,length(f-o*.6))*step(.955,q)*tw*smoothstep(.02,.25,h)*(.3+3.*fract(q*517.));}
+      vec3 disc=vec3(0.);if(moon>0.){vec3 a=normalize(cross(vec3(0.,1.,0.),sun)),b=cross(sun,a);vec2 m=vec2(dot(r,a),dot(r,b))/moon;float l=length(m);float k=smoothstep(1.,.93,l)*step(0.,dot(r,sun));disc=k*vec3(1.,.97,.9)*3.2*(.62+.5*smoothstep(.3,.62,fbm2(m*1.7+4.))) ;c=mix(c,vec3(0.),k);}
+      vec2 uv=r.xz*vec2(1.,streak)/(h+.13)*.85+vec2(t*.012,t*.004);
       float n=fbm2(uv*1.4+fbm2(uv*2.6)*.7),n2=fbm2(uv*1.4+sun.xz*.16+fbm2(uv*2.6+sun.xz*.16)*.7);
       float a=smoothstep(cover,cover+.24,n)*smoothstep(.0,.13,h);
       vec3 cc=mix(cloud,shade,clamp(.35+(n2-n)*5.+(n-cover)*1.6,0.,1.));cc+=sunC*pow(s,6.)*.35;
       c=mix(c,cc,a*.88);
-      c+=sunC*(pow(s,900.)*14.*(1.-a)+pow(s,40.)*.45+pow(s,7.)*.22);
+      c+=disc*(1.-a*.85)+sunC*((moon>0.?0.:pow(s,900.)*14.*(1.-a))+pow(s,40.)*.45+pow(s,7.)*.22);
       gl_FragColor=vec4(c,1.);}`,
   });
   const dome = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), m); dome.frustumCulled = false; dome.renderOrder = -10; dome.userData.sky = true;
   return { dome, preset: p, tick: (t) => (m.uniforms.t.value = t) };
 }
 /** Adds sky, sun, ambient, fog and image-based light to a scene. `area` = shadow half-extent. */
-export function outdoor(scene, renderer, { sky = 'morning', sun = [-60, 38, -80], area = 90, center = [0, 0, 0], map = 4096, fog } = {}) {
+export function outdoor(scene, renderer, { sky = 'morning', sun = [-60, 38, -80], area = 90, center = [0, 0, 0], map = 4096, fog, ground: gc = '#6f6a58' } = {}) {
   const dir = new THREE.Vector3(...sun), s = makeSky(sky, dir), p = s.preset;
   scene.add(s.dome);
   const L = new THREE.DirectionalLight(p.sun, p.sunI); const c = new THREE.Vector3(...center);
@@ -37,7 +39,7 @@ export function outdoor(scene, renderer, { sky = 'morning', sun = [-60, 38, -80]
   L.shadow.bias = -0.0012; L.shadow.normalBias = area / 260; L.shadow.radius = 2.5;
   scene.fog = new THREE.FogExp2(new THREE.Color(p.horizon).lerp(new THREE.Color(p.mid), 0.45), fog ?? p.fog);
   const pm = new THREE.PMREMGenerator(renderer), es = new THREE.Scene(); es.add(makeSky(sky, dir).dome);
-  const ground = new THREE.Mesh(new THREE.CircleGeometry(60, 24).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#6f6a58' })); ground.position.y = -2; es.add(ground);
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(60, 24).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: gc })); ground.position.y = -2; es.add(ground);
   scene.environment = pm.fromScene(es, 0.02).texture; scene.environmentIntensity = p.ambI;
   scene.add(new THREE.HemisphereLight(p.mid, '#8a7a62', 0.45));
   return { sun: L, tick: s.tick, preset: p, dir };

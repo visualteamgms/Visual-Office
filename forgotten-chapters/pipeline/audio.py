@@ -157,6 +157,58 @@ def air(c, r):
     """A slow breath of wind that carries one scene into the next."""
     d = 1.5; t = tt(d); u = t / d; y = wide(lambda d, r: filt(noise(d, r), "bp", [260, 1500]), d, r) * (np.sin(np.pi * u) ** 2)[:, None]; return nrm(y, .3)
 
+def night_sea(c, r):
+    """Long slow swell heard from above: low wash, soft hiss on each crest."""
+    d = c["dur"] + .4
+    def ch(d, r): t = tt(d); w = .5 + .5 * np.sin(2 * np.pi * t / 5.2 + r.uniform(0, 1.2)); return filt(noise(d, r), "bp", [70, 420]) * (.45 + .55 * w) * 1.5 + filt(noise(d, r), "bp", [700, 3200]) * w ** 3 * .26 + filt(noise(d, r), "bp", [250, 900]) * slowmod(d, r, .5, .1, .5)
+    return fade(nrm(wide(ch, d, r), .4), .5, .6)
+def underwater(c, r):
+    """Muffled pressure, slow movement and faint surface shimmer."""
+    d = c["dur"] + .4; t = tt(d)
+    def ch(d, r): return filt(noise(d, r), "lp", 230) * slowmod(d, r, .6, .5, 1) * 2.6 + filt(noise(d, r), "bp", [240, 620]) * slowmod(d, r, 1.1, .05, .5) + .10 * np.sin(2 * np.pi * (58 + 1.5 * np.sin(2 * np.pi * .13 * tt(d))) * tt(d))
+    return fade(nrm(reverb(wide(ch, d, r), 1.8, 900, .4, 61), .42), .4, .7)
+def bubbles(c, r):
+    d = c["dur"]; y = np.zeros((int((d + .6) * SR), 2)); k = 0.1
+    while k < d - .3:
+        p = r.uniform(-.7, .7)
+        for j in range(int(r.integers(3, 11))):
+            q = r.uniform(.03, .085); t = tt(q); f = r.uniform(380, 1300); h = np.sin(2 * np.pi * np.cumsum(f * (1 + 1.1 * (t / q) ** 1.5)) / SR) * np.sin(np.pi * np.minimum(1, t / q)) ** .7 * np.exp(-t / q * 2.4) * r.uniform(.25, 1); i = int((k + j * r.uniform(.03, .075)) * SR)
+            if i + len(h) < len(y): y[i:i + len(h)] += stereo(h, p)
+        k += r.uniform(.5, 1.5)
+    return nrm(reverb(filt(y, "lp", 2600), 1.4, 1800, .5, 62), .34)
+def thunder(c, r):
+    """Distant and rolling, no crack."""
+    d = 4.2; t = tt(d); g = sum(np.exp(-((t - m) / w) ** 2) * a for m, w, a in ((.5, .3, .8), (1.1, .35, 1), (1.9, .5, .6), (2.8, .6, .3))); y = wide(lambda d, r: filt(noise(d, r), "lp", 190) * slowmod(d, r, 7, .4, 1), d, r) * g[:, None]; return fade(nrm(reverb(y, 3, 500, .8, 63), .6), .15, 1.2)
+def rain(c, r):
+    d = c["dur"] + .3
+    def ch(d, r):
+        y = filt(noise(d, r), "bp", [1300, 7000]) * slowmod(d, r, 2, .6, 1) * .5 + filt(noise(d, r), "bp", [300, 1100]) * .4
+        for _ in range(int(d * 90)): i = int(r.uniform(0, d - .02) * SR); n = int(r.uniform(.0015, .005) * SR); y[i:i + n] += r.standard_normal(n) * np.linspace(1, 0, n) * r.uniform(.4, 1.6)
+        return y
+    return fade(nrm(wide(ch, d, r), .32), .5, .6)
+def radials(c, r):
+    """Vintage radial engines at cruise. n: how many, start: spin-up seconds, far: 0..1, swell: passes by."""
+    d = c["dur"] + .4; t = tt(d); n = c.get("n", 1); st = c.get("start", 0); far = c.get("far", .3); y = np.zeros((len(t), 2))
+    for k in range(n):
+        on = np.clip((t - k * .45) / st, 0, 1) if st else np.ones(len(t)); rp = (18 + 1.1 * k + .35 * np.sin(2 * np.pi * (.17 + .05 * k) * t + k)) * (.35 + .65 * on ** .7); ph = np.cumsum(rp) / SR; h = sum(np.sin(2 * np.pi * ph * m + m * m + k) * a for m, a in ((1, .5), (2, .55), (3, .9), (4.5, 1), (6, .6), (7.5, .35), (9, .45), (13.5, .2), (18, .12))); pr = (.55 + .45 * np.sin(2 * np.pi * ph * 3)) * filt(noise(d, r), "bp", [90, 900]) * 1.5; q = sat((h * .5 + pr * .7) * np.minimum(1, on * 6) ** 2, 1.3)
+        if st: q *= .3 + .7 * on
+        y += stereo(q, (k - (n - 1) / 2) * .5 / max(1, n - 1) if n > 1 else 0)
+    if c.get("swell"): y *= np.exp(-((t - d * c["swell"]) / (d * .32)) ** 2)[:, None] * .9 + .1
+    if c.get("fade"): y *= np.linspace(1, 0, len(y))[:, None] ** 1.6
+    y = y[:len(t)]; return fade(nrm(reverb(filt(y, "lp", 2400 - 1900 * far, 1), 1.2, 1400, .15 + .4 * far, 64), .5), .3, .5)
+def static(c, r):
+    """Quiet radio hiss with a wandering heterodyne whistle; fades with the signal. No voices."""
+    d = c["dur"]; t = tt(d); hiss = filt(noise(d, r), "bp", [500, 3000]) * slowmod(d, r, 9, .35, 1) * slowmod(d, r, 2, .5, 1); cr = np.zeros(len(t))
+    for _ in range(int(d * 7)): i = int(r.uniform(0, d - .05) * SR); n = int(r.uniform(.002, .02) * SR); cr[i:i + n] += r.standard_normal(n) * np.linspace(1, 0, n) * r.uniform(.5, 2.4)
+    wh = np.sin(2 * np.pi * np.cumsum(820 + 180 * np.sin(2 * np.pi * .31 * t) + 60 * np.sin(2 * np.pi * 1.7 * t)) / SR) * .10 * slowmod(d, r, 3, 0, 1); g = np.interp(t, [0, d * .45, d * .82, d], [1, .8, .12, 0]); return nrm(reverb(filt(hiss + filt(cr, "bp", [700, 2800]) + wh, "bp", [350, 3000]) * g, .4, 3000, .1, 65), .4)
+def relay(c, r):
+    """Navigation gear: soft instrument ticks over a faint hum."""
+    d = c["dur"]; t = tt(d); y = seq(d - .1, [(k * .37 + .1, .6 + .4 * (k % 2)) for k in range(int(d / .37))], lambda i: filt(tickf(r, i % 2 == 0), "lp", 3600), r, (.35, 3000, .12)); y[:len(t)] += stereo((np.sin(2 * np.pi * 400 * t) * .05 + np.sin(2 * np.pi * 120 * t) * .09)); return fade(nrm(y, .3), .1, .3)
+def shimmer(c, r):
+    """Legend only: a glassy, wordless glow."""
+    d = c["dur"] + .8; t = tt(d); y = sum(stereo(np.sin(2 * np.pi * f * (1 + .0016 * np.sin(2 * np.pi * v * t + f)) * t) * a * (.6 + .4 * np.sin(2 * np.pi * v * 2 * t + f)), p) for f, a, v, p in ((523.3, .7, .31, -.4), (659.3, .45, .23, .4), (784, .4, .37, -.2), (1174.7, .22, .29, .5), (1568, .12, .41, 0))); return fade(nrm(reverb(y, 2.6, 5000, .8, 66), .28), .5, .8)
+def jet_far(c, r): d = c["dur"] + .3; y = wide(lambda d, r: filt(noise(d, r), "bp", [80, 700]) * slowmod(d, r, 1, .6, 1), d, r) * np.sin(np.pi * np.clip(tt(d) / d, 0, 1))[:, None] ** .8; return fade(nrm(reverb(y, 1.6, 900, .5, 67), .34), .3, .5)
+
 # ---------------------------------------------------------------- score
 def midi(n): return 440 * 2 ** ((n - 69) / 12)
 def saw(f, d, r, voices=5, det=.006):
