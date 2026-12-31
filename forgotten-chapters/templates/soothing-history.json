@@ -57,7 +57,7 @@
   },
   "mix": {
    "music": 0.3,
-   "sfx": 0.42,
+   "sfx": 0.62,
    "voice": 1.0,
    "duckMusic": 0.42,
    "duckSfx": 0.45
