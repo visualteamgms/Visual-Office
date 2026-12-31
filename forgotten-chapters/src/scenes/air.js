@@ -39,7 +39,7 @@ const ACTS = {
   /** PBM Mariner heads out into the last light */
   mariner(W, S, cam) {
     const m = mariner(); W.scene.add(m); const R = rng(8); for (let i = 0; i < 15; i++) W.clouds.heap(-640 + i * 95, R.range(95, 170), 760 + R.range(0, 260), R.range(50, 105), i, { tall: 0.6 }); for (let i = 0; i < 8; i++) W.clouds.heap(R.range(-260, 260), R.range(150, 190), R.range(150, 520), R.range(22, 38), i + 40, { tall: 0.4 });
-    return (t, d, p) => { const u = t / d, z = t * 30 + 6 * t * t * 0.5, y = 60 + t * 2.4; m.position.set(wob(t * 0.2, 1) * 1.2, y, z); m.rotation.set(-0.06, 0.05, 0.045 * Math.sin(t * 0.7), 'YXZ'); m.userData.fly(t, 1); cam.fov = 44; cam.position.set(lerp(27, 9, easeInOut(u)), y + lerp(5, 6, u) - t * 1.1, t * 24 - 44 - 8 * u); cam.lookAt(lerp(5, 1, u), y + lerp(0, 3, u), z + 8); W.follow(0, y, z); S.look.exposure = 1.25 * (1 - 0.86 * smooth(p.dark ?? d - 1.4, d, t)); };
+    return (t, d, p) => { const u = t / d, z = t * 30 + 6 * t * t * 0.5, y = 60 + t * 2.4; m.position.set(wob(t * 0.2, 1) * 1.2, y, z); m.rotation.set(-0.06, 0.05, 0.045 * Math.sin(t * 0.7), 'YXZ'); m.userData.fly(t, 1); cam.fov = 44; cam.position.set(lerp(25, 9, easeInOut(u)), y + lerp(5, 6, u) - t * 1.1, t * 24 - 60 + 6 * u); cam.lookAt(lerp(1.5, 0.5, u), y + lerp(0, 3, u), z + 8); W.follow(0, y, z); S.look.exposure = 1.25 * (1 - 0.86 * smooth(p.dark ?? d - 1.4, d, t)); };
   },
   /** legend: something glows inside the clouds */
   cloudglow(W, S, cam) {

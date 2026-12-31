@@ -964,11 +964,11 @@
    "at": "rescue+0.9",
    "until": "theories-0.5",
    "y": 250,
-   "w": 780,
+   "w": 700,
    "lines": [
     {
      "t": "13 MORE MEN LOST",
-     "size": 86,
+     "size": 78,
      "at": 0
     },
     {
@@ -1118,5 +1118,8 @@
     "at": 0.1
    }
   ]
+ },
+ "export": {
+  "maxrate": "8M"
  }
 }
