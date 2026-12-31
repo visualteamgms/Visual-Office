@@ -61,7 +61,7 @@ def build(cfg, narr):
             e = groups[j + 1][0]["s"] - 0.05 if j + 1 < len(groups) else lines[L["id"]]["e"] + 0.22
             caps.append({"s": round(g[0]["s"] - 0.05, 3), "e": round(e, 3), "words": g, "show": L.get("caption", True), **({"y": L["captionY"]} if "captionY" in L else {})})
     for a, b in zip(caps, caps[1:]): a["e"] = min(a["e"], b["s"])
-    mus = cfg["music"]; music = {**mus, "intensity": [[T(a), v] for a, v in mus["intensity"]], "silence": [[T(a), T(b)] for a, b in mus.get("silence", [])]}
+    mus = cfg["music"]; music = {**mus, "intensity": [[T(a), v] for a, v in mus.get("intensity", [])], "sections": [[T(a), v] for a, v in mus.get("sections", [])], "silence": [[T(a), T(b)] for a, b in mus.get("silence", [])]}
     return {"duration": D, "shots": shots, "cards": cards, "captions": [c for c in caps if c["show"]], "srt": caps, "cues": cues, "music": music,
             "subtitles": sub, "branding": cfg["branding"], "export": cfg["export"]}
 

@@ -98,6 +98,65 @@ def blocks(c, r):
 def toy_pop(c, r): t = tt(.35); return nrm(reverb(np.sin(2 * np.pi * np.cumsum(150 + 500 * np.exp(-t * 45)) / SR) * np.exp(-t * 20) + filt(noise(.35, r), "bp", [700, 3500]) * np.exp(-t * 40) * .7, .7, 5000, .2, 18), .8)
 def shell_whistle(c, r): d = .5; t = tt(d); u = t / d; return fade(nrm(stereo(np.sin(2 * np.pi * np.cumsum(2100 - 1100 * u) / SR) * u ** 1.5 + filt(noise(d, r), "bp", [1200, 3200]) * u ** 2 * .6), .5), .02, .02)
 
+# ---------------------------------------------------------------- outback and road sounds (kept soft on purpose)
+def wheat(c, r):
+    d = c["dur"] + .3
+    def ch(d, r): return filt(noise(d, r), "bp", [1700, 6200]) * slowmod(d, r, 1.3, .05, 1) ** 2 * slowmod(d, r, 24, .55, 1) + .35 * filt(noise(d, r), "bp", [500, 1500]) * slowmod(d, r, .8, .2, 1)
+    return fade(nrm(wide(ch, d, r), .3), .4, .6)
+def bush_birds(c, r):
+    """Sparse, distant warbles and two-note calls."""
+    d = c["dur"]; y = np.zeros((int((d + .5) * SR), 2)); t0 = r.uniform(.2, .7)
+    while t0 < d - .5:
+        f, k, p = r.uniform(1300, 2300), int(r.integers(2, 5)), r.uniform(-.7, .7); g = r.uniform(.4, 1)
+        for j in range(k):
+            q = r.uniform(.09, .2); t = tt(q); u = t / q; ff = f * (1 + r.uniform(-.18, .22) * u + .05 * np.sin(2 * np.pi * 24 * t)); h = (np.sin(2 * np.pi * np.cumsum(ff) / SR) + .25 * np.sin(4 * np.pi * np.cumsum(ff) / SR)) * np.sin(np.pi * u) ** 1.5 * g; i = int((t0 + j * r.uniform(.17, .24)) * SR)
+            if i + len(h) < len(y): y[i:i + len(h)] += stereo(h, p)
+        t0 += r.uniform(1.1, 2.4)
+    return nrm(reverb(y, 2.4, 3200, .9, 41), .3)
+def emu_boom(c, r):
+    """The female emu's low drumming call, felt more than heard."""
+    y = np.zeros(int(2.2 * SR))
+    for k, g in ((0, 1), (.42, .85), (.86, .6)): t = tt(.34); h = np.sin(2 * np.pi * (92 - 12 * t / .34) * t) * np.sin(np.pi * t / .34) ** 1.2 * g; i = int(k * SR); y[i:i + len(h)] += h + .3 * np.sin(2 * np.pi * 184 * t) * np.sin(np.pi * t / .34) ** 2 * g
+    return nrm(reverb(y, 1.6, 900, .4, 42), .6)
+def pad_step(r, w=1.0): t = tt(.2); return (np.sin(2 * np.pi * (62 + 40 * np.exp(-t * 50)) * t) * np.exp(-t * 26) * w + filt(noise(.2, r), "bp", [300, 1700]) * np.exp(-t * 34) * .5 + filt(noise(.2, r), "hp", 2600) * np.exp(-t * 26) * .12)
+def emu_walk(c, r): d = c["dur"] - .1; p = c.get("period", .55); return nrm(filt(seq(d, [(k * p + .05 + r.uniform(-.02, .02), r.uniform(.7, 1)) for k in range(max(1, int(d / p)))], lambda i: pad_step(r), r, (.9, 2600, .25)), 'lp', 2600, 1), .55)
+def herd(c, r):
+    """Many soft feet on dry ground."""
+    d = c["dur"]; rate = c.get("rate", 26); ts = np.sort(r.uniform(0, d, int(d * rate))); y = np.zeros((int((d + 1) * SR), 2))
+    for t0 in ts: h = pad_step(r, .8) * r.uniform(.15, 1) ** 1.5; i = int(t0 * SR); y[i:i + len(h)] += stereo(h, r.uniform(-.8, .8))
+    y[:int((d) * SR)] += wide(lambda d, r: filt(noise(d, r), "lp", 170) * slowmod(d, r, 6, .4, 1) * .5, d, r)[:int(d * SR)]
+    return fade(nrm(filt(reverb(y, 1.3, 2200, .35, 43), "lp", 3400, 1), .5), .5, .9)
+def old_truck(c, r):
+    """Side-valve four at a lazy idle or a labouring pull."""
+    d = c["dur"] + .2; t = tt(d); f = c.get("rpm", 14) * (1 + .05 * np.sin(2 * np.pi * .7 * t) + .02 * slowmod(d, r, 6, -1, 1)); ph = np.cumsum(f) / SR; cyl = np.floor(ph) % 4; k = ph % 1
+    y = np.exp(-k * 7) * np.sin(2 * np.pi * k * 3.2) * (1 + .22 * np.sin(cyl * 1.7)); y = filt(y, "lp", 620) + .22 * filt(noise(d, r), "bp", [250, 1500]) * np.exp(-k * 5) + .05 * np.sin(2 * np.pi * np.cumsum(f * 9.1) / SR)
+    return fade(nrm(reverb(filt(y, "hp", 38), .5, 2600, .14, 44), .5), .35, .7)
+def rattle(c, r):
+    d = c["dur"]; y = np.zeros(int((d + .4) * SR)); t0 = .05
+    while t0 < d - .2:
+        for f in (240, 610, 1150): t = tt(.16); h = np.sin(2 * np.pi * f * r.uniform(.9, 1.1) * t) * np.exp(-t * 48) * r.uniform(.2, .8); i = int((t0 + r.uniform(0, .05)) * SR); y[i:i + len(h)] += h
+        t0 += r.uniform(.14, .42)
+    return fade(nrm(reverb(y, .6, 2800, .2, 45), .38), .1, .4)
+def fence_creak(c, r):
+    d = 1.1; t = tt(d); ph = np.cumsum(70 + 45 * np.sin(np.pi * t / d) + slowmod(d, r, 14, -8, 8)) / SR; y = sum(filt(np.exp(-(ph % 1) * 8), "bp", [a, a * 1.3]) * g for a, g in ((330, 1), (760, .7), (1500, .3))) * np.sin(np.pi * t / d) * slowmod(d, r, 10, .3, 1)
+    y = np.concatenate([y, np.zeros(int(.5 * SR))]); q = tt(.4); i = int(1.0 * SR); y[i:i + len(q)] += (np.sin(2 * np.pi * 170 * q) * np.exp(-q * 24) + filt(noise(.4, r), "bp", [250, 1800]) * np.exp(-q * 40)) * .8
+    return nrm(reverb(y, 1.0, 2800, .25, 46), .5)
+def gun_far(c, r):
+    """A Lewis gun a long way off: soft rounded thuds, no crack."""
+    n = c.get("n", 9); y = np.zeros(int((n * .115 + 1.2) * SR))
+    for k in range(n): t = tt(.3); h = np.sin(2 * np.pi * (72 + 50 * np.exp(-t * 40)) * t) * np.exp(-t * 20) + filt(noise(.3, r), "lp", 520) * np.exp(-t * 26) * 1.2; i = int((k * .115 + r.uniform(0, .008)) * SR); y[i:i + len(h)] += h * r.uniform(.75, 1)
+    y = reverb(filt(y, "lp", 760), 2.8, 800, .9, 47); a = int(.05 * SR); y[:a] *= np.linspace(0, 1, a)[:, None]; return nrm(y, .42)
+def crate(c, r): t = tt(.5); return nrm(reverb(sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t * q) for f, a, q in ((88, 1, 17), (176, .6, 26), (390, .3, 40))) + filt(noise(.5, r), "bp", [220, 1900]) * np.exp(-t * 42) * .8, .9, 2400, .22, 48), .6)
+def map_slide(c, r): d = 1.3; t = tt(d); y = filt(noise(d, r), "bp", [900, 4200]) * np.sin(np.pi * t / d) ** 1.4 * slowmod(d, r, 45, .35, 1); return nrm(reverb(y, .8, 5000, .16, 49), .34)
+def soft_mark(c, r): t = tt(1.6); f = c.get("f", 392); return nrm(reverb((np.sin(2 * np.pi * f * t) + .3 * np.sin(2 * np.pi * f * 2 * t) * np.exp(-t * 3)) * np.exp(-t * 3.4) * np.minimum(1, t / .012), 2, 4000, .5, 50), .36)
+def peck(c, r):
+    y = np.zeros(int(1.1 * SR))
+    for k in (0, .26, .47): t = tt(.12); h = filt(noise(.12, r), "bp", [900, 3800]) * np.exp(-t * 46) + .6 * np.sin(2 * np.pi * 340 * t) * np.exp(-t * 60); i = int(k * SR); y[i:i + len(h)] += h * r.uniform(.6, 1)
+    return nrm(reverb(y, .5, 4500, .12, 51), .4)
+def air(c, r):
+    """A slow breath of wind that carries one scene into the next."""
+    d = 1.5; t = tt(d); u = t / d; y = wide(lambda d, r: filt(noise(d, r), "bp", [260, 1500]), d, r) * (np.sin(np.pi * u) ** 2)[:, None]; return nrm(y, .3)
+
 # ---------------------------------------------------------------- score
 def midi(n): return 440 * 2 ** ((n - 69) / 12)
 def saw(f, d, r, voices=5, det=.006):
@@ -147,7 +206,7 @@ def run_mix(tl, cfg, out: Path):
         a = int(c["t"] * SR)
         if a < 0: y = y[-a:]; a = 0
         sfx[a:a + len(y)] += (y * c.get("gain", 1))[:len(sfx) - a]
-    sfx = sfx[:N]; music = score(tl["music"], D); music = music / np.abs(music).max() * .9; sf.write(out / "music.wav", music, SR, subtype="PCM_24"); sf.write(out / "sfx_mix.wav", sfx * .5, SR, subtype="PCM_24")
+    sfx = sfx[:N]; music = (__import__("soothing") if tl["music"].get("style") == "soothing" else sys.modules[__name__]).score(tl["music"], D); music = music / np.abs(music).max() * .9; sf.write(out / "music.wav", music, SR, subtype="PCM_24"); sf.write(out / "sfx_mix.wav", sfx * .5, SR, subtype="PCM_24")
     m = music * mx["music"] * (1 - mx["duckMusic"] * duck)[:, None] + np.tanh(sfx * mx["sfx"]) * (1 - mx["duckSfx"] * duck)[:, None]
     m = m - .30 * np.stack([sosfilt(butter(1, [900, 3500], "bp", fs=SR, output="sos"), m[:, c]) for c in (0, 1)], 1) * duck[:, None]  # carve room for speech
     y = m + (reverb(voice, .5, 5000, .05, 30)[:N] * .82) * mx["voice"]; e = int(.012 * SR); y[:e] *= np.linspace(0, 1, e)[:, None]; y[-e:] *= np.linspace(1, 0, e)[:, None]

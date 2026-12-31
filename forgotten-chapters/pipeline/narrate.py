@@ -85,6 +85,16 @@ def master(a):
     return a / np.abs(a).max() * 0.85
 
 
+def soothing(a):
+    """Late-night storyteller tone: fuller chest, softened consonants, light levelling so quiet words stay audible."""
+    from scipy.ndimage import uniform_filter1d
+    f = lambda x, *b: sosfilt(butter(*b, fs=SR, output="sos"), x)
+    a = f(a, 2, 60, "hp"); a = a + .34 * f(a, 1, [95, 260], "bp") - .16 * f(a, 1, [2400, 4200], "bp")
+    s = f(a, 2, [5200, 9500], "bp"); e = np.sqrt(uniform_filter1d(s ** 2, 480) + 1e-10); a = a - s * (1 - np.minimum(1, (.010 / e) ** .6))  # de-ess
+    env = np.sqrt(uniform_filter1d(a ** 2, 4800) + 1e-9); g = np.where(env > .012, (.09 / np.maximum(env, .012)) ** .32, (.09 / .012) ** .32 * np.minimum(1, env / .012)); a = a * uniform_filter1d(g, 7200)
+    return a / np.abs(a).max() * 0.85
+
+
 def run(cfg, out: Path):
     from kokoro_onnx import Kokoro
     k = Kokoro(str(ROOT / "models/kokoro-v1.0.onnx"), str(ROOT / "models/voices-v1.0.bin"))
@@ -104,7 +114,7 @@ def run(cfg, out: Path):
         lines.append({"id": L["id"], "s": round(t, 3), "e": round(t + len(a48) / SR, 3)})
         words += w; chunks += [a48, np.zeros(n)]
         t += (len(a48) + n) / SR
-    a = master(np.concatenate(chunks))
+    a = (soothing if v.get("tone") == "soothing" else master)(np.concatenate(chunks))
     sf.write(out / "narration.wav", a, SR, subtype="PCM_24")
     speech = sum(l["e"] - l["s"] for l in lines)
     info = {"end": round(t, 3), "wpm": round(len(words) / t * 60), "words": words, "lines": lines, "heard": heard}
@@ -114,7 +124,7 @@ def run(cfg, out: Path):
 
 if __name__ == "__main__":
     slug = sys.argv[1]
-    cfg = json.loads((ROOT / f"projects/{slug}/config.json").read_text())
+    import config; cfg = config.load(slug)
     out = ROOT / f".cache/{slug}"; out.mkdir(parents=True, exist_ok=True)
     r = run(cfg, out)
     print("end", r["end"], "wpm", r["wpm"])

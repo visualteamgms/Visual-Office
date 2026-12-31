@@ -2,6 +2,7 @@
 # Installs everything needed to render. Needs Node 20+, Python 3.10+ and ffmpeg.
 set -euo pipefail; cd "$(dirname "$0")"
 command -v ffmpeg >/dev/null || { echo "Please install ffmpeg first"; exit 1; }
+command -v fluidsynth >/dev/null || echo "Note: the Soothing History score also needs fluidsynth and the FluidR3 soundfont (Debian/Ubuntu: sudo apt-get install fluidsynth fluid-soundfont-gm)"
 npm ci
 [ -d .venv ] || python3 -m venv .venv
 .venv/bin/pip install -q -r requirements.txt

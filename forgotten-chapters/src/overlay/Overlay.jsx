@@ -1,9 +1,17 @@
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, interpolate, spring } from 'remotion';
 
+const ease = (x) => 1 - (1 - x) ** 3;
 const cl = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' };
 const stroke = (w, c = '#0b0705') => ({ WebkitTextStroke: `${w}px ${c}`, paintOrder: 'stroke fill', strokeLinejoin: 'round' });
 
+/** gentle captions: words fade up in reading order, the spoken word warms to gold and nothing bounces */
+const Gentle = ({ groups, sub, t }) => {
+  const g = groups.find((x) => t >= x.s && t < x.e); if (!g) return null; const out = interpolate(t, [g.e - 0.12, g.e], [1, 0], cl);
+  return (<div style={{ position: 'absolute', left: 90, right: 130, top: g.y ?? sub.y, transform: 'translateY(-50%)', textAlign: 'center', fontFamily: 'Nunito', fontWeight: 900, fontSize: sub.fontSize, lineHeight: 1.16, letterSpacing: '-0.005em', wordSpacing: '.1em', opacity: Math.max(out, 0.001) }}>
+    {g.words.map((w, i) => { const p = interpolate(t, [w.s - 0.12, w.s + 0.12], [0, 1], { ...cl, easing: ease }), hot = w.hot ? p : 0; return (<React.Fragment key={i}><span style={{ display: 'inline-block', opacity: p, transform: `translateY(${(1 - p) * 12}px)`, color: `color-mix(in srgb, ${sub.highlight} ${Math.round(hot * 100)}%, #fff)`, ...stroke(sub.outline, '#120d0b'), filter: 'drop-shadow(0 5px 7px rgba(0,0,0,.5))' }}>{w.w}</span>{i < g.words.length - 1 ? ' ' : ''}</React.Fragment>); })}
+  </div>);
+};
 const Captions = ({ groups, sub, t, fps }) => {
   const g = groups.find((x) => t >= x.s && t < x.e); if (!g) return null;
   return (
@@ -45,11 +53,22 @@ const Dial = ({ c, t, accent }) => {
     {['XII', 'I', 'II', 'III', 'IIII', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'].map((n, i) => { const [x, y] = P(i * 30, 134); return <text key={n} x={x} y={y + 11} textAnchor="middle" fontFamily="Old Standard TT" fontWeight="700" fontSize="32" fill="#23170d">{n}</text>; })}
     <g transform={`rotate(${H})`}><path d="M-6 18 L6 18 L4 -86 L0 -100 L-4 -86 Z" fill="#23170d" /></g><g transform={`rotate(${a})`}><path d="M-4.5 26 L4.5 26 L3 -138 L0 -152 L-3 -138 Z" fill="#23170d" /></g><circle r="10" fill="#caa055" stroke="#23170d" strokeWidth="3" /></svg>);
 };
-const KIND = { title: Title, slam: Slam, place: Place, dial: Dial };
+const SERIF = { fontFamily: 'Old Standard TT', fontWeight: 700, color: '#f8ecd2', textShadow: '0 3px 6px rgba(8,12,24,.85), 0 6px 34px rgba(8,12,24,.75), 0 0 90px rgba(8,12,24,.5)' };
+const Rule = ({ w, k, accent }) => (<svg width={w} height="22" viewBox={`0 0 ${w} 22`} style={{ display: 'block', margin: '0 auto', filter: 'drop-shadow(0 2px 5px rgba(8,12,24,.8))' }}><g opacity={Math.min(1, k * 2)}><rect x={w / 2 - (w / 2) * k} y="9.5" width={Math.max(0, (w / 2) * k - 20)} height="3" fill={accent} /><rect x={w / 2 + 20} y="9.5" width={Math.max(0, (w / 2) * k - 20)} height="3" fill={accent} /><path d={`M${w / 2} 2 l9 9 l-9 9 l-9 -9 z`} fill={accent} /></g></svg>);
+/** elegant key fact: lines [{t, size, at, hot}] rise softly between two gilt rules */
+const Stat = ({ c, t, accent }) => {
+  const k = t - c.start, out = interpolate(t, [c.end - 0.35, c.end], [1, 0], cl), r = interpolate(k, [0, 0.7], [0, 1], { ...cl, easing: ease });
+  return (<div style={{ position: 'absolute', left: 60, right: 60, top: c.y ?? 300, textAlign: 'center', opacity: out }}><Rule w={c.w ?? 560} k={r} accent={accent} />
+    {c.lines.map((l, i) => { const at = l.at ?? i * 0.2, p = interpolate(k, [at, at + 0.5], [0, 1], { ...cl, easing: ease }); return (<div key={i} style={{ ...SERIF, fontSize: l.size ?? 104, lineHeight: 1.12, letterSpacing: `${0.03 + 0.05 * p}em`, marginRight: `-${0.03 + 0.05 * p}em`, whiteSpace: 'nowrap', color: l.hot ? accent : SERIF.color, opacity: p, transform: `translateY(${(1 - p) * 26}px)` }}>{l.t}</div>); })}
+    <Rule w={c.w ?? 560} k={r} accent={accent} /></div>);
+};
+/** small channel mark: open-book glyph and spaced capitals */
+const Brand = ({ c, t, accent }) => { const o = interpolate(t, [c.start, c.start + 0.5, c.end - 0.4, c.end], [0, c.opacity ?? 0.9, c.opacity ?? 0.9, 0], cl); return (<div style={{ position: 'absolute', left: 0, right: 0, top: c.y ?? 1510, textAlign: 'center', opacity: o }}><svg width="64" height="44" viewBox="0 0 64 44" style={{ display: 'block', margin: '0 auto 10px', filter: 'drop-shadow(0 2px 5px rgba(8,12,24,.8))' }}><path d="M32 9 C24 2 12 2 4 5 V36 C12 33 24 33 32 40 C40 33 52 33 60 36 V5 C52 2 40 2 32 9 Z M32 9 V40" fill="rgba(16,26,46,.45)" stroke={accent} strokeWidth="3.4" strokeLinejoin="round" /></svg><div style={{ ...SERIF, fontSize: 36, letterSpacing: '.3em', marginRight: '-.3em' }}>{c.text.toUpperCase()}</div></div>); };
+const KIND = { stat: Stat, brand: Brand, title: Title, slam: Slam, place: Place, dial: Dial };
 export const Overlay = ({ captions = [], cards = [], subtitles, branding }) => {
   const f = useCurrentFrame(), { fps, width } = useVideoConfig(), t = f / fps;
   return (<div style={{ position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transform: `scale(${width / 1080})`, transformOrigin: '0 0' }}>
     <AbsoluteFill style={{ background: 'linear-gradient(rgba(10,5,2,.0) 58%, rgba(10,5,2,.28) 72%, rgba(10,5,2,.12) 100%)' }} />
     {cards.map((c, i) => { const K = KIND[c.kind]; return t >= c.start && t < c.end ? <K key={i} c={c} t={t} fps={fps} accent={branding.accent} /> : null; })}
-    <Captions groups={captions} sub={subtitles} t={t} fps={fps} /></div>);
+    {subtitles.style === 'gentle' ? <Gentle groups={captions} sub={subtitles} t={t} /> : null}{subtitles.style === 'gentle' ? null : <Captions groups={captions} sub={subtitles} t={t} fps={fps} />}</div>);
 };

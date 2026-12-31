@@ -19,8 +19,8 @@ export class Post {
     const res = T(new THREE.Vector2(w, h));
     const DEPTH = 'uniform sampler2D tD;uniform float near,far;uniform vec2 res;float lz(vec2 u){float z=texture2D(tD,u).x;return (near*far)/(far-(far-near)*z);}';
     this.mAO = sm(DEPTH + `uniform vec2 tanF;uniform float rad;varying vec2 v;
-      vec3 P(vec2 u){float z=lz(u);return vec3((u*2.-1.)*tanF*z,-z);}
-      void main(){vec3 p=P(v);if(-p.z>far*.6){gl_FragColor=vec4(1.);return;}vec2 e=1./res;
+      vec3 P(vec2 u){u=(floor(u*res)+.5)/res;float z=lz(u);return vec3((u*2.-1.)*tanF*z,-z);}
+      void main(){vec2 v=(floor(v*res)+.25)/res;vec3 p=P(v);if(-p.z>far*.6){gl_FragColor=vec4(1.);return;}vec2 e=1./res;
         vec3 a=P(v+vec2(e.x,0.))-p,b=p-P(v-vec2(e.x,0.)),c=P(v+vec2(0.,e.y))-p,d=p-P(v-vec2(0.,e.y));
         vec3 n=normalize(cross(abs(a.z)<abs(b.z)?a:b,abs(c.z)<abs(d.z)?c:d));
         float an=fract(52.98*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))))*6.283;

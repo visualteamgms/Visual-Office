@@ -1,0 +1,978 @@
+{
+ "slug": "great-emu-war",
+ "title": "How Australia Lost a War Against Birds",
+ "topic": "The Great Emu War, Western Australia, 1932",
+ "episode": 2,
+ "template": "soothing-history",
+ "duration": {
+  "tail": 1.9
+ },
+ "narration": [
+  {
+   "id": "open",
+   "text": "In November of 1932, Australia found itself facing a rather unusual fucking enemy.",
+   "pause": 0.45,
+   "emphasis": [
+    "1932,",
+    "enemy",
+    "fucking",
+    "fucked",
+    "fuckers"
+   ],
+   "say": "In November of nineteen thirty-two, Australia found itself facing a rather unusual fucking enemy.",
+   "spokenCounts": {
+    "1932,": 3
+   }
+  },
+  {
+   "id": "enemy",
+   "text": "It had no weapons, no fucking training, and it couldn't even fucking fly.",
+   "pause": 0.8,
+   "emphasis": [
+    "weapons",
+    "training",
+    "fly",
+    "fucking",
+    "fucked",
+    "fuckers"
+   ]
+  },
+  {
+   "id": "emu",
+   "text": "It was a fucking emu.",
+   "pause": 1.5,
+   "emphasis": [
+    "emu",
+    "fucking",
+    "fucked",
+    "fuckers"
+   ]
+  },
+  {
+   "id": "defeat",
+   "text": "And Australia was about to discover just how fucking hard they were to defeat.",
+   "pause": 0.5,
+   "emphasis": [
+    "defeat",
+    "fucking",
+    "fucked",
+    "fuckers"
+   ]
+  },
+  {
+   "id": "invade",
+   "text": "Around twenty thousand of the fuckers had moved into Western Australia's farmland, eating the fucking crops, and breaking the fucking fences.",
+   "pause": 0.4,
+   "emphasis": [
+    "twenty",
+    "thousand",
+    "fucking",
+    "fucked",
+    "fuckers"
+   ]
+  },
+  {
+   "id": "farmers",
+   "text": "Farmers begged the government for some fucking help.",
+   "pause": 0.45,
+   "emphasis": [
+    "help",
+    "fucking",
+    "fucked",
+    "fuckers"
+   ]
+  },
+  {
+   "id": "solution",
+   "text": "Their solution?",
+   "pause": 0.5,
+   "emphasis": [
+    "solution",
+    "fucking",
+    "fucked",
+    "fuckers"
+   ]
+  },
+  {
+   "id": "force",
+   "text": "Three soldiers, two machine guns, and ten thousand fucking rounds of ammunition.",
+   "pause": 0.5,
+   "emphasis": [
+    "Three",
+    "two",
+    "ten",
+    "thousand",
+    "fucking",
+    "fucked",
+    "fuckers"
+   ],
+   "say": "Three soldiers, two machine guns, and ten thousand fucking rounds, of ammunition."
+  },
+  {
+   "id": "surely",
+   "text": "Surely, that would be fucking enough.",
+   "pause": 0.65,
+   "emphasis": [
+    "enough",
+    "fucking",
+    "fucked",
+    "fuckers"
+   ]
+  },
+  {
+   "id": "plans",
+   "text": "Unfortunately, the emus had other fucking plans.",
+   "pause": 0.5,
+   "emphasis": [
+    "other",
+    "plans",
+    "fucking",
+    "fucked",
+    "fuckers"
+   ]
+  },
+  {
+   "id": "scatter",
+   "text": "Whenever the soldiers opened fire, the birds just fucked off in every direction.",
+   "pause": 0.45,
+   "emphasis": [
+    "every",
+    "direction",
+    "fucking",
+    "fucked",
+    "fuckers"
+   ],
+   "say": "Whenever the soldiers opened fire, the birds just fucked off, in every direction."
+  },
+  {
+   "id": "truck",
+   "text": "They even mounted a gun on a fucking truck, but the ground was so rough, the gunner could barely fucking aim.",
+   "pause": 0.3,
+   "emphasis": [
+    "truck",
+    "aim",
+    "fucking",
+    "fucked",
+    "fuckers"
+   ]
+  },
+  {
+   "id": "faster",
+   "text": "And the birds were fucking faster.",
+   "pause": 0.65,
+   "emphasis": [
+    "faster",
+    "fucking",
+    "fucked",
+    "fuckers"
+   ]
+  },
+  {
+   "id": "withdraw",
+   "text": "After a second attempt, the soldiers fucked off home, with the problem unsolved.",
+   "pause": 0.5,
+   "emphasis": [
+    "home",
+    "unsolved",
+    "fucking",
+    "fucked",
+    "fuckers"
+   ]
+  },
+  {
+   "id": "lost",
+   "text": "And so, Australia earned the reputation of having lost a war…",
+   "pause": 0.8,
+   "emphasis": [
+    "lost",
+    "war",
+    "fucking",
+    "fucked",
+    "fuckers"
+   ]
+  },
+  {
+   "id": "birds",
+   "text": "to the fucking emus.",
+   "pause": 0,
+   "emphasis": [
+    "emus",
+    "fucking",
+    "fucked",
+    "fuckers"
+   ]
+  }
+ ],
+ "sources": "SOURCES.md",
+ "shots": [
+  {
+   "scene": "dawn",
+   "at": 0,
+   "params": {
+    "view": "far"
+   },
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain": 0.35
+    },
+    {
+     "name": "wheat",
+     "at": 0,
+     "gain": 0.4
+    },
+    {
+     "name": "bush_birds",
+     "at": 0,
+     "gain": 0.45
+    }
+   ]
+  },
+  {
+   "scene": "dawn",
+   "at": "enemy-0.25",
+   "params": {
+    "view": "near"
+   },
+   "transition": {
+    "type": "fade",
+    "dur": 0.5
+   },
+   "sfx": [
+    {
+     "name": "wheat",
+     "at": 0,
+     "gain": 0.4
+    },
+    {
+     "name": "emu_walk",
+     "at": 0.1,
+     "gain": 0.55,
+     "period": 0.656
+    },
+    {
+     "name": "bush_birds",
+     "at": 0,
+     "gain": 0.35
+    }
+   ]
+  },
+  {
+   "scene": "portrait",
+   "at": "emu-0.3",
+   "params": {
+    "act": "reveal",
+    "blink": "@emu:end+0.0",
+    "tilt": "@emu:end+0.5"
+   },
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain": 0.25
+    },
+    {
+     "name": "wheat",
+     "at": 0,
+     "gain": 0.25
+    },
+    {
+     "name": "emu_boom",
+     "at": "@emu:end+0.55",
+     "gain": 0.35
+    }
+   ]
+  },
+  {
+   "scene": "map",
+   "at": "defeat-0.15",
+   "transition": {
+    "type": "fade",
+    "dur": 0.6
+   },
+   "sfx": [
+    {
+     "name": "map_slide",
+     "at": 0,
+     "gain": 0.55
+    },
+    {
+     "name": "soft_mark",
+     "at": 1.0,
+     "gain": 0.3
+    },
+    {
+     "name": "air",
+     "at": 3.6,
+     "gain": 0.35
+    }
+   ]
+  },
+  {
+   "scene": "herd",
+   "at": "invade-0.2",
+   "build": {
+    "view": "wide"
+   },
+   "transition": {
+    "type": "zoom",
+    "dur": 0.5
+   },
+   "sfx": [
+    {
+     "name": "herd",
+     "at": 0,
+     "gain": 0.5
+    },
+    {
+     "name": "wind",
+     "at": 0,
+     "gain": 0.25
+    },
+    {
+     "name": "bush_birds",
+     "at": 0,
+     "gain": 0.25
+    }
+   ]
+  },
+  {
+   "scene": "herd",
+   "at": "invade:13-0.2",
+   "build": {
+    "view": "crops"
+   },
+   "sfx": [
+    {
+     "name": "peck",
+     "at": 0.5,
+     "gain": 0.4
+    },
+    {
+     "name": "peck",
+     "at": 2.0,
+     "gain": 0.35
+    },
+    {
+     "name": "fence_creak",
+     "at": "@invade:17-0.1",
+     "gain": 0.45
+    },
+    {
+     "name": "herd",
+     "at": 0,
+     "gain": 0.3
+    },
+    {
+     "name": "wheat",
+     "at": 0,
+     "gain": 0.4
+    }
+   ]
+  },
+  {
+   "scene": "herd",
+   "at": "farmers-0.25",
+   "build": {
+    "view": "farmer"
+   },
+   "params": {
+    "hat": 1.0
+   },
+   "sfx": [
+    {
+     "name": "herd",
+     "at": 0,
+     "gain": 0.42
+    },
+    {
+     "name": "wind",
+     "at": 0,
+     "gain": 0.25
+    }
+   ]
+  },
+  {
+   "scene": "arrive",
+   "at": "solution-0.25",
+   "params": {
+    "view": "truck"
+   },
+   "transition": {
+    "type": "fade",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "name": "old_truck",
+     "at": 0,
+     "gain": 0.5,
+     "rpm": 15
+    },
+    {
+     "name": "rattle",
+     "at": 0,
+     "gain": 0.3
+    }
+   ]
+  },
+  {
+   "scene": "arrive",
+   "at": "force-0.15",
+   "params": {
+    "view": "men"
+   },
+   "sfx": [
+    {
+     "name": "footsteps",
+     "at": 0,
+     "gain": 0.3
+    },
+    {
+     "name": "wind",
+     "at": 0,
+     "gain": 0.25
+    }
+   ]
+  },
+  {
+   "scene": "arrive",
+   "at": "force:2-0.12",
+   "params": {
+    "view": "guns"
+   },
+   "sfx": [
+    {
+     "name": "crate",
+     "at": 0.32,
+     "gain": 0.35
+    },
+    {
+     "name": "crate",
+     "at": 0.62,
+     "gain": 0.3
+    },
+    {
+     "name": "wind",
+     "at": 0,
+     "gain": 0.2
+    }
+   ]
+  },
+  {
+   "scene": "arrive",
+   "at": "force:5-0.12",
+   "params": {
+    "view": "ammo"
+   },
+   "sfx": [
+    {
+     "name": "crate",
+     "at": 0.5,
+     "gain": 0.5
+    },
+    {
+     "name": "crate",
+     "at": 0.88,
+     "gain": 0.4
+    },
+    {
+     "name": "wind",
+     "at": 0,
+     "gain": 0.2
+    }
+   ]
+  },
+  {
+   "scene": "arrive",
+   "at": "surely-0.2",
+   "params": {
+    "view": "hat"
+   },
+   "sfx": [
+    {
+     "name": "bush_birds",
+     "at": 0,
+     "gain": 0.35
+    },
+    {
+     "name": "wind",
+     "at": 0,
+     "gain": 0.2
+    }
+   ]
+  },
+  {
+   "scene": "portrait",
+   "at": "plans-0.3",
+   "params": {
+    "act": "eat",
+    "up": 0.75
+   },
+   "sfx": [
+    {
+     "name": "peck",
+     "at": 0,
+     "gain": 0.45
+    },
+    {
+     "name": "wheat",
+     "at": 0,
+     "gain": 0.4
+    },
+    {
+     "name": "bush_birds",
+     "at": 0,
+     "gain": 0.3
+    }
+   ]
+  },
+  {
+   "scene": "scatter",
+   "at": "scatter-0.25",
+   "build": {
+    "view": "line"
+   },
+   "params": {
+    "fire": "@scatter:3"
+   },
+   "sfx": [
+    {
+     "name": "gun_far",
+     "at": "@scatter:3-0.15",
+     "gain": 0.42
+    },
+    {
+     "name": "gun_far",
+     "at": "@scatter:3+0.25",
+     "gain": 0.3
+    },
+    {
+     "name": "herd",
+     "at": 1.2,
+     "gain": 0.45
+    }
+   ]
+  },
+  {
+   "scene": "scatter",
+   "at": "scatter:8-0.12",
+   "build": {
+    "view": "over"
+   },
+   "sfx": [
+    {
+     "name": "herd",
+     "at": 0,
+     "gain": 0.5
+    },
+    {
+     "name": "wind",
+     "at": 0,
+     "gain": 0.4
+    }
+   ]
+  },
+  {
+   "scene": "chase",
+   "at": "truck-0.2",
+   "params": {
+    "view": "pursuit"
+   },
+   "sfx": [
+    {
+     "name": "old_truck",
+     "at": 0,
+     "gain": 0.5,
+     "rpm": 24
+    },
+    {
+     "name": "rattle",
+     "at": 0,
+     "gain": 0.45
+    },
+    {
+     "name": "herd",
+     "at": 0,
+     "gain": 0.25
+    }
+   ]
+  },
+  {
+   "scene": "chase",
+   "at": "truck:14-0.2",
+   "params": {
+    "view": "gunner",
+    "from": 2.6
+   },
+   "sfx": [
+    {
+     "name": "old_truck",
+     "at": 0,
+     "gain": 0.5,
+     "rpm": 24
+    },
+    {
+     "name": "rattle",
+     "at": 0,
+     "gain": 0.6
+    }
+   ]
+  },
+  {
+   "scene": "chase",
+   "at": "faster-0.45",
+   "params": {
+    "view": "race",
+    "from": 7.5
+   },
+   "sfx": [
+    {
+     "name": "old_truck",
+     "at": 0,
+     "gain": 0.45,
+     "rpm": 25
+    },
+    {
+     "name": "rattle",
+     "at": 0,
+     "gain": 0.35
+    },
+    {
+     "name": "herd",
+     "at": 0,
+     "gain": 0.4,
+     "rate": 9
+    }
+   ]
+  },
+  {
+   "scene": "arrive",
+   "at": "withdraw-0.25",
+   "build": {
+    "retreat": true
+   },
+   "params": {
+    "view": "pack"
+   },
+   "transition": {
+    "type": "fade",
+    "dur": 0.5
+   },
+   "sfx": [
+    {
+     "name": "footsteps",
+     "at": 0,
+     "gain": 0.3
+    },
+    {
+     "name": "wind",
+     "at": 0,
+     "gain": 0.35
+    }
+   ]
+  },
+  {
+   "scene": "arrive",
+   "at": "withdraw:6-0.1",
+   "build": {
+    "retreat": true
+   },
+   "params": {
+    "view": "go"
+   },
+   "sfx": [
+    {
+     "name": "old_truck",
+     "at": 0,
+     "gain": 0.42,
+     "rpm": 19
+    },
+    {
+     "name": "wind",
+     "at": 0,
+     "gain": 0.3
+    }
+   ]
+  },
+  {
+   "scene": "hill",
+   "at": "lost-0.25",
+   "transition": {
+    "type": "fade",
+    "dur": 0.6
+   },
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain": 0.35
+    },
+    {
+     "name": "bush_birds",
+     "at": 0,
+     "gain": 0.35
+    },
+    {
+     "name": "wheat",
+     "at": 0,
+     "gain": 0.3
+    }
+   ]
+  },
+  {
+   "scene": "portrait",
+   "at": "birds-0.3",
+   "build": {
+    "sky": "sunset",
+    "sun": [
+     -30,
+     24,
+     40
+    ]
+   },
+   "params": {
+    "act": "final",
+    "blink": "@birds:end+0.3",
+    "tilt": "@birds:end+0.55"
+   },
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain": 0.3
+    },
+    {
+     "name": "emu_boom",
+     "at": "@birds:end+0.25",
+     "gain": 0.35
+    }
+   ]
+  },
+  {
+   "scene": "dawn",
+   "at": "end-0.4",
+   "params": {
+    "view": "far"
+   },
+   "loopIn": true,
+   "transition": {
+    "type": "fade",
+    "dur": 0.6
+   },
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain": 0.35
+    },
+    {
+     "name": "wheat",
+     "at": 0,
+     "gain": 0.4
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "stat",
+   "at": "defeat+2.0",
+   "until": "invade-0.2",
+   "y": 300,
+   "w": 780,
+   "lines": [
+    {
+     "t": "WESTERN AUSTRALIA",
+     "size": 70,
+     "at": 0
+    },
+    {
+     "t": "1932",
+     "size": 120,
+     "at": 0.35
+    }
+   ]
+  },
+  {
+   "kind": "stat",
+   "at": "invade:1-0.1",
+   "until": "invade:13-0.2",
+   "y": 300,
+   "w": 620,
+   "lines": [
+    {
+     "t": "20,000",
+     "size": 190,
+     "at": 0,
+     "hot": true
+    },
+    {
+     "t": "EMUS",
+     "size": 112,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "kind": "stat",
+   "at": "force:0-0.02",
+   "until": "force:2-0.14",
+   "y": 290,
+   "w": 520,
+   "lines": [
+    {
+     "t": "3",
+     "size": 200,
+     "at": 0,
+     "hot": true
+    },
+    {
+     "t": "SOLDIERS",
+     "size": 100,
+     "at": 0.15
+    }
+   ]
+  },
+  {
+   "kind": "stat",
+   "at": "force:2-0.05",
+   "until": "force:5-0.14",
+   "y": 290,
+   "w": 640,
+   "lines": [
+    {
+     "t": "2",
+     "size": 200,
+     "at": 0,
+     "hot": true
+    },
+    {
+     "t": "MACHINE GUNS",
+     "size": 92,
+     "at": 0.2
+    }
+   ]
+  },
+  {
+   "kind": "stat",
+   "at": "force:5",
+   "until": "surely-0.25",
+   "y": 290,
+   "w": 620,
+   "lines": [
+    {
+     "t": "10,000",
+     "size": 190,
+     "at": 0,
+     "hot": true
+    },
+    {
+     "t": "ROUNDS",
+     "size": 104,
+     "at": "@force:8"
+    }
+   ]
+  },
+  {
+   "kind": "stat",
+   "at": "lost+0.7",
+   "until": "birds-0.35",
+   "y": 230,
+   "w": 780,
+   "lines": [
+    {
+     "t": "THE GREAT",
+     "size": 84,
+     "at": 0
+    },
+    {
+     "t": "EMU WAR",
+     "size": 158,
+     "at": 0.25,
+     "hot": true
+    },
+    {
+     "t": "1932",
+     "size": 78,
+     "at": 0.7
+    }
+   ]
+  },
+  {
+   "kind": "brand",
+   "at": "birds:end+0.35",
+   "until": "end-0.1",
+   "y": 1560,
+   "text": "Forgotten Chapters"
+  }
+ ],
+ "explicit": true,
+ "voice": {
+  "speed": 0.99
+ },
+ "music": {
+  "sections": [
+   [
+    0,
+    "mystery"
+   ],
+   [
+    "emu-0.3",
+    "still"
+   ],
+   [
+    "defeat-0.1",
+    "curious"
+   ],
+   [
+    "invade-0.2",
+    "warm"
+   ],
+   [
+    "solution-0.2",
+    "curious"
+   ],
+   [
+    "scatter-0.2",
+    "motion"
+   ],
+   [
+    "withdraw-0.2",
+    "wistful"
+   ],
+   [
+    "lost-0.2",
+    "finale"
+   ]
+  ]
+ },
+ "thumbnail": {
+  "time": 2.3,
+  "kind": "stat",
+  "shot": {
+   "scene": "portrait",
+   "params": {
+    "act": "reveal",
+    "blink": 9,
+    "tilt": 1.4
+   }
+  },
+  "y": 130,
+  "w": 820,
+  "lines": [
+   {
+    "t": "AUSTRALIA LOST",
+    "size": 92,
+    "at": 0
+   },
+   {
+    "t": "A WAR TO THIS",
+    "size": 104,
+    "at": 0.1,
+    "hot": true
+   }
+  ]
+ }
+}

@@ -3,8 +3,8 @@ import difflib, json, re, subprocess, sys
 from pathlib import Path
 import numpy as np
 ROOT = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(ROOT / "pipeline"))
-import narrate
-slug = sys.argv[1]; c = ROOT / ".cache" / slug; f = ROOT / "output" / slug / f"{slug}.mp4"; tl = json.loads((c / "timeline.json").read_text()); cfg = json.loads((ROOT / f"projects/{slug}/config.json").read_text()); ex = tl["export"]; bad = 0
+import config, narrate
+slug = sys.argv[1]; c = ROOT / ".cache" / slug; f = ROOT / "output" / slug / f"{slug}.mp4"; tl = json.loads((c / "timeline.json").read_text()); cfg = config.load(slug); ex = tl["export"]; bad = 0
 def check(n, ok, d):
     global bad; bad += not ok; print(f"  {'PASS' if ok else 'FAIL'}  {n}: {d}")
 sh = lambda *a: subprocess.run([str(x) for x in a], capture_output=True, text=True)
