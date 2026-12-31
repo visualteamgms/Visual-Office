@@ -1,0 +1,161 @@
+"""Original sound: every effect and the score are synthesised here (numpy), so there is nothing to license."""
+import json, subprocess, sys
+from pathlib import Path
+import numpy as np, soundfile as sf
+from scipy.signal import butter, sosfilt, fftconvolve
+
+SR = 48000
+def rs(seed): return np.random.default_rng(seed)
+def tt(d): return np.arange(int(d * SR)) / SR
+def filt(x, kind, f, o=2): return sosfilt(butter(o, f, kind, fs=SR, output="sos"), x, axis=0)
+def env(d, a=0.005, p=4.0): t = tt(d); return np.minimum(1, t / a) * np.exp(-p * t / d * 1.6)
+def noise(d, r): return r.standard_normal(int(d * SR))
+def fade(x, a=0.05, b=0.25):
+    n, m = int(a * SR), int(b * SR); x = x.copy(); n = min(n, len(x)); m = min(m, len(x))
+    x[:n] *= np.linspace(0, 1, n)[:, None] if x.ndim == 2 else np.linspace(0, 1, n); x[-m:] *= np.linspace(1, 0, m)[:, None] if x.ndim == 2 else np.linspace(1, 0, m); return x
+def stereo(x, pan=0.0): return np.stack([x * np.sqrt((1 - pan) / 2), x * np.sqrt((1 + pan) / 2)], 1) * 1.2
+def wide(f, d, r): return np.stack([f(d, r), f(d, r)], 1)
+def slowmod(d, r, rate, lo, hi):
+    n = int(d * rate) + 3; return np.interp(np.arange(int(d * SR)) / SR * rate, np.arange(n), r.uniform(lo, hi, n))
+def reverb(x, d=1.8, damp=4500, wet=0.3, seed=0, pre=0.012):
+    r = rs(seed); n = int(d * SR); ir = r.standard_normal((n, 2)) * np.exp(-6.5 * np.arange(n) / n)[:, None]; ir = filt(ir, "lp", damp, 1); ir = filt(ir, "hp", 130, 1); ir /= np.sqrt((ir ** 2).sum(0)); ir = np.vstack([np.zeros((int(pre * SR), 2)), ir])
+    if x.ndim == 1: x = stereo(x)
+    y = np.vstack([x, np.zeros((len(ir), 2))]); w = np.stack([fftconvolve(x[:, c], ir[:, c])[:len(y)] for c in (0, 1)], 1); y[:len(w)] += w * wet; return y
+def sat(x, k=1.5): return np.tanh(x * k) / np.tanh(k)
+def nrm(x, p=0.9): return x / (np.abs(x).max() + 1e-9) * p
+
+def boom(d, r, f0, f1, crack=1.0, body=1.0, lp=900):
+    t = tt(d); ph = 2 * np.pi * np.cumsum(f1 + (f0 - f1) * np.exp(-t * 14)) / SR; sub = np.sin(ph) * np.exp(-t * 3.2 / d * 1.5)
+    rumble = filt(noise(d, r), "lp", lp) * np.exp(-t * 4.2 / d) * 3; cr = filt(noise(d, r), "hp", 1400) * np.exp(-t * 55) * crack
+    return sat(sub * body + rumble * 0.9 + cr, 2.2)
+def cannon(c, r): return nrm(reverb(np.concatenate([boom(2.2, r, 170, 38, 1.3), np.zeros(10)]), 2.4, 2600, 0.5, 1))
+def explosion(c, r): return nrm(reverb(boom(2.4, r, 120, 30, 0.8, 1, 1500) + filt(noise(2.4, r), "bp", [300, 2600]) * np.exp(-tt(2.4) * 4) * 0.5, 2.2, 3200, 0.4, 2))
+def explosion_far(c, r): return nrm(reverb(filt(boom(2.2, r, 90, 32, 0.1), "lp", 420), 2.8, 900, 0.8, 3), 0.7)
+def impact(c, r): t = tt(2.4); return nrm(reverb(np.sin(2 * np.pi * np.cumsum(34 + 70 * np.exp(-t * 18)) / SR) * np.exp(-t * 2.4) + filt(noise(2.4, r), "lp", 260) * np.exp(-t * 9) * 2 + filt(noise(2.4, r), "bp", [900, 3000]) * np.exp(-t * 60) * .5, 2.6, 1800, 0.35, 4))
+def door_slam(c, r): t = tt(1.4); return nrm(reverb(sat(np.sin(2 * np.pi * 62 * t) * np.exp(-t * 11) + filt(noise(1.4, r), "bp", [90, 900]) * np.exp(-t * 17) * 3 + filt(noise(1.4, r), "bp", [1200, 3600]) * np.exp(-t * 70), 2), 1.9, 2600, 0.45, 5))
+def bar_drop(c, r):
+    y = np.zeros(int(1.1 * SR));
+    for k, g in ((0, 1), (0.09, .5), (0.15, .25)):
+        t = tt(0.5); h = sum(a * np.sin(2 * np.pi * f * t + f) * np.exp(-t * q) for f, a, q in ((185, 1, 22), (412, .7, 30), (930, .4, 45))) + filt(noise(.5, r), "bp", [200, 2500]) * np.exp(-t * 60); i = int(k * SR); y[i:i + len(h)] += h * g
+    return nrm(reverb(y, 1.5, 3000, 0.35, 6), .8)
+def door_creak(c, r):
+    d = min(1.0, c["dur"]); t = tt(d); f = 95 + 60 * t / d + 14 * np.sin(2 * np.pi * 3.1 * t) + slowmod(d, r, 18, -10, 10); ph = np.cumsum(f) / SR; pulse = np.exp(-((ph % 1) * 9)); y = sum(filt(pulse, "bp", [a, a * 1.25]) * g for a, g in ((420, 1), (910, .8), (1750, .5), (2900, .25))); y *= slowmod(d, r, 9, .35, 1); return fade(nrm(reverb(y + filt(noise(d, r), "lp", 200) * .3, 1.4, 3500, .4, 7), .6), .05, .4)
+def tickf(r, hi=True): t = tt(0.09); f = 2900 if hi else 2150; return (np.sin(2 * np.pi * f * t) * np.exp(-t * 170) + .6 * np.sin(2 * np.pi * f * 1.51 * t) * np.exp(-t * 240) + filt(noise(.09, r), "hp", 3000) * np.exp(-t * 420) * .7 + .5 * np.sin(2 * np.pi * 420 * t) * np.exp(-t * 90))
+def seq(d, times, gen, r, rv=(1.0, 4000, .18)):
+    y = np.zeros(int((d + 1) * SR))
+    for i, (t, g) in enumerate(times): h = gen(i) * g; a = int(t * SR); b = min(len(y), a + len(h)); y[a:b] += h[:b - a]
+    return reverb(y, *rv, 8)
+def ticks(c, r): d = c["dur"] - .3; return nrm(seq(d, [(k * .5, 1) for k in range(int(d / .5) + 1)], lambda i: tickf(r, i % 2 == 0), r), .8)
+def clock_fast(c, r):
+    d = c["dur"] - .3; ts, t = [], 0
+    while t < d: ts.append((t, .8)); t += max(.035, .16 * (1 - t / d))
+    return nrm(seq(d, ts, lambda i: tickf(r, i % 2 == 0), r, (.7, 5000, .15)), .7)
+def bell(f, d, r, parts=((.5, .5, 1), (1, 1, 1.2), (1.19, .6, 1.5), (1.5, .45, 1.7), (2, .5, 2.2), (2.74, .3, 3), (3.76, .2, 4))): t = tt(d); return sum(a * np.sin(2 * np.pi * f * p * t + p) * np.exp(-t * q * 3 / d * 1.4) for p, a, q in parts) * np.minimum(1, t / .002)
+def toll(c, r): return nrm(reverb(bell(146.8, 3.4, r), 3, 3200, .5, 9), .8)
+def chime(c, r): return nrm(reverb(bell(880, 1.5, r), 1.8, 6000, .4, 10), .6)
+def school_bell(c, r):
+    y = np.zeros(int(1.3 * SR))
+    for k in range(9): h = bell(1480, .5, r); i = int(k * .085 * SR); y[i:i + len(h)] += h * (1 if k % 2 else .8)
+    return fade(nrm(reverb(y, 1.3, 6000, .3, 11), .6), .01, .5)
+def waves(c, r):
+    d = c["dur"] + .3
+    def ch(d, r): return filt(noise(d, r), "bp", [120, 900]) * slowmod(d, r, .7, .35, 1) + filt(noise(d, r), "bp", [1200, 5200]) * slowmod(d, r, .8, .0, .28)
+    return fade(nrm(wide(ch, d, r), .45), .25, .4)
+def wind(c, r):
+    d = c["dur"] + .3
+    def ch(d, r):
+        a, b, m = filt(noise(d, r), "bp", [180, 420]), filt(noise(d, r), "bp", [480, 900]), slowmod(d, r, 1.1, 0, 1); return a * (1 - .6 * m) + b * m * .7
+    return fade(nrm(wide(ch, d, r), .4), .3, .5)
+def fire(c, r):
+    d = c["dur"] + .3; y = filt(noise(d, r), "bp", [90, 420]) * slowmod(d, r, 5, .5, 1) * .7
+    for _ in range(int(d * 22)): i = int(r.uniform(0, d - .03) * SR); n = int(r.uniform(.002, .012) * SR); y[i:i + n] += r.standard_normal(n) * np.linspace(1, 0, n) * r.uniform(.5, 3)
+    return fade(nrm(reverb(y, .8, 5000, .15, 12), .5), .2, .4)
+def engine(c, r): d = c["dur"] + .2; t = tt(d); y = filt(noise(d, r), "lp", 160) * (.5 + .5 * np.sin(2 * np.pi * 2.6 * t)) ** 2 * 4 + np.sin(2 * np.pi * 41 * t) * .3; return fade(nrm(stereo(y), .6), .3, .4)
+def ship_horn(c, r): d = 1.7; t = tt(d); y = sum(np.sin(2 * np.pi * f * t * k + k) / k ** 1.1 for f in (92, 115.5) for k in range(1, 9)) * np.minimum(1, t / .16) * np.minimum(1, (d - t) / .4); return nrm(reverb(filt(y + filt(noise(d, r), "bp", [300, 1200]) * .5 * np.minimum(1, t / .16) * np.minimum(1, (d - t) / .4), "lp", 900), 3, 1500, .8, 13), .6)
+def gulls(c, r):
+    y = np.zeros(int(2.6 * SR))
+    for k in (0, .32, .6, 1.5, 1.75): d = .24; t = tt(d); f = 1500 + 700 * np.sin(np.pi * t / d) - 400 * t / d; h = np.sin(2 * np.pi * np.cumsum(f) / SR + 1.6 * np.sin(2 * np.pi * np.cumsum(f * .5) / SR)) * np.sin(np.pi * t / d) ** .7; i = int(k * SR); y[i:i + len(h)] += h * r.uniform(.4, 1)
+    return nrm(reverb(y, 2.2, 3500, .8, 14), .4)
+def whoosh(c, r):
+    d = .55; t = tt(d); u = t / d; bands = [(250, 700), (700, 1800), (1800, 5200)]; y = sum(filt(noise(d, r), "bp", b) * np.exp(-((u - m) / .17) ** 2) for b, m in zip(bands, (.36, .5, .6))); p = np.clip((u - .5) * 1.7, -.95, .95); return nrm(np.stack([y * np.sqrt((1 - p) / 2), y * np.sqrt((1 + p) / 2)], 1), .7)
+def riser(c, r, d=1.5): d = min(d, c["dur"]); t = tt(d); u = t / d; y = filt(noise(d, r), "hp", 900) * u ** 2.6 * .5 + sum(np.sin(2 * np.pi * np.cumsum(f * (1 + .7 * u ** 2)) / SR) for f in (220, 233, 331)) * u ** 2 * .22; return fade(nrm(stereo(y), .55), .05, .03)
+def riser_short(c, r): return riser(c, r, .7)
+def globe_spin(c, r): d = 1.7; t = tt(d); u = t / d; y = filt(noise(d, r), "bp", [260, 900]) * (1 - u) ** 1.6 * (.6 + .4 * np.sin(2 * np.pi * np.cumsum(11 * (1 - u) ** 1.3) / SR)); return nrm(stereo(y), .5)
+def paper(c, r):
+    d = .6; t = tt(d); y = filt(noise(d, r), "hp", 1900) * sum(np.exp(-((t - m) / w) ** 2) * g for m, w, g in ((.07, .03, .8), (.16, .02, 1), (.24, .045, .6), (.4, .05, .35))) * slowmod(d, r, 70, .2, 1); return nrm(reverb(y, .7, 7000, .14, 15), .7)
+def cloth(c, r): d = .7; t = tt(d); return nrm(stereo(filt(noise(d, r), "bp", [300, 2400]) * np.exp(-((t - .25) / .13) ** 2) * slowmod(d, r, 30, .4, 1)), .5)
+def step(r, hard=1): t = tt(.16); return np.sin(2 * np.pi * (75 + 60 * np.exp(-t * 60)) * t) * np.exp(-t * 34) + filt(noise(.16, r), "bp", [400, 2600]) * np.exp(-t * 48) * hard
+def footsteps(c, r): return nrm(seq(1, [(k * .34 + .03, r.uniform(.7, 1)) for k in range(3)], lambda i: step(r, .8), r, (1.5, 3200, .4)), .7)
+def run(c, r): d = c["dur"] - .2; return fade(nrm(seq(d, [(k * .082 + r.uniform(-.015, .015) + .02, r.uniform(.3, 1)) for k in range(int(d / .082))], lambda i: step(r, 1), r, (.9, 3500, .3)), .7), .02, .5)
+def rubble(c, r):
+    d = 2.0; y = np.zeros(int((d + .3) * SR))
+    for _ in range(120): k = r.exponential(.45); f = r.uniform(90, 900); g = np.exp(-k * 1.2) * r.uniform(.2, 1); t = tt(.13); h = (np.sin(2 * np.pi * f * t) * np.exp(-t * 45) + filt(noise(.13, r), "bp", [f, f * 5]) * np.exp(-t * 50) * 1.5) * g; i = int(min(k, d - .1) * SR); y[i:i + len(h)] += h[:len(y) - i]
+    return nrm(reverb(y, 1.4, 3000, .3, 16), .7)
+def blocks(c, r):
+    y = np.zeros(int(1.3 * SR))
+    for k in range(16): f = r.uniform(620, 1500); t = tt(.09); h = np.sin(2 * np.pi * f * t) * np.exp(-t * 80) + .5 * np.sin(2 * np.pi * f * 2.7 * t) * np.exp(-t * 130); i = int(min(1.1, .03 + abs(r.normal(.2, .22))) * SR); y[i:i + len(h)] += h * r.uniform(.3, 1)
+    return nrm(reverb(y, .8, 6000, .2, 17), .7)
+def toy_pop(c, r): t = tt(.35); return nrm(reverb(np.sin(2 * np.pi * np.cumsum(150 + 500 * np.exp(-t * 45)) / SR) * np.exp(-t * 20) + filt(noise(.35, r), "bp", [700, 3500]) * np.exp(-t * 40) * .7, .7, 5000, .2, 18), .8)
+def shell_whistle(c, r): d = .5; t = tt(d); u = t / d; return fade(nrm(stereo(np.sin(2 * np.pi * np.cumsum(2100 - 1100 * u) / SR) * u ** 1.5 + filt(noise(d, r), "bp", [1200, 3200]) * u ** 2 * .6), .5), .02, .02)
+
+# ---------------------------------------------------------------- score
+def midi(n): return 440 * 2 ** ((n - 69) / 12)
+def saw(f, d, r, voices=5, det=.006):
+    t = tt(d); y = np.zeros(len(t))
+    for v in np.linspace(-det, det, voices): ph = (f * (1 + v) * t + r.random()) % 1; y += 2 * ph - 1
+    return y / voices
+def score(m, D):
+    r = rs(m.get("seed", 1)); N = int((D + 3) * SR); beat = 60 / m["bpm"]; bar = beat * 4; root = m["root"]; T, I = zip(*m["intensity"]); inten = lambda t: float(np.interp(t, T, I))
+    # i - VI - iv - V in the minor key given by root; two bars each
+    prog = m.get("progression", [[0, 3, 7], [-4, 0, 3], [5, 8, 12], [7, 11, 14]]); L = {k: np.zeros((N, 2)) for k in ("pad", "ost", "drum", "low", "bell")}
+    def put(k, t, y, g=1, pan=0.0):
+        i = int(t * SR);
+        if i >= N or i < 0: return
+        y = stereo(y, pan) if y.ndim == 1 else y; e = min(N, i + len(y)); L[k][i:e] += y[:e - i] * g
+    nb = int(D / bar) + 1
+    for b in range(nb):
+        t0, ch, v = b * bar, prog[(b // 1) % len(prog)], inten(b * bar + .01)
+        for j, n in enumerate(ch):  # strings pad
+            d = bar + .5; y = filt(saw(midi(root + 12 + n), d, r, 7, .007), "lp", 500 + 1500 * v); t = tt(d); y *= np.minimum(1, t / .5) * np.minimum(1, (d - t) / .5) * (1 + .12 * np.sin(2 * np.pi * 5.2 * t + j)); put("pad", t0, y, .10 + .12 * v, (j - 1) * .5)
+        d = bar + .1; t = tt(d); y = (np.sin(2 * np.pi * midi(root - 12 + ch[0] % 12) * t) + .5 * filt(saw(midi(root + ch[0] % 12 - 12), d, r), "lp", 260)) * np.minimum(1, t / .05) * np.minimum(1, (d - t) / .2); put("low", t0, y, .16 + .16 * v)
+        pat = [0, 0, 2, 0, 1, 0, 2, 1, 0, 0, 2, 0, 1, 2, 1, 0]
+        for s in range(16):  # spiccato ostinato
+            ts = t0 + s * beat / 4; w = inten(ts)
+            if w < .3 or (w < .6 and s % 2): continue
+            n = root + 24 + ch[pat[s]]; h = filt(saw(midi(n), .2, r, 4, .005), "lp", 900 + 3400 * w) * env(.2, .004, 3.4); put("ost", ts, h, (.13 + .17 * w) * (1.3 if s % 4 == 0 else .85), .35 if s % 2 else -.35)
+        for s in range(16):  # war drums
+            ts = t0 + s * beat / 4; w = inten(ts); hit = {0: 1, 6: .7, 8: .85, 11: .5, 14: .65}.get(s, 0) if w > .72 else {0: .9, 10: .55}.get(s, 0) if w > .42 else {0: .5}.get(s, 0) if w > .3 else 0
+            if hit: d = .9; t = tt(d); h = np.sin(2 * np.pi * np.cumsum(52 + 75 * np.exp(-t * 28)) / SR) * np.exp(-t * 6.5) + filt(noise(d, r), "bp", [140, 1300]) * np.exp(-t * 38) * .55; put("drum", ts, sat(h, 1.6), hit * (.25 + .5 * w), .2 * np.sin(s))
+            if w > .9 and s % 2 == 0: t = tt(.1); put("drum", ts, filt(noise(.1, r), "bp", [500, 4200]) * np.exp(-t * 60), .16, .4)
+        if v < .5:  # sparse bell-piano motif in quiet passages
+            for s, k in ((0, 2), (1.5, 1), (2.5, 0)): f = midi(root + 36 + ch[k]); t = tt(2); put("bell", t0 + s * beat, sum(np.sin(2 * np.pi * f * p * t) * a * np.exp(-t * q) for p, a, q in ((1, 1, 2.2), (2, .35, 3.5), (3.01, .12, 6))) * np.minimum(1, t / .004), .11, .25 * (k - 1))
+    mix = reverb(L["pad"], 3, 3500, .5, 21)[:N] + reverb(L["ost"], 1.6, 5000, .28, 22)[:N] + reverb(L["drum"], 2.2, 2600, .3, 23)[:N] + L["low"] + reverb(L["bell"], 3, 5000, .7, 24)[:N]
+    tN = np.arange(N) / SR; g = .55 + .45 * np.interp(tN, T, I)
+    for a, b in m["silence"]: g *= 1 - np.clip((tN - a) / .06, 0, 1) * (tN < b)
+    return (mix * g[:, None])[:int(D * SR)]
+
+
+def run_mix(tl, cfg, out: Path):
+    D = tl["duration"]; N = int(round(D * SR)); mx = cfg["mix"]
+    v, sr = sf.read(out / "narration.wav"); assert sr == SR; voice = np.zeros(N); voice[:min(N, len(v))] = v[:N]
+    rms = np.sqrt(np.convolve(voice ** 2, np.ones(1920) / 1920, "same")); on = (rms > .012).astype(float); k = int(.16 * SR); duck = np.minimum(1, np.convolve(on, np.hanning(2 * k) / k, "same") * 1.4)
+    sdir = out / "sfx"; sdir.mkdir(exist_ok=True); sfx = np.zeros((N + SR * 6, 2))
+    for i, c in enumerate(tl["cues"]):
+        if c["name"] not in globals(): sys.exit(f"[audio] unknown sound '{c['name']}'")
+        y = globals()[c["name"]](c, rs(i + 11)); f = sdir / f"{c['name']}.wav"
+        if not f.exists(): sf.write(f, y, SR, subtype="PCM_16")
+        a = int(c["t"] * SR)
+        if a < 0: y = y[-a:]; a = 0
+        sfx[a:a + len(y)] += (y * c.get("gain", 1))[:len(sfx) - a]
+    sfx = sfx[:N]; music = score(tl["music"], D); music = music / np.abs(music).max() * .9; sf.write(out / "music.wav", music, SR, subtype="PCM_24"); sf.write(out / "sfx_mix.wav", sfx * .5, SR, subtype="PCM_24")
+    m = music * mx["music"] * (1 - mx["duckMusic"] * duck)[:, None] + np.tanh(sfx * mx["sfx"]) * (1 - mx["duckSfx"] * duck)[:, None]
+    m = m - .30 * np.stack([sosfilt(butter(1, [900, 3500], "bp", fs=SR, output="sos"), m[:, c]) for c in (0, 1)], 1) * duck[:, None]  # carve room for speech
+    y = m + (reverb(voice, .5, 5000, .05, 30)[:N] * .82) * mx["voice"]; e = int(.012 * SR); y[:e] *= np.linspace(0, 1, e)[:, None]; y[-e:] *= np.linspace(1, 0, e)[:, None]
+    # look-ahead limiter
+    pk = np.abs(y).max(1); w = 480; g = np.minimum(1, .84 / np.maximum(pk, 1e-9)); from scipy.ndimage import minimum_filter1d, uniform_filter1d; g = uniform_filter1d(minimum_filter1d(g, 2 * w), w); sf.write(out / "premaster.wav", y * g[:, None], SR, subtype="PCM_24")
+    ex = cfg["export"]; I = f"I={ex['loudness']}:TP={ex['truePeak']}:LRA=11"
+    p = subprocess.run(["ffmpeg", "-hide_banner", "-i", out / "premaster.wav", "-af", f"loudnorm={I}:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr; j = json.loads(p[p.rindex("{"):])
+    # static gain to target, then a true-peak limiter: keeps the dynamics of the pause before the bombardment
+    gain = ex["loudness"] - float(j["input_i"]); lim = 10 ** (ex["truePeak"] / 20) * .93
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", out / "premaster.wav", "-af", f"volume={gain}dB,aresample=192000,alimiter=limit={lim}:attack=2:release=60:level=false,aresample=48000", "-c:a", "pcm_s24le", out / "mix.wav"], check=True)
+    return {"premaster_lufs": j["input_i"], "gain_db": round(gain, 2)}
