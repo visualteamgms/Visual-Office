@@ -359,6 +359,59 @@ def cobble_steps(c, r):
 def shop_bell(c, r): return nrm(seq(.9, [(0, 1), (.11, .7), (.2, .4)], lambda i: bell([2093, 2349, 2093][i], .8, r, ((1, 1, 5), (2.7, .3, 9))), r, (1.3, 6000, .25)), .35)
 
 # ---------------------------------------------------------------- score
+def flap_whir(c, r):
+    """Split-flap board: a run of light plastic clacks that settles on a firm one."""
+    d = c.get("len", .5); n = c.get("n", 12); u = np.linspace(0, 1, n); ts = d * (u if c.get("even") else .5 - .5 * np.cos(np.pi * u))
+    def one(i): t = tt(.06); k = 1.5 if i == n - 1 else 1; return (filt(noise(.06, r), "bp", [1300, 5200]) * np.exp(-t * 150) + np.sin(2 * np.pi * (520 if k == 1 else 300) * t) * np.exp(-t * 110) * .6) * k
+    return nrm(seq(d + .1, [(x, r.uniform(.6, .9) if k < n - 1 else 1) for k, x in enumerate(ts)], one, r, (.6, 4500, .16)), .5)
+def soft_alarm(c, r):
+    """Gentle twin-bell alarm."""
+    d = c.get("len", .7); return nrm(filt(seq(d, [(k * .055, .7 + .3 * (k % 2)) for k in range(int(d / .055))], lambda i: bell(1568 if i % 2 else 1318, .5, r, ((1, 1, 4), (2.4, .35, 8), (4.1, .1, 12))), r, (1.1, 5000, .25)), "lp", 5200), .4)
+def snore(c, r):
+    """Soft cartoon snore in time with the sleeper's chest."""
+    d = c["dur"]; t = tt(d); p = np.maximum(0, np.sin(2.1 * (t + c.get("ph", 0)))) ** 1.5; f = 62 + 12 * p; b = np.maximum(0, np.sin(2 * np.pi * np.cumsum(f) / SR)) ** 5
+    return fade(nrm(reverb(filt(noise(d, r), "bp", [190, 1100]) * b * p + .3 * filt(noise(d, r), "bp", [700, 2400]) * np.maximum(0, -np.sin(2.1 * (t + c.get("ph", 0)))) ** 3 * .35, .6, 2500, .15, 90), .35), .05, .2)
+def crumple(c, r):
+    """A page screwed into a ball, then gone with a soft pop."""
+    d = .55; n = int(d * SR); y = np.zeros(n)
+    for _ in range(95): i = int(r.beta(1.6, 2.2) * (d - .06) * SR); m = int(r.uniform(.004, .03) * SR); y[i:i + m] += filt(r.standard_normal(m), "bp", [900, 6500]) * np.exp(-np.linspace(0, 6, m)) * r.uniform(.2, 1)
+    t = tt(.3); pop = np.sin(2 * np.pi * np.cumsum(180 + 620 * np.exp(-t * 50)) / SR) * np.exp(-t * 28); z = np.concatenate([y, np.zeros(int(.3 * SR))]); i = int(.5 * SR); z[i:i + len(pop)] += pop * 1.1; return nrm(reverb(z, .6, 5000, .15, 91), .6)
+def page_slap(c, r): t = tt(.3); return nrm(reverb(filt(noise(.3, r), "bp", [300, 3000]) * np.exp(-t * 60) + np.sin(2 * np.pi * 130 * t) * np.exp(-t * 35) * .8, .7, 4200, .18, 92), .6)
+def phone_ring(c, r):
+    """Old desk phone heard across the office: ring, gap, ring."""
+    d = c["dur"]; t = tt(d); on = ((t * 1.05) % 1 < .62).astype(float); on = filt(on, "lp", 40, 1); y = (np.sin(2 * np.pi * 1180 * t) + .7 * np.sin(2 * np.pi * 1480 * t) + .25 * np.sin(2 * np.pi * 2950 * t)) * (.55 + .45 * np.sign(np.sin(2 * np.pi * 21 * t))) * on
+    return fade(nrm(reverb(filt(y, "lp", 3200), .8, 3200, .22, 93), .32), .02, .15)
+def ping(c, r):
+    """Friendly two-note payment notification with a small buzz underneath."""
+    t = tt(.5); bz = np.sin(2 * np.pi * 155 * t) * (np.sin(2 * np.pi * 9 * t) > -.2) * np.exp(-t * 5) * .35; y = seq(.5, [(0, .8), (.13, 1)], lambda i: bell([1175, 1760][i], .8, r, ((1, 1, 2.5), (2, .25, 5), (3, .1, 8))), r, (1.3, 6500, .28)); m = min(len(y), len(bz)); y[:m] += (bz[:m, None] if y.ndim > 1 else bz[:m]); return nrm(y, .55)
+def coins(c, r):
+    n = c.get("n", 9); return nrm(seq(.9, [(.05 + k * .085 + r.uniform(-.02, .02), r.uniform(.4, 1)) for k in range(n)], lambda i: bell(r.uniform(2300, 3900), .25, r, ((1, 1, 2), (1.58, .6, 3), (2.63, .35, 5))), r, (.9, 7000, .2)), .32)
+def fireworks_soft(c, r):
+    """Distant fireworks: round thumps with a little crackle, never harsh."""
+    d = c["dur"] + .6; y = np.zeros((int(d * SR), 2)); t0 = .02
+    while t0 < d - .5:
+        t = tt(1.1); b = filt(np.sin(2 * np.pi * np.cumsum(48 + 60 * np.exp(-t * 20)) / SR) * np.exp(-t * 7) + filt(noise(1.1, r), "lp", 420) * np.exp(-t * 9), "lp", 520); k = filt(noise(1.1, r), "bp", [2500, 7000]) * np.exp(-((t - .35) / .22) ** 2) * (r.random(len(t)) > .9965).astype(float); k = filt(k, "bp", [1800, 7000], 1) * 14; h = b + k * .25; i = int(t0 * SR); m = min(len(h), len(y) - i); y[i:i + m] += stereo(h[:m], r.uniform(-.5, .5)) * r.uniform(.6, 1); t0 += r.uniform(.22, .48)
+    return fade(nrm(reverb(y, 2.2, 2400, .4, 94), .42), .01, .5)
+def small_cheer(c, r):
+    """A seaside crowd cheering a little way off."""
+    d = c["dur"] + .3; t = tt(d); y = np.zeros(len(t))
+    for _ in range(16):
+        f0, v, p = r.uniform(190, 420), r.uniform(3, 6), r.uniform(0, 6); f = f0 * (1 + .12 * np.sin(2 * np.pi * r.uniform(.4, .9) * t + p) + .012 * np.sin(2 * np.pi * v * t)); ph = 2 * np.pi * np.cumsum(f) / SR; y += sum(np.sin(ph * k) / k for k in range(1, 7)) * slowmod(d, r, 2.5, .1, 1)
+    y = filt(y, "bp", [520, 1500]) + .5 * filt(y, "bp", [1900, 2900]) + filt(noise(d, r), "bp", [500, 2400]) * 1.2; return fade(nrm(reverb(y * np.minimum(1, t / .25), 1.8, 2600, .5, 95), .32), .08, .5)
+def island_hop(c, r):
+    """An entire country leaves the sea: cork pop and dripping whoosh."""
+    t = tt(.7); y = np.sin(2 * np.pi * np.cumsum(90 + 420 * (t / .7) ** .6) / SR) * np.exp(-t * 4) * .8 + filt(noise(.7, r), "bp", [500, 3200]) * np.exp(-((t - .12) / .12) ** 2) * .6; return nrm(reverb(y, 1, 3500, .2, 96), .5)
+def splash(c, r):
+    d = 1.5; t = tt(d); y = filt(noise(d, r), "bp", [180, 2400]) * np.exp(-t * 4) * np.minimum(1, t / .012) + np.sin(2 * np.pi * np.cumsum(42 + 60 * np.exp(-t * 16)) / SR) * np.exp(-t * 6) * 1.1 + filt(noise(d, r), "hp", 2600) * np.exp(-((t - .3) / .25) ** 2) * .2 * slowmod(d, r, 30, .2, 1); return nrm(reverb(y, 1.5, 3200, .3, 97), .62)
+def tile_clicks(c, r):
+    n = c.get("n", 5); return nrm(seq(n * .05 + .2, [(k * .05, 1) for k in range(n)], lambda i: bell(880 * 2 ** ([0, 2, 4, 7, 9, 12, 14][i % 7] / 12), .3, r, ((1, 1, 4), (4, .25, 9))), r, (.8, 5500, .22)), .38)
+def line_swing(c, r):
+    """The date line swinging over the islands like a skipping rope."""
+    d = c.get("len", .8) + .2; t = tt(d); u = t / d; y = filt(noise(d, r), "bp", [350, 2000]) * np.sin(np.pi * u) ** 2 * .8 + sum(np.sin(2 * np.pi * f * (1 + .1 * np.sin(np.pi * u)) * t) * np.sin(np.pi * u) * a for f, a in ((392, .2), (587, .14), (784, .1))); return nrm(reverb(y, 1.2, 4500, .3, 98), .4)
+def palms(c, r):
+    """Trade wind in palm fronds: dry, high rustle."""
+    d = c["dur"] + .3; return fade(nrm(wide(lambda d, r: filt(noise(d, r), "bp", [1600, 6000]) * slowmod(d, r, 1.4, .1, 1) * slowmod(d, r, 22, .5, 1) * .5 + filt(noise(d, r), "bp", [220, 700]) * slowmod(d, r, .8, .3, 1), d, r), .3), .25, .4)
+
 def midi(n): return 440 * 2 ** ((n - 69) / 12)
 def saw(f, d, r, voices=5, det=.006):
     t = tt(d); y = np.zeros(len(t))

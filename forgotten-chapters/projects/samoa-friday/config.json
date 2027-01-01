@@ -1,0 +1,1086 @@
+{
+ "topic": "Samoa skips a Friday",
+ "template": "soothing-history",
+ "explicit": true,
+ "episode": 7,
+ "slug": "samoa-friday",
+ "title": "The Country That Deleted an Entire Day",
+ "voice": {
+  "engine": "recorded",
+  "file": "assets/voices/samoa-friday_clyde.mp3",
+  "tone": "human",
+  "credit": "ElevenLabs, voice Clyde (wyWA56cQNU2KqUW4eCsI), model eleven_v4"
+ },
+ "lead": 0.05,
+ "duration": {
+  "min": 38,
+  "max": 43,
+  "tail": 2.25
+ },
+ "pace": {
+  "min": 130,
+  "max": 158
+ },
+ "narration": [
+  {
+   "id": "sleep",
+   "text": "Imagine going to sleep on Thursday night… and waking up on Saturday fucking morning.",
+   "pause": 0,
+   "emphasis": [
+    "Thursday",
+    "Saturday"
+   ],
+   "captionY": 1470
+  },
+  {
+   "id": "over",
+   "text": "You haven't overslept.",
+   "pause": 0,
+   "emphasis": [
+    "overslept."
+   ]
+  },
+  {
+   "id": "fri",
+   "text": "Friday simply doesn't fucking exist.",
+   "pause": 0,
+   "emphasis": [
+    "Friday",
+    "exist."
+   ]
+  },
+  {
+   "id": "samoa",
+   "text": "Well, that's exactly what happened in Samoa in 2011.",
+   "pause": 0,
+   "emphasis": [
+    "Samoa",
+    "2011."
+   ],
+   "say": "Well, that's exactly what happened in Samoa in twenty eleven.",
+   "spokenCounts": {
+    "2011.": 2
+   }
+  },
+  {
+   "id": "mid",
+   "text": "On December 29th, when the clock struck midnight, the whole fucking country jumped straight to December 31st.",
+   "pause": 0,
+   "emphasis": [
+    "29th,",
+    "midnight,",
+    "jumped",
+    "31st."
+   ],
+   "say": "On December twenty ninth, when the clock struck midnight, the whole fucking country jumped straight to December thirty first.",
+   "spokenCounts": {
+    "29th,": 2,
+    "31st.": 2
+   }
+  },
+  {
+   "id": "why",
+   "text": "But why the fuck?",
+   "pause": 0,
+   "emphasis": [
+    "why"
+   ]
+  },
+  {
+   "id": "trade",
+   "text": "Samoa wanted to share more working days with its major trading partners, Australia and New Zealand.",
+   "pause": 0,
+   "emphasis": [
+    "Samoa",
+    "working",
+    "days",
+    "Australia",
+    "New",
+    "Zealand."
+   ],
+   "captionY": 1560
+  },
+  {
+   "id": "line",
+   "text": "So it switched sides of the International fucking Date Line.",
+   "pause": 0,
+   "emphasis": [
+    "switched",
+    "sides",
+    "Date",
+    "Line."
+   ],
+   "captionY": 1420
+  },
+  {
+   "id": "best",
+   "text": "And the best part?",
+   "pause": 0,
+   "emphasis": [
+    "best",
+    "part?"
+   ],
+   "captionY": 1420
+  },
+  {
+   "id": "paid",
+   "text": "Workers who were supposed to work that Friday still got fucking paid…",
+   "pause": 0,
+   "emphasis": [
+    "Friday",
+    "still",
+    "got",
+    "paid…"
+   ],
+   "captionY": 1445
+  },
+  {
+   "id": "never",
+   "text": "for a day that never existed.",
+   "pause": 0,
+   "emphasis": [
+    "never",
+    "existed."
+   ],
+   "captionY": 1480
+  }
+ ],
+ "shots": [
+  {
+   "scene": "bedroom",
+   "at": 0,
+   "build": {},
+   "params": {
+    "view": "clock",
+    "flip": "@sleep:7-0.3"
+   },
+   "sfx": [
+    {
+     "name": "ticks",
+     "at": 0,
+     "gain": 0.4
+    },
+    {
+     "name": "waves",
+     "at": 0,
+     "gain": 0.16
+    },
+    {
+     "name": "snore",
+     "at": 0,
+     "gain": 0.35
+    },
+    {
+     "name": "flap_whir",
+     "at": "@sleep:7-0.3",
+     "gain": 0.95,
+     "len": 0.55,
+     "n": 9
+    },
+    {
+     "name": "chime",
+     "at": "@sleep:7+0.2",
+     "gain": 0.3
+    },
+    {
+     "name": "songbirds",
+     "at": "@sleep:8",
+     "gain": 0.4
+    }
+   ]
+  },
+  {
+   "scene": "bedroom",
+   "at": "sleep:11-0.1",
+   "build": {},
+   "params": {
+    "view": "wake",
+    "up": 0.16,
+    "look": 1.45
+   },
+   "sfx": [
+    {
+     "name": "soft_alarm",
+     "at": 0,
+     "gain": 0.6,
+     "len": 0.75
+    },
+    {
+     "name": "cloth",
+     "at": 0.12,
+     "gain": 0.5
+    },
+    {
+     "name": "songbirds",
+     "at": 0.3,
+     "gain": 0.4
+    },
+    {
+     "name": "waves",
+     "at": 0,
+     "gain": 0.15
+    }
+   ]
+  },
+  {
+   "scene": "bedroom",
+   "at": "over-0.12",
+   "build": {},
+   "params": {
+    "view": "check",
+    "a": 0.45
+   },
+   "sfx": [
+    {
+     "name": "songbirds",
+     "at": 0,
+     "gain": 0.4
+    },
+    {
+     "name": "waves",
+     "at": 0,
+     "gain": 0.15
+    },
+    {
+     "name": "soft_mark",
+     "at": 0.5,
+     "gain": 0.3,
+     "f": 523
+    }
+   ]
+  },
+  {
+   "scene": "bedroom",
+   "at": "fri-0.12",
+   "build": {},
+   "params": {
+    "view": "pages",
+    "gone": "@fri:2-0.02",
+    "join": "@fri:4-0.12"
+   },
+   "sfx": [
+    {
+     "name": "waves",
+     "at": 0,
+     "gain": 0.12
+    },
+    {
+     "name": "songbirds",
+     "at": 0,
+     "gain": 0.25
+    },
+    {
+     "name": "cal_flip",
+     "at": 0.02,
+     "gain": 0.5,
+     "n": 3,
+     "every": 0.07
+    },
+    {
+     "name": "crumple",
+     "at": "@fri:2-0.02",
+     "gain": 0.95
+    },
+    {
+     "name": "whoosh",
+     "at": "@fri:4-0.2",
+     "gain": 0.25
+    },
+    {
+     "name": "page_slap",
+     "at": "@fri:4+0.06",
+     "gain": 0.8
+    }
+   ]
+  },
+  {
+   "scene": "earth",
+   "at": "samoa-0.15",
+   "build": {
+    "act": "samoa"
+   },
+   "params": {
+    "show": "@samoa:6-0.55"
+   },
+   "sfx": [
+    {
+     "name": "globe_spin",
+     "at": 0,
+     "gain": 0.4
+    },
+    {
+     "name": "air",
+     "at": 0,
+     "gain": 0.25
+    },
+    {
+     "name": "soft_mark",
+     "at": "@samoa:6-0.2",
+     "gain": 0.35,
+     "f": 659
+    }
+   ],
+   "transition": {
+    "type": "zoom",
+    "dur": 0.3
+   }
+  },
+  {
+   "scene": "apia",
+   "at": "samoa:8-0.1",
+   "build": {
+    "act": "day"
+   },
+   "params": {
+    "view": "island"
+   },
+   "sfx": [
+    {
+     "name": "waves",
+     "at": 0,
+     "gain": 0.5
+    },
+    {
+     "name": "gulls",
+     "at": 0.1,
+     "gain": 0.3
+    },
+    {
+     "name": "palms",
+     "at": 0,
+     "gain": 0.25
+    }
+   ],
+   "transition": {
+    "type": "zoom",
+    "dur": 0.26
+   }
+  },
+  {
+   "scene": "apia",
+   "at": "mid-0.12",
+   "build": {
+    "act": "night"
+   },
+   "params": {
+    "view": "midnight",
+    "strike": "@mid:7+0.15"
+   },
+   "sfx": [
+    {
+     "name": "ticks",
+     "at": 0,
+     "gain": 0.45
+    },
+    {
+     "name": "waves",
+     "at": 0,
+     "gain": 0.3
+    },
+    {
+     "name": "palms",
+     "at": 0,
+     "gain": 0.2
+    },
+    {
+     "name": "toll",
+     "at": "@mid:7+0.15",
+     "gain": 0.6
+    }
+   ],
+   "transition": {
+    "type": "smoke",
+    "dur": 0.35
+   }
+  },
+  {
+   "scene": "apia",
+   "at": "mid:8-0.06",
+   "build": {
+    "act": "night"
+   },
+   "params": {
+    "view": "hop",
+    "go": "@mid:12-0.04",
+    "air": 0.66
+   },
+   "sfx": [
+    {
+     "name": "fireworks_soft",
+     "at": 0,
+     "gain": 0.5
+    },
+    {
+     "name": "small_cheer",
+     "at": 0,
+     "gain": 0.45
+    },
+    {
+     "name": "waves",
+     "at": 0,
+     "gain": 0.35
+    },
+    {
+     "name": "island_hop",
+     "at": "@mid:12-0.06",
+     "gain": 0.85
+    },
+    {
+     "name": "splash",
+     "at": "@mid:12+0.6",
+     "gain": 0.9
+    }
+   ]
+  },
+  {
+   "scene": "apia",
+   "at": "mid:15-0.05",
+   "build": {
+    "act": "night"
+   },
+   "params": {
+    "view": "flaps",
+    "go": "@mid:16-0.1"
+   },
+   "sfx": [
+    {
+     "name": "fireworks_soft",
+     "at": 0,
+     "gain": 0.45
+    },
+    {
+     "name": "small_cheer",
+     "at": 0,
+     "gain": 0.3
+    },
+    {
+     "name": "flap_whir",
+     "at": "@mid:16-0.1",
+     "gain": 0.95,
+     "len": 0.34,
+     "n": 6
+    }
+   ]
+  },
+  {
+   "scene": "apia",
+   "at": "why-0.1",
+   "build": {
+    "act": "night"
+   },
+   "params": {
+    "view": "shrug",
+    "go": "@why:1"
+   },
+   "sfx": [
+    {
+     "name": "waves",
+     "at": 0,
+     "gain": 0.3
+    },
+    {
+     "name": "fireworks_soft",
+     "at": 0,
+     "gain": 0.16
+    },
+    {
+     "name": "soft_mark",
+     "at": "@why:1",
+     "gain": 0.4,
+     "f": 330
+    }
+   ],
+   "transition": {
+    "type": "whip",
+    "dur": 0.2
+   }
+  },
+  {
+   "scene": "offices",
+   "at": "trade-0.3",
+   "build": {
+    "act": "rooms"
+   },
+   "params": {
+    "view": "both"
+   },
+   "sfx": [
+    {
+     "name": "phone_ring",
+     "at": 0,
+     "gain": 0.55
+    },
+    {
+     "name": "waves",
+     "at": 0,
+     "gain": 0.25
+    },
+    {
+     "name": "gulls",
+     "at": 0.3,
+     "gain": 0.2
+    }
+   ],
+   "transition": {
+    "type": "whip",
+    "dur": 0.22
+   }
+  },
+  {
+   "scene": "offices",
+   "at": "trade:5-0.1",
+   "build": {
+    "act": "week"
+   },
+   "params": {
+    "go": 0.72
+   },
+   "sfx": [
+    {
+     "name": "cal_flip",
+     "at": 0,
+     "gain": 0.35,
+     "n": 4,
+     "every": 0.06
+    },
+    {
+     "name": "whoosh",
+     "at": 0.6,
+     "gain": 0.25
+    },
+    {
+     "name": "blocks",
+     "at": 1.0,
+     "gain": 0.35
+    },
+    {
+     "name": "tile_clicks",
+     "at": 1.04,
+     "gain": 0.6,
+     "n": 5
+    }
+   ]
+  },
+  {
+   "scene": "pacific",
+   "at": "trade:11-0.05",
+   "build": {},
+   "params": {
+    "view": "ships",
+    "au": "@trade:12-0.05",
+    "nz": "@trade:14-0.05"
+   },
+   "sfx": [
+    {
+     "name": "waves",
+     "at": 0,
+     "gain": 0.4
+    },
+    {
+     "name": "ship_horn",
+     "at": 0.1,
+     "gain": 0.3
+    },
+    {
+     "name": "toy_pop",
+     "at": "@trade:12-0.05",
+     "gain": 0.45
+    },
+    {
+     "name": "toy_pop",
+     "at": "@trade:14-0.05",
+     "gain": 0.45
+    }
+   ],
+   "transition": {
+    "type": "zoom",
+    "dur": 0.26
+   }
+  },
+  {
+   "scene": "pacific",
+   "at": "line-0.12",
+   "build": {},
+   "params": {
+    "view": "line",
+    "go": "@line:2-0.06",
+    "len": 0.72
+   },
+   "sfx": [
+    {
+     "name": "waves",
+     "at": 0,
+     "gain": 0.3
+    },
+    {
+     "name": "line_swing",
+     "at": "@line:2-0.1",
+     "gain": 0.7,
+     "len": 0.72
+    },
+    {
+     "name": "flap_whir",
+     "at": "@line:2+0.32",
+     "gain": 0.7,
+     "len": 0.32,
+     "n": 7
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "dur": 0.2
+   }
+  },
+  {
+   "scene": "pacific",
+   "at": "line:7-0.05",
+   "build": {},
+   "params": {
+    "view": "wide",
+    "go": "@line:9"
+   },
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": 0,
+     "gain": 0.25
+    },
+    {
+     "name": "waves",
+     "at": 0,
+     "gain": 0.25
+    },
+    {
+     "name": "sparkle",
+     "at": "@line:9",
+     "gain": 0.4
+    }
+   ]
+  },
+  {
+   "scene": "bedroom",
+   "at": "best-0.12",
+   "build": {},
+   "params": {
+    "view": "ping",
+    "go": "@best:2-0.05"
+   },
+   "sfx": [
+    {
+     "name": "songbirds",
+     "at": 0,
+     "gain": 0.35
+    },
+    {
+     "name": "waves",
+     "at": 0,
+     "gain": 0.15
+    },
+    {
+     "name": "ping",
+     "at": "@best:2-0.05",
+     "gain": 0.9
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "dur": 0.2
+   }
+  },
+  {
+   "scene": "apia",
+   "at": "paid-0.12",
+   "build": {
+    "act": "day"
+   },
+   "params": {
+    "view": "hammocks",
+    "go": "@paid:5+0.1"
+   },
+   "sfx": [
+    {
+     "name": "waves",
+     "at": 0,
+     "gain": 0.45
+    },
+    {
+     "name": "palms",
+     "at": 0,
+     "gain": 0.35
+    },
+    {
+     "name": "leather_creak",
+     "at": 0.3,
+     "gain": 0.35
+    },
+    {
+     "name": "leather_creak",
+     "at": 1.2,
+     "gain": 0.3
+    },
+    {
+     "name": "gulls",
+     "at": 0.4,
+     "gain": 0.2
+    }
+   ],
+   "transition": {
+    "type": "whip",
+    "dur": 0.22
+   }
+  },
+  {
+   "scene": "bedroom",
+   "at": "paid:8-0.06",
+   "build": {},
+   "params": {
+    "view": "phone",
+    "go": "@paid:9"
+   },
+   "sfx": [
+    {
+     "name": "songbirds",
+     "at": 0,
+     "gain": 0.25
+    },
+    {
+     "name": "ping",
+     "at": 0.1,
+     "gain": 0.6
+    },
+    {
+     "name": "coins",
+     "at": "@paid:11-0.05",
+     "gain": 0.7,
+     "n": 11
+    }
+   ],
+   "transition": {
+    "type": "zoom",
+    "dur": 0.22
+   }
+  },
+  {
+   "scene": "bedroom",
+   "at": "never-0.1",
+   "build": {},
+   "params": {
+    "view": "grin",
+    "wink": "@never:5+0.02"
+   },
+   "sfx": [
+    {
+     "name": "songbirds",
+     "at": 0,
+     "gain": 0.35
+    },
+    {
+     "name": "waves",
+     "at": 0,
+     "gain": 0.15
+    },
+    {
+     "name": "boing",
+     "at": "@never:5+0.05",
+     "gain": 0.24
+    }
+   ]
+  },
+  {
+   "scene": "bedroom",
+   "at": "end-2.1",
+   "build": {},
+   "params": {
+    "view": "loop",
+    "len": 2.1
+   },
+   "sfx": [
+    {
+     "name": "snore",
+     "at": 0,
+     "gain": 0.3,
+     "ph": -2.1
+    },
+    {
+     "name": "ticks",
+     "at": 0.1,
+     "gain": 0.35
+    },
+    {
+     "name": "waves",
+     "at": 0,
+     "gain": 0.16
+    },
+    {
+     "name": "flap_whir",
+     "at": 0.25,
+     "gain": 0.75,
+     "len": 1.6,
+     "n": 26
+    }
+   ],
+   "loopIn": true,
+   "transition": {
+    "type": "fade",
+    "dur": 0.25
+   }
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "at": "fri:4-0.12",
+   "until": "samoa-0.2",
+   "y": 85,
+   "lines": [
+    {
+     "t": "FRIDAY",
+     "size": 146,
+     "at": 0,
+     "color": "#ff6a4d"
+    },
+    {
+     "t": "DISAPPEARED",
+     "size": 96,
+     "at": 0.12,
+     "color": "#fff6e2"
+    }
+   ]
+  },
+  {
+   "kind": "title",
+   "at": "samoa:8-0.02",
+   "until": "mid-0.2",
+   "y": 190,
+   "lines": [
+    {
+     "t": "SAMOA",
+     "size": 190,
+     "at": 0,
+     "color": "#fff6e2"
+    },
+    {
+     "t": "2011",
+     "size": 150,
+     "at": 0.18,
+     "color": "#ffd05a"
+    }
+   ]
+  },
+  {
+   "kind": "title",
+   "at": "mid:12-0.02",
+   "until": "mid:15-0.1",
+   "y": 110,
+   "lines": [
+    {
+     "t": "JUMPED A DAY",
+     "size": 112,
+     "at": 0,
+     "color": "#ffd05a"
+    }
+   ]
+  },
+  {
+   "kind": "title",
+   "at": "why:1-0.05",
+   "until": "trade-0.35",
+   "y": 170,
+   "lines": [
+    {
+     "t": "BUT WHY?",
+     "size": 150,
+     "at": 0,
+     "color": "#ffd05a"
+    }
+   ]
+  },
+  {
+   "kind": "title",
+   "at": "trade:5-0.02",
+   "until": "trade:5+0.66",
+   "y": 70,
+   "lines": [
+    {
+     "t": "4 SHARED DAYS",
+     "size": 100,
+     "at": 0,
+     "color": "#fff6e2"
+    }
+   ]
+  },
+  {
+   "kind": "title",
+   "at": "trade:5+0.9",
+   "until": "trade:11-0.1",
+   "y": 70,
+   "lines": [
+    {
+     "t": "5 SHARED DAYS",
+     "size": 106,
+     "at": 0,
+     "color": "#ffd05a"
+    }
+   ]
+  },
+  {
+   "kind": "title",
+   "at": "line:3",
+   "until": "line:7-0.08",
+   "y": 120,
+   "lines": [
+    {
+     "t": "+24 HOURS",
+     "size": 150,
+     "at": 0,
+     "color": "#ffd05a"
+    }
+   ]
+  },
+  {
+   "kind": "title",
+   "at": "line:8",
+   "until": "best-0.2",
+   "y": 105,
+   "lines": [
+    {
+     "t": "SAME DAY",
+     "size": 140,
+     "at": 0,
+     "color": "#ffd05a"
+    }
+   ]
+  },
+  {
+   "kind": "title",
+   "at": "paid:9",
+   "until": "never-0.15",
+   "y": 110,
+   "lines": [
+    {
+     "t": "STILL GOT PAID",
+     "size": 114,
+     "at": 0,
+     "color": "#ffd05a"
+    }
+   ]
+  },
+  {
+   "kind": "title",
+   "at": "never-0.02",
+   "until": "end-2.2",
+   "y": 120,
+   "lines": [
+    {
+     "t": "PAID FOR A DAY",
+     "size": 110,
+     "at": 0,
+     "color": "#fff6e2"
+    },
+    {
+     "t": "THAT NEVER EXISTED",
+     "size": 78,
+     "at": "@never:4",
+     "color": "#ffd05a"
+    }
+   ]
+  }
+ ],
+ "subtitles": {
+  "colors": {
+   "friday": "#ff6a4d"
+  }
+ },
+ "music": {
+  "bpm": 76,
+  "sections": [
+   [
+    0,
+    "mystery"
+   ],
+   [
+    "sleep:11-0.1",
+    "playful"
+   ],
+   [
+    "fri-0.1",
+    "sly"
+   ],
+   [
+    "samoa-0.15",
+    "lagoon"
+   ],
+   [
+    "mid-0.12",
+    "mystery"
+   ],
+   [
+    "mid:8-0.06",
+    "island"
+   ],
+   [
+    "why-0.1",
+    "sly"
+   ],
+   [
+    "trade-0.3",
+    "island"
+   ],
+   [
+    "line-0.12",
+    "lagoon"
+   ],
+   [
+    "best-0.12",
+    "sly"
+   ],
+   [
+    "paid-0.12",
+    "island"
+   ],
+   [
+    "end-2.1",
+    "mystery"
+   ]
+  ],
+  "silence": [
+   [
+    "fri:end+0.02",
+    "samoa-0.2"
+   ],
+   [
+    "why:end+0.02",
+    "trade-0.32"
+   ]
+  ]
+ },
+ "mix": {
+  "sfx": 0.5
+ },
+ "thumbnail": {
+  "time": 1.0,
+  "kind": "title",
+  "y": 80,
+  "shot": {
+   "scene": "bedroom",
+   "build": {},
+   "params": {
+    "view": "thumb"
+   }
+  },
+  "lines": [
+   {
+    "t": "WHO STOLE",
+    "size": 130,
+    "at": 0,
+    "color": "#fff6e2"
+   },
+   {
+    "t": "FRIDAY?",
+    "size": 190,
+    "at": 0.05,
+    "color": "#ffd05a"
+   }
+  ]
+ }
+}

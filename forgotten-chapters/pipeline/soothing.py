@@ -16,6 +16,8 @@ MOODS = {
     "wistful": dict(prog=["vi", "ii", "IV", "V"], piano=.85, strings=.8, pad=.8, dens=.5, cel=0),
     "playful": dict(prog=["I", "IV", "ii", "V"], piano=.45, strings=.3, pad=.45, dens=.3, cel=.6, pizz=1, gain=1.6),
     "sly": dict(prog=["vi", "iii", "ii", "V"], piano=.3, strings=.35, pad=.6, dens=.2, cel=.35, pizz=.8, gain=1.7),
+    "island": dict(prog=["I", "IV", "I", "V"], piano=.6, strings=.3, pad=.5, dens=.45, cel=.15, mar=1, shk=1, gain=1.25),
+    "lagoon": dict(prog=["vi", "IV", "ii", "V"], piano=.7, strings=.45, pad=.8, dens=.4, cel=.3, mar=.7, shk=.45, gain=1.1),
     "tension": dict(prog=["vi", "ii", "vi", "iii"], piano=.4, strings=1, pad=1, dens=.3, cel=0, gain=1.15),
     "finale": dict(prog=["IV", "V", "I", "Imaj"], piano=1, strings=1, pad=.9, dens=.75, cel=.4)}
 SCALE = [0, 2, 4, 5, 7, 9, 11]
@@ -43,7 +45,7 @@ def score(m, D):
     from audio import reverb, filt, rs
     font = next((f for f in FONTS if f and Path(f).exists()), None)
     if not font or not shutil.which("fluidsynth"): sys.exit("[music] needs fluidsynth and FluidR3_GM.sf2: sudo apt-get install fluidsynth fluid-soundfont-gm")
-    r = rs(m.get("seed", 1)); root, barlen = m["root"], 240 / m["bpm"]; secs = m["sections"]; P, S, C, X, W, Z = [], [], [], [], [], []; last = None
+    r = rs(m.get("seed", 1)); root, barlen = m["root"], 240 / m["bpm"]; secs = m["sections"]; P, S, C, X, W, Z, Q, K = [], [], [], [], [], [], [], []; last = None
     for i, (t0, mood) in enumerate(secs):
         t1 = secs[i + 1][0] if i + 1 < len(secs) else D + 1; M = MOODS[mood]; n = max(1, round((t1 - t0) / barlen)); bar = (t1 - t0) / n; bt = bar / 4
         for b in range(n):
@@ -63,16 +65,24 @@ def score(m, D):
             if M.get("pizz"):  # tiptoeing plucked strings: bass on the beat, chord tones between
                 for q in range(8):
                     if q % 4 == 0 or r.random() < .78: u = [bass, up[0], up[1], up[0], bass + 7, up[1], up[2], up[1]][q] if q % 4 else [bass + 12, 0, 0, 0, bass + 7][q]; Z.append((s + q * bt / 2 + h() * .5, .22, root + u, (74 if q % 4 == 0 else 58) * M["pizz"]))
+            if M.get("mar"):  # soft marimba on the off-beats, hand shaker underneath
+                for q in range(8):
+                    if q in (0, 3, 6) or r.random() < .32: Q.append((max(0, s + q * bt / 2 + h() * .6), bt * .9, root + 12 + [up[0], up[1], up[2], up[1], up[0], up[2], up[3] - 12, up[1]][q], (64 if q in (0, 3, 6) else 46) * M["mar"]))
+                K += [(s + q * bt / 4 + h() * .3, (1 if q % 4 == 2 else .5 if q % 2 == 0 else .28) * M["shk"]) for q in range(16)]
             if M["cel"] > 0 and r.random() < M["cel"]:
                 for j, q in enumerate(r.choice([.5, 1.5, 2.5, 3], 2, replace=False)): C.append((s + q * bt, bt, root + 36 + up[j] - 12, 40 * (.6 + .4 * M["cel"])))
     with tempfile.TemporaryDirectory() as d:
-        d = Path(d); L = {k: play(v, p, D + 4, font, d, k) for k, v, p in (("piano", P, 0), ("strings", S, 48), ("cello", X, 42), ("cel", C or [(0, .1, 60, 1)], 8), ("pad", W, 89), *([("pizz", Z, 45)] if Z else []))}
+        d = Path(d); L = {k: play(v, p, D + 4, font, d, k) for k, v, p in (("piano", P, 0), ("strings", S, 48), ("cello", X, 42), ("cel", C or [(0, .1, 60, 1)], 8), ("pad", W, 89), *([("pizz", Z, 45)] if Z else []), *([("mar", Q, 12)] if Q else []))}
     N = len(L["piano"]); t = np.arange(N) / SR; T = [x for x, _ in secs] + [D]
     def lev(k): v = [MOODS[q][k] for _, q in secs]; return np.interp(t, np.array([[x - .5, x + .7] for x in T[:-1]]).ravel(), np.repeat(v, 2))[:, None] if len(v) > 1 else v[0]
     lp = lambda x, f: filt(x, "lp", f, 1)
     rms = lambda x: x / (np.sqrt((x ** 2).mean()) + 1e-9)
     mix = rms(lp(L["piano"], 5200)) * .95 + rms(lp(L["strings"], 3000)) * .55 * lev("strings") + rms(lp(L["cello"], 1500)) * .32 * lev("strings") + rms(lp(L["pad"], 2200)) * .3 * lev("pad") + rms(L["cel"]) * .16
     if Z: mix = mix + rms(lp(L["pizz"], 5600)) * .42
+    if Q:
+        sh = np.zeros_like(mix); g = filt(rs(5).standard_normal(int(.09 * SR)), "bp", [4200, 9000]) * np.minimum(1, np.arange(int(.09 * SR)) / (.018 * SR)) * np.exp(-np.arange(int(.09 * SR)) / (.022 * SR))
+        for s, v in K: i = int(max(0, s) * SR); e = min(len(sh), i + len(g)); sh[i:e] += (g[:e - i] * v)[:, None] * [[.8, 1.1]]
+        mix = mix + rms(lp(L["mar"], 4200)) * .46 + sh / (np.abs(sh).max() + 1e-9) * .5
     if any("gain" in MOODS[q] for _, q in secs): mix = mix * np.interp(t, np.array([[x - .3, x + .3] for x in T[:-1]]).ravel(), np.repeat([MOODS[q].get("gain", 1) for _, q in secs], 2))[:, None]
     y = reverb(mix, 3.4, 4200, .34, 31)[:int(round(D * SR))]; n = int(1.2 * SR); y[:n] *= (np.linspace(.35, 1, n) ** 1)[:, None]
     for a, b in m.get("silence", []): q = np.arange(len(y)) / SR; y *= (1 - np.clip((q - a) / .1, 0, 1) * np.clip((b - q) / .12, 0, 1))[:, None]

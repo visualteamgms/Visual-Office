@@ -36,7 +36,7 @@ Everything is in `projects/<slug>/config.json`:
 
 - **narration**: one entry per line. `text` is shown, `say` is spoken (spell numbers out here), plus `pause`, `speed`, `gain`, `emphasis` (yellow words). If a displayed word is spoken as several, such as `1914` -> "nineteen fourteen", add `"spokenCounts": {"1914": 2}`.
 - **natural voice**: `"voice": {"engine": "pocket", "reference": "assets/voices/vctk_p254.wav", "takes": 7, ...}` records several takes of each line with Pocket TTS and keeps the one that speech recognition hears best and that moves most naturally. See `projects/bermuda-triangle/config.json`. Clone only voices you have permission to use.
-- **recorded voice** (Episodes 5 and 6): `"voice": {"engine": "recorded", "file": "assets/voices/<take>.mp3", "tone": "human"}` uses one finished performance of the whole script. Nothing is cut or moved; speech recognition only measures when each word is said, so pauses stay exactly as performed. Mark words spoken as several (such as `1659,`) with `say` and `spokenCounts`.
+- **recorded voice** (Episodes 5, 6 and 7): `"voice": {"engine": "recorded", "file": "assets/voices/<take>.mp3", "tone": "human"}` uses one finished performance of the whole script. Nothing is cut or moved; speech recognition only measures when each word is said, so pauses stay exactly as performed. Mark words spoken as several (such as `1659,`) with `say` and `spokenCounts`.
 - **shots**: `scene`, when it starts (`at`), `build` options, `transition` (`cut fade smoke whip zoom flash`), `sfx`.
 - **cards**: on-screen titles (`title place slam dial`, and the calmer `stat` and `brand`).
 - **voice, subtitles, branding, duration, music, mix, export**.
@@ -64,7 +64,7 @@ Times are anchored to speech, so nothing needs retiming when the script changes:
 | `chase` | `pursuit gunner race` | |
 | `hill` | emu at sunset | |
 | `air` | `act`: `descend formation turn vanish empty mariner cloudglow light storm modern memory sunrise`: everything above the open ocean | `gone`, `dark`, `loop` |
-| `earth` | `act`: `triangle hurricane stream traffic madagascar`: globe, western Atlantic map, zoom to Madagascar | `draw`, `labels`, `fade` |
+| `earth` | `act`: `triangle hurricane stream traffic madagascar samoa`: globe, western Atlantic map, zooms to Madagascar and Samoa | `draw`, `labels`, `fade` |
 | `deep` | `act`: `wreck portal city`: underwater | |
 | `football` | `act`: `hook stare walk over why ref huddle kickoff turn net front board watch final letter four`: own-goal match, scoreboard, disciplinary letter, silhouettes. `hook` with `params.loop` plays up to its own first frame for a seamless replay | `params`: `hit` (score change or stamp), `from`/`to`/`steps` (score climb), `side`, `out` |
 | `isle` | `act: now` with `params.view`: `hook back why wtf between share ring lower empty thumb`, or `act: 1659`: miniature river island, towns, flag that changes country, flip calendar, 12-month ring, seasons, dog, duck. `hook` with `params.loop` plays up to its own first frame |
@@ -73,6 +73,10 @@ Times are anchored to speech, so nothing needs retiming when the script changes:
 | `square` | `params.view`: `hook rise dog groups feet odd meet glance thumb`: cobbled German square in two halves that slide apart, big football boots, miniature town in the gap, townspeople with blue or red shoes, stretching dachshund. `hook` with `loopIn` plays up to its own first frame |
 | `aurach` | `act: town` (`lights ask`): river town from the air, roofs and lamps turn blue and red; `act: fab` (`adi rudi same`): two shoe factories, old boot becomes a modern shoe, chimneys outgrow each other |
 | `workshop` | `params.view`: `wide cut plates shelf nudge tear apart`: 1920s shoe workshop, leather cutting, sewing machines, partnership paper, room that splits in two |
+| `bedroom` | `params.view`: `clock wake check pages ping phone grin loop thumb`: bedside split-flap calendar clock, sleeper, calendar pages that crumple, payday, night loop back to the first frame |
+| `apia` | `act: day` (`island hammocks`) or `act: night` (`midnight hop flaps shrug`): toy Samoan island, clock tower crowd, an island that jumps out of the sea, date board, fireworks |
+| `offices` | `act: rooms` (`both ignored`): Friday office above, empty Saturday office and beach below; `act: week`: two working weeks that slide into line |
+| `pacific` | `params.view`: `ships line wide`: South Pacific relief map, trade ships, International Date Line moving round Samoa, calendars by country |
 | `airfield` | `act`: `line takeoff`: 1945 Florida airfield | |
 | `cockpit` | `act`: `panel pilot`: inside an Avenger | |
 | `radio` | 1945 radio room, signal needle sinks | `lost` |
@@ -85,7 +89,7 @@ Times are anchored to speech, so nothing needs retiming when the script changes:
 - **Remotion** is free for individuals and companies of up to three people. Larger companies need a paid company licence: https://remotion.dev/license
 - FluidR3 soundfont (piano, strings, celesta): MIT.
 - Pocket TTS (Kyutai) weights and the VCTK reference recording: CC BY 4.0, so credit both when publishing (wording in `projects/bermuda-triangle/PUBLISH.md`).
-- `assets/voices/pheasant-island_clyde.mp3` and `assets/voices/adidas-puma_clyde.mp3` were made with ElevenLabs (voice Clyde, model eleven_v4) on a free plan. Check the current ElevenLabs terms before using it commercially or monetising the video: free-plan audio normally needs attribution and is for non-commercial use.
+- `assets/voices/pheasant-island_clyde.mp3`, `assets/voices/adidas-puma_clyde.mp3` and `assets/voices/samoa-friday_clyde.mp3` were made with ElevenLabs (voice Clyde, model eleven_v4) on a free plan. Check the current ElevenLabs terms before using it commercially or monetising the video: free-plan audio normally needs attribution and is for non-commercial use.
 - Kokoro voice model: Apache 2.0. Three.js and React: MIT. Fonts (Nunito, Alfa Slab One, Old Standard TT, IM Fell English): SIL Open Font Licence. Map outlines: Natural Earth, public domain.
 - Adidas and Puma names appear in Episode 6 in plain lettering only. No official logos are used and the film is not affiliated with either company.
 - `subtitles.colors` in a project config gives chosen words their own caption colour, e.g. `{"puma": "#ff5b4d"}`.
