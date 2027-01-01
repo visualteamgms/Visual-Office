@@ -202,7 +202,7 @@
    "build": {},
    "params": {
     "view": "crowd",
-    "drop": 1.0
+    "drop": 0.5
    },
    "sfx": [
     {
@@ -219,12 +219,12 @@
     },
     {
      "name": "crowd_gasp",
-     "at": 0.55,
+     "at": 0.5,
      "gain": 0.16
     },
     {
      "name": "pot_break",
-     "at": 1.38,
+     "at": 0.88,
      "gain": 0.5
     },
     {
