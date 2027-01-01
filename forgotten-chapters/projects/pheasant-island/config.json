@@ -915,13 +915,13 @@
    },
    {
     "t": "CHANGES COUNTRY",
-    "size": 92,
+    "size": 80,
     "at": 0.05,
     "color": "#ffd05a"
    },
    {
     "t": "EVERY 6 MONTHS",
-    "size": 98,
+    "size": 88,
     "at": 0.1,
     "color": "#ffd05a"
    }
