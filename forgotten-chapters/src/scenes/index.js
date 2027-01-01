@@ -32,5 +32,9 @@ import * as bedroom from './bedroom.js';
 import * as apia from './apia.js';
 import * as offices from './offices.js';
 import * as pacific from './pacific.js';
+import * as domus from './domus.js';
+import * as via from './via.js';
+import * as cutaway from './cutaway.js';
+import * as vesuvio from './vesuvio.js';
 /** Register new scene modules here; each exports build(renderer, options) -> {scene, camera, look, sunDir, update(t, dur, params)} */
-export const SCENES = { harbour, gun, school, globe, throne, gate, letter, street, book, dawn, portrait, map, herd, arrive, scatter, chase, hill, air, cockpit, radio, airfield, earth, deep, football, isle, europe, treaty, square, aurach, workshop, bedroom, apia, offices, pacific };
+export const SCENES = { harbour, gun, school, globe, throne, gate, letter, street, book, dawn, portrait, map, herd, arrive, scatter, chase, hill, air, cockpit, radio, airfield, earth, deep, football, isle, europe, treaty, square, aurach, workshop, bedroom, apia, offices, pacific, domus, via, cutaway, vesuvio };

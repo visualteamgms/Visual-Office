@@ -148,7 +148,7 @@ def human(a):
 
 
 def recorded(cfg, out, rec):
-    """One finished performance of the whole script (voice.file). Nothing is cut or moved: pauses stay as spoken, only word times are measured."""
+    """One finished performance of the whole script (voice.file). Speech is never cut: pauses stay as spoken (voice.gaps can lengthen the breath after a line), only word times are measured."""
     from scipy.ndimage import uniform_filter1d
     v = cfg["voice"]; raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(ROOT / v["file"]), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
     a = np.frombuffer(raw, np.float32).astype(float); lo = resample_poly(a, 1, 3).astype(np.float32); lead = cfg.get("lead", .12); N = cfg["narration"]
@@ -158,7 +158,13 @@ def recorded(cfg, out, rec):
     env = np.sqrt(uniform_filter1d(a ** 2, int(.03 * SR)) + 1e-12); cuts, k = [0], 0
     for q in say[:-1]:  # the quietest moment between two lines
         k += len(q); i0, i1 = max(j for j in at if j < k), min(j for j in at if j >= k); x0, x1 = int((at[i0] + .12) * SR), int((at[i1] + .03) * SR); cuts.append(x0 + int(env[x0:x1].argmin()))
-    cuts.append(len(a)); words, lines, heard, thr = [], [], [], .03 * np.percentile(env, 98)
+    cuts.append(len(a)); gaps = [float(v.get("gaps", {}).get(L["id"], 0)) for L in N]
+    if any(gaps):  # optional longer breaths between lines: quiet is added in the silence, the speech itself is untouched
+        f, P, C = int(.012 * SR), [], [0]
+        for c0, c1, g in zip(cuts, cuts[1:], gaps):
+            x = a[c0:c1].copy(); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f); P += [x, np.zeros(int(g * SR))]; C.append(C[-1] + len(x) + len(P[-1]))
+        a, cuts = np.concatenate(P), C; env = np.sqrt(uniform_filter1d(a ** 2, int(.03 * SR)) + 1e-12); lo = resample_poly(a, 1, 3).astype(np.float32)
+    words, lines, heard, thr = [], [], [], .03 * np.percentile(env, 98)
     for L, c0, c1 in zip(N, cuts, cuts[1:]):
         on = np.flatnonzero(env[c0:c1] > thr); s, e = c0 + max(0, on[0] - int(.03 * SR)), min(c1, c0 + on[-1] + int(.06 * SR)); w, txt, m = align(L, resample_poly(a[s:e], 1, 3).astype(np.float32), 16000, rec, lead + s / SR)
         words += w; heard.append({"id": L["id"], "heard": txt, "match": round(m, 2)}); lines.append({"id": L["id"], "s": round(lead + s / SR, 3), "e": round(lead + e / SR, 3)})

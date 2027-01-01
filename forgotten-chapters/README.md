@@ -36,7 +36,7 @@ Everything is in `projects/<slug>/config.json`:
 
 - **narration**: one entry per line. `text` is shown, `say` is spoken (spell numbers out here), plus `pause`, `speed`, `gain`, `emphasis` (yellow words). If a displayed word is spoken as several, such as `1914` -> "nineteen fourteen", add `"spokenCounts": {"1914": 2}`.
 - **natural voice**: `"voice": {"engine": "pocket", "reference": "assets/voices/vctk_p254.wav", "takes": 7, ...}` records several takes of each line with Pocket TTS and keeps the one that speech recognition hears best and that moves most naturally. See `projects/bermuda-triangle/config.json`. Clone only voices you have permission to use.
-- **recorded voice** (Episodes 5, 6 and 7): `"voice": {"engine": "recorded", "file": "assets/voices/<take>.mp3", "tone": "human"}` uses one finished performance of the whole script. Nothing is cut or moved; speech recognition only measures when each word is said, so pauses stay exactly as performed. Mark words spoken as several (such as `1659,`) with `say` and `spokenCounts`.
+- **recorded voice** (Episodes 5, 6, 7 and 8): `"voice": {"engine": "recorded", "file": "assets/voices/<take>.mp3", "tone": "human"}` uses one finished performance of the whole script. Nothing is cut or moved; speech recognition only measures when each word is said, so pauses stay exactly as performed. Optional `"gaps": {"line": seconds}` adds quiet after a line (Episode 8); the speech itself is never touched. Mark words spoken as several (such as `1659,`) with `say` and `spokenCounts`.
 - **shots**: `scene`, when it starts (`at`), `build` options, `transition` (`cut fade smoke whip zoom flash`), `sfx`.
 - **cards**: on-screen titles (`title place slam dial`, and the calmer `stat` and `brand`).
 - **voice, subtitles, branding, duration, music, mix, export**.
@@ -77,6 +77,10 @@ Times are anchored to speech, so nothing needs retiming when the script changes:
 | `apia` | `act: day` (`island hammocks`) or `act: night` (`midnight hop flaps shrug`): toy Samoan island, clock tower crowd, an island that jumps out of the sea, date board, fireworks |
 | `offices` | `act: rooms` (`both ignored`): Friday office above, empty Saturday office and beach below; `act: week`: two working weeks that slide into line |
 | `pacific` | `params.view`: `ships line wide`: South Pacific relief map, trade ships, International Date Line moving round Samoa, calendars by country |
+| `domus` | `build.door` false: upstairs, `params.view`: `hook boom shut sip ceiling loop thumb`: first-person room with shutters, lamp, wine cup and Vesuvius outside. `build.door` true: `choose end`: front room and street door |
+| `via` | `build.m`: `day` (`crowd thief`), `ash` (`rain catch pillows`), `flee`, `dawn` (`engulf`): Pompeian street. `rev` and `rate` play a shot backwards |
+| `cutaway` | `params.fall`: house sliced open, pumice piling up until half the roof gives way |
+| `vesuvio` | `params.view`: `night flow`: Vesuvius over the rooftops, eruption column collapse, ground-hugging current |
 | `airfield` | `act`: `line takeoff`: 1945 Florida airfield | |
 | `cockpit` | `act`: `panel pilot`: inside an Avenger | |
 | `radio` | 1945 radio room, signal needle sinks | `lost` |

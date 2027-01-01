@@ -19,6 +19,11 @@ MOODS = {
     "island": dict(prog=["I", "IV", "I", "V"], piano=.6, strings=.3, pad=.5, dens=.45, cel=.15, mar=1, shk=1, gain=1.25),
     "lagoon": dict(prog=["vi", "IV", "ii", "V"], piano=.7, strings=.45, pad=.8, dens=.4, cel=.3, mar=.7, shk=.45, gain=1.1),
     "tension": dict(prog=["vi", "ii", "vi", "iii"], piano=.4, strings=1, pad=1, dens=.3, cel=0, gain=1.15),
+    # lyre-like harp over a Phrygian sway (iii - IV): an old Mediterranean colour that darkens section by section
+    "pompeii": dict(prog=["iii", "IV", "iii", "vi"], piano=.55, strings=.5, pad=.8, dens=.35, cel=0, harp=1, gain=1.1),
+    "ashfall": dict(prog=["iii", "IV", "vi", "iii"], piano=.45, strings=.75, pad=1, dens=.35, cel=0, harp=.75, gain=1.15),
+    "hearth": dict(prog=["iii", "IV"], piano=.4, strings=.25, pad=.7, dens=.2, cel=.2, harp=.5),
+    "dread": dict(prog=["vi", "IV", "ii", "iii"], piano=.35, strings=1.1, pad=1, dens=.45, cel=0, harp=.55, gain=1.25),
     "finale": dict(prog=["IV", "V", "I", "Imaj"], piano=1, strings=1, pad=.9, dens=.75, cel=.4)}
 SCALE = [0, 2, 4, 5, 7, 9, 11]
 MOTIFS = [[(0, 4), (1.5, 5), (2, 7), (3, 6)], [(0, 6), (1, 4), (2.5, 2)], [(.5, 2), (1.5, 4), (2, 5), (3, 4)], [(0, 7), (1.5, 6), (2, 4), (3.5, 2)], [(0, 4), (2, 2), (3, 1)]]
@@ -45,7 +50,7 @@ def score(m, D):
     from audio import reverb, filt, rs
     font = next((f for f in FONTS if f and Path(f).exists()), None)
     if not font or not shutil.which("fluidsynth"): sys.exit("[music] needs fluidsynth and FluidR3_GM.sf2: sudo apt-get install fluidsynth fluid-soundfont-gm")
-    r = rs(m.get("seed", 1)); root, barlen = m["root"], 240 / m["bpm"]; secs = m["sections"]; P, S, C, X, W, Z, Q, K = [], [], [], [], [], [], [], []; last = None
+    r = rs(m.get("seed", 1)); root, barlen = m["root"], 240 / m["bpm"]; secs = m["sections"]; P, S, C, X, W, Z, Q, K, H = [], [], [], [], [], [], [], [], []; last = None
     for i, (t0, mood) in enumerate(secs):
         t1 = secs[i + 1][0] if i + 1 < len(secs) else D + 1; M = MOODS[mood]; n = max(1, round((t1 - t0) / barlen)); bar = (t1 - t0) / n; bt = bar / 4
         for b in range(n):
@@ -65,6 +70,9 @@ def score(m, D):
             if M.get("pizz"):  # tiptoeing plucked strings: bass on the beat, chord tones between
                 for q in range(8):
                     if q % 4 == 0 or r.random() < .78: u = [bass, up[0], up[1], up[0], bass + 7, up[1], up[2], up[1]][q] if q % 4 else [bass + 12, 0, 0, 0, bass + 7][q]; Z.append((s + q * bt / 2 + h() * .5, .22, root + u, (74 if q % 4 == 0 else 58) * M["pizz"]))
+            if M.get("harp"):  # plucked lyre: a rising figure, last note left to ring
+                for q, u in enumerate([bass + 12, up[0], up[1], up[2], up[1], up[2], up[3], up[2]]):
+                    if q in (0, 2, 3, 6) or r.random() < .5: H.append((max(0, s + q * bt / 2 + h() * .6), bt * 1.6, root + 12 + u - (12 if q else 0), (62 if q in (0, 6) else 46) * M["harp"]))
             if M.get("mar"):  # soft marimba on the off-beats, hand shaker underneath
                 for q in range(8):
                     if q in (0, 3, 6) or r.random() < .32: Q.append((max(0, s + q * bt / 2 + h() * .6), bt * .9, root + 12 + [up[0], up[1], up[2], up[1], up[0], up[2], up[3] - 12, up[1]][q], (64 if q in (0, 3, 6) else 46) * M["mar"]))
@@ -72,13 +80,14 @@ def score(m, D):
             if M["cel"] > 0 and r.random() < M["cel"]:
                 for j, q in enumerate(r.choice([.5, 1.5, 2.5, 3], 2, replace=False)): C.append((s + q * bt, bt, root + 36 + up[j] - 12, 40 * (.6 + .4 * M["cel"])))
     with tempfile.TemporaryDirectory() as d:
-        d = Path(d); L = {k: play(v, p, D + 4, font, d, k) for k, v, p in (("piano", P, 0), ("strings", S, 48), ("cello", X, 42), ("cel", C or [(0, .1, 60, 1)], 8), ("pad", W, 89), *([("pizz", Z, 45)] if Z else []), *([("mar", Q, 12)] if Q else []))}
+        d = Path(d); L = {k: play(v, p, D + 4, font, d, k) for k, v, p in (("piano", P, 0), ("strings", S, 48), ("cello", X, 42), ("cel", C or [(0, .1, 60, 1)], 8), ("pad", W, 89), *([("pizz", Z, 45)] if Z else []), *([("mar", Q, 12)] if Q else []), *([("harp", H, 46)] if H else []))}
     N = len(L["piano"]); t = np.arange(N) / SR; T = [x for x, _ in secs] + [D]
     def lev(k): v = [MOODS[q][k] for _, q in secs]; return np.interp(t, np.array([[x - .5, x + .7] for x in T[:-1]]).ravel(), np.repeat(v, 2))[:, None] if len(v) > 1 else v[0]
     lp = lambda x, f: filt(x, "lp", f, 1)
     rms = lambda x: x / (np.sqrt((x ** 2).mean()) + 1e-9)
     mix = rms(lp(L["piano"], 5200)) * .95 + rms(lp(L["strings"], 3000)) * .55 * lev("strings") + rms(lp(L["cello"], 1500)) * .32 * lev("strings") + rms(lp(L["pad"], 2200)) * .3 * lev("pad") + rms(L["cel"]) * .16
     if Z: mix = mix + rms(lp(L["pizz"], 5600)) * .42
+    if H: mix = mix + rms(lp(L["harp"], 5200)) * .5
     if Q:
         sh = np.zeros_like(mix); g = filt(rs(5).standard_normal(int(.09 * SR)), "bp", [4200, 9000]) * np.minimum(1, np.arange(int(.09 * SR)) / (.018 * SR)) * np.exp(-np.arange(int(.09 * SR)) / (.022 * SR))
         for s, v in K: i = int(max(0, s) * SR); e = min(len(sh), i + len(g)); sh[i:e] += (g[:e - i] * v)[:, None] * [[.8, 1.1]]

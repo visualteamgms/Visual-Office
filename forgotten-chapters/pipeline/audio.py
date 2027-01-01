@@ -412,6 +412,70 @@ def palms(c, r):
     """Trade wind in palm fronds: dry, high rustle."""
     d = c["dur"] + .3; return fade(nrm(wide(lambda d, r: filt(noise(d, r), "bp", [1600, 6000]) * slowmod(d, r, 1.4, .1, 1) * slowmod(d, r, 22, .5, 1) * .5 + filt(noise(d, r), "bp", [220, 700]) * slowmod(d, r, .8, .3, 1), d, r), .3), .25, .4)
 
+# ------------------------------------------------------------ Pompeii
+def _low(d, r, f=150): return wide(lambda d, r: filt(noise(d, r), "lp", f, 3) * slowmod(d, r, 5, .45, 1), d, r)
+def vesuvius(c, r):
+    """A deep, distant, steady roar with slow swells. No crack, no sudden start."""
+    d = c["dur"] + .3; y = _low(d, r) + .25 * wide(lambda d, r: filt(noise(d, r), "bp", [150, 420]) * slowmod(d, r, 2, .2, 1), d, r); return fade(nrm(reverb(y, 2.6, 500, .6, 120)[:int(d * SR)], .6), min(.6, d * .3), min(.7, d * .4))
+def shutters(c, r):
+    """Two wooden leaves swinging on dry hinges, then a soft knock."""
+    d = .95; t = tt(d); y = np.zeros((int(1.5 * SR), 2))
+    for p, f0, o in ((-.5, 210, 0), (.5, 250, .05)):
+        f = f0 + 70 * np.sin(np.pi * t / d) + slowmod(d, r, 14, -14, 14); ph = np.cumsum(f) / SR; h = filt(np.exp(-((ph % 1) * 8)) - .1, "bp", [500, 1500]) * np.sin(np.pi * t / d) ** 1.2 * .5; i = int(o * SR); y[i:i + len(h)] += stereo(h, p)
+    k = tt(.3); kn = np.sin(2 * np.pi * 118 * k) * np.exp(-k * 26) + filt(noise(.3, r), "bp", [200, 1400]) * np.exp(-k * 50) * .7; i = int(c.get("knock", .9) * SR)
+    if i + len(kn) <= len(y): y[i:i + len(kn)] += stereo(kn, 0) * 1.1
+    return nrm(reverb(y, .9, 3000, .25, 121), .5)
+def scatter_birds(c, r):
+    """A small flock lifting off: soft wing flutter and a few chirps moving right."""
+    d = 2.2; y = np.zeros((int((d + .3) * SR), 2))
+    for b in range(7):
+        t0, rate, p = r.uniform(0, .4), r.uniform(9, 13), r.uniform(-.6, .1)
+        for k in range(int(1.5 * rate)):
+            t = tt(.05); h = filt(noise(.05, r), "bp", [500, 2400]) * np.sin(np.pi * t / .05) ** 2 * np.exp(-k / rate * 1.5); i = int((t0 + k / rate) * SR); y[i:i + len(h)] += stereo(h, min(.9, p + k / rate * .6))
+    for _ in range(9): q = r.uniform(.05, .1); t = tt(q); f = r.uniform(2300, 3400); i = int(r.uniform(.05, 1.5) * SR); h = np.sin(2 * np.pi * (f * t + 2500 * t * t * r.choice([-1, 1]))) * np.sin(np.pi * t / q) ** 2 * .3; y[i:i + len(h)] += stereo(h, r.uniform(-.5, .8))
+    return nrm(reverb(y, 1.6, 4000, .4, 122), .4)
+def market(c, r):
+    """Busy street: many soft far voices (no words), clinks and sandals."""
+    d = c["dur"] + .3; y = np.zeros((int((d + .5) * SR), 2))
+    for v in range(13):
+        f0, p, t0 = r.choice([105, 120, 135, 190, 215, 240]), r.uniform(-.8, .8), r.uniform(-.3, .2)
+        while t0 < d - .3:
+            q = r.uniform(.1, .24); t = tt(q); f = f0 * (1 + .12 * np.sin(np.pi * t / q) * r.uniform(-1, 1)); z = np.exp(-((np.cumsum(f) / SR % 1) * 7)); a = r.uniform(350, 800); h = (filt(z, "bp", [a, a * 1.35]) + .5 * filt(z, "bp", [a * 2.4, a * 3])) * np.sin(np.pi * t / q) ** .8 * r.uniform(.3, 1); i = int(max(0, t0) * SR); y[i:i + len(h)] += stereo(h, p)[:len(y) - i]; t0 += q + r.choice([.02, .05, .3], p=[.5, .35, .15])
+    for _ in range(int(d * 3)): t = tt(.12); f = r.uniform(1800, 3600); i = int(r.uniform(0, d - .2) * SR); y[i:i + len(t)] += stereo(np.sin(2 * np.pi * f * t) * np.exp(-t * 60) * .5, r.uniform(-.8, .8))
+    return fade(nrm(reverb(y, 1.5, 2400, .7, 123), .35)[:int(d * SR)], .2, .4)
+def pot_break(c, r):
+    """A clay jar meeting the paving: one dull knock, then a scatter of shards."""
+    y = np.zeros(int(1.4 * SR)); t = tt(.25); k = np.sin(2 * np.pi * 240 * t) * np.exp(-t * 40) + filt(noise(.25, r), "bp", [400, 2600]) * np.exp(-t * 38) * .8; y[:len(k)] += k * .8
+    for _ in range(30): f = r.uniform(900, 3200); t = tt(.1); h = (np.sin(2 * np.pi * f * t) + .5 * np.sin(2 * np.pi * f * 1.59 * t)) * np.exp(-t * r.uniform(45, 90)); i = int(min(1.2, .02 + r.exponential(.2)) * SR); y[i:i + len(h)] += h * r.uniform(.05, .35)
+    return nrm(reverb(y, 1, 4200, .25, 124), .55)
+def pumice(c, r):
+    """Light stones pattering on tiles and paving all around."""
+    d = c["dur"] + .2; y = np.zeros((int((d + .2) * SR), 2)); rate = c.get("rate", 34)
+    for _ in range(int(d * rate)):
+        f = r.uniform(500, 2100); t = tt(.07); h = (np.sin(2 * np.pi * f * t) * np.exp(-t * 95) + filt(noise(.07, r), "bp", [f, f * 2.6]) * np.exp(-t * 110) * 1.2) * r.uniform(.1, 1) ** 1.6; i = int(r.uniform(0, d - .08) * SR); y[i:i + len(h)] += stereo(h, r.uniform(-.9, .9))
+    return fade(nrm(reverb(y, .8, 4500, .22, 125)[:int(d * SR)], .45), .3, .35)
+def pumice_indoors(c, r): return nrm(filt(pumice({**c, "rate": 26}, r), "lp", 520, 2), .35)
+def catch(c, r): t = tt(.3); return nrm(reverb(np.sin(2 * np.pi * 190 * t) * np.exp(-t * 45) + filt(noise(.3, r), "bp", [500, 2600]) * np.exp(-t * 60) * .7, .5, 4000, .15, 126), .5)
+def dust(c, r):
+    d = min(1.8, c["dur"]); y = np.zeros(int((d + .1) * SR)); y[:int(d * SR)] += filt(noise(d, r), "bp", [1800, 6500]) * slowmod(d, r, 9, .1, 1) * np.sin(np.pi * tt(d) / d) * .5
+    for _ in range(26): t = tt(.03); i = int(r.uniform(.05, d - .05) * SR); y[i:i + len(t)] += np.sin(2 * np.pi * r.uniform(1400, 3600) * t) * np.exp(-t * 190) * r.uniform(.2, .8)
+    return nrm(reverb(y, .7, 5000, .2, 127), .35)
+def beam_creak(c, r):
+    """Old timber taking a load: slow low groans."""
+    d = min(c["dur"], c.get("len", 1.6)); t = tt(d); y = 0
+    for f0, a in ((46, 1), (63, .6)): f = f0 * (1 + .5 * (t / d) ** 2) + slowmod(d, r, 9, -6, 6); z = np.exp(-((np.cumsum(f) / SR % 1) * 10)); y = y + a * sum(filt(z, "bp", [b, b * 1.3]) * g for b, g in ((210, 1), (430, .8), (820, .4)))
+    return fade(nrm(reverb(y * slowmod(d, r, 4, .15, 1) * (.3 + .7 * t / d), 1, 2200, .3, 128), .55), .15, .4)
+def roof_fall(c, r):
+    """Tiles, beams and stones sliding down. Swells over a third of a second instead of slamming."""
+    a = rubble(c, r); b = pumice({"dur": 1.8, "rate": 90}, r); n = max(len(a), len(b)); y = np.zeros((n, 2)); y[:len(a)] += a; y[:len(b)] += b * np.exp(-tt(len(b) / SR)[:len(b), None] * 1.4); d = n / SR; lo = _low(d, r, 120)[:n] * np.exp(-((tt(d)[:n, None] - .45) / .4) ** 2); y += nrm(lo, .7)[:n]; return fade(nrm(y, .65), .16, .5)
+def ash_wind(c, r): d = c["dur"] + .3; return fade(nrm(wide(lambda d, r: filt(noise(d, r), "bp", [220, 900]) * slowmod(d, r, .9, .3, 1) + filt(noise(d, r), "bp", [2400, 6500]) * slowmod(d, r, 1.6, .02, .2), d, r), .4), .35, .5)
+def current(c, r):
+    """The pyroclastic current: far away and low, steadily coming closer."""
+    d = c["dur"] + .2; n = int(d * SR); u = np.arange(n) / n; y = (_low(d, r, 110)[:n] * 1.6 + wide(lambda d, r: filt(noise(d, r), "bp", [160, 700]) * slowmod(d, r, 7, .5, 1), d, r)[:n] * (.15 + .5 * u[:, None])) * (.18 + .82 * u[:, None] ** 1.7); return fade(nrm(reverb(y, 1.8, 900, .4, 129), .7), .4, .7)
+def rewind(c, r):
+    """Soft tape-style swoosh running backwards."""
+    d = min(1.1, c["dur"]); t = tt(d); u = t / d; y = filt(noise(d, r), "bp", [400, 2600]) * u ** 1.5 * .5 + np.sin(2 * np.pi * np.cumsum(180 + 620 * u ** 2 + 40 * np.sin(2 * np.pi * 15 * t)) / SR) * u * .25; y = np.stack([y * (1 - u * .5), y * (.5 + u * .5)], 1); return fade(nrm(reverb(y, .8, 4000, .25, 130), .4), .1, .12)
+
 def midi(n): return 440 * 2 ** ((n - 69) / 12)
 def saw(f, d, r, voices=5, det=.006):
     t = tt(d); y = np.zeros(len(t))
