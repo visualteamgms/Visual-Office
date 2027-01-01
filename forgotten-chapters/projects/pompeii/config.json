@@ -150,9 +150,9 @@
     },
     {
      "name": "shutters",
-     "at": -0.0,
-     "gain": 0.45,
-     "knock": 0.7
+     "at": 0.35,
+     "gain": 0.4,
+     "knock": 0.9
     },
     {
      "name": "scatter_birds",
