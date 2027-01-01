@@ -22,5 +22,8 @@ import * as airfield from './airfield.js';
 import * as earth from './earth.js';
 import * as deep from './deep.js';
 import * as football from './football.js';
+import * as isle from './isle.js';
+import * as europe from './europe.js';
+import * as treaty from './treaty.js';
 /** Register new scene modules here; each exports build(renderer, options) -> {scene, camera, look, sunDir, update(t, dur, params)} */
-export const SCENES = { harbour, gun, school, globe, throne, gate, letter, street, book, dawn, portrait, map, herd, arrive, scatter, chase, hill, air, cockpit, radio, airfield, earth, deep, football };
+export const SCENES = { harbour, gun, school, globe, throne, gate, letter, street, book, dawn, portrait, map, herd, arrive, scatter, chase, hill, air, cockpit, radio, airfield, earth, deep, football, isle, europe, treaty };

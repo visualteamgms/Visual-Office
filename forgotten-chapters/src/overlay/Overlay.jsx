@@ -28,7 +28,7 @@ const Slab = ({ children, size, color, p, w = 14 }) => (<div style={{ fontFamily
 const Title = ({ c, t, fps, accent }) => {
   const out = interpolate(t, [c.end - 0.18, c.end], [1, 0], cl), k = t - c.start;
   return (<div style={{ position: 'absolute', left: 60, right: 60, top: c.y ?? 290, textAlign: 'center', opacity: out, transform: `scale(${1 + k * 0.012 + (1 - out) * 0.12})`, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
-    {c.lines.map((l, i) => <Slab key={i} size={l.size} color={l.hot ? accent : '#fff6e2'} p={spring({ frame: (k - (l.at ?? i * 0.13)) * fps, fps, config: { damping: 14, stiffness: 260, mass: 0.6 } }) * (k >= (l.at ?? i * 0.13) ? 1 : 0)}>{l.t}</Slab>)}
+    {c.lines.map((l, i) => <Slab key={i} size={l.size} color={l.color ?? (l.hot ? accent : '#fff6e2')} p={spring({ frame: (k - (l.at ?? i * 0.13)) * fps, fps, config: { damping: 14, stiffness: 260, mass: 0.6 } }) * (k >= (l.at ?? i * 0.13) ? 1 : 0)}>{l.t}</Slab>)}
   </div>);
 };
 const Slam = ({ c, t, fps }) => {
@@ -64,7 +64,13 @@ const Stat = ({ c, t, accent }) => {
 };
 /** small channel mark: open-book glyph and spaced capitals */
 const Brand = ({ c, t, accent }) => { const o = interpolate(t, [c.start, c.start + 0.5, c.end - 0.4, c.end], [0, c.opacity ?? 0.9, c.opacity ?? 0.9, 0], cl); return (<div style={{ position: 'absolute', left: 0, right: 0, top: c.y ?? 1510, textAlign: 'center', opacity: o }}><svg width="64" height="44" viewBox="0 0 64 44" style={{ display: 'block', margin: '0 auto 10px', filter: 'drop-shadow(0 2px 5px rgba(8,12,24,.8))' }}><path d="M32 9 C24 2 12 2 4 5 V36 C12 33 24 33 32 40 C40 33 52 33 60 36 V5 C52 2 40 2 32 9 Z M32 9 V40" fill="rgba(16,26,46,.45)" stroke={accent} strokeWidth="3.4" strokeLinejoin="round" /></svg><div style={{ ...SERIF, fontSize: 36, letterSpacing: '.3em', marginRight: '-.3em' }}>{c.text.toUpperCase()}</div></div>); };
-const KIND = { stat: Stat, brand: Brand, title: Title, slam: Slam, place: Place, dial: Dial };
+/** mechanical count that rolls from one number down to another, landing when lines[0].at is reached */
+const Counter = ({ c, t, accent }) => {
+  const k = t - c.start, at = c.lines[0].at, u = Math.min(1, Math.max(0, k / at)), n = Math.round(c.from + (c.to - c.from) * (1 - (1 - u) ** 1.6)), done = k >= at, f = done ? 1 : 0.82 + 0.18 * Math.abs(Math.cos(k * 30)), o = interpolate(t, [c.start, c.start + 0.15, c.end - 0.15, c.end], [0, 1, 1, 0], cl), b = done ? 1 + 0.16 * Math.exp(-(k - at) * 9) : 1;
+  return (<div style={{ position: 'absolute', left: 0, right: 0, top: c.y ?? 230, display: 'flex', justifyContent: 'center', opacity: o, transform: `scale(${b})` }}><div style={{ display: 'flex', alignItems: 'center', gap: 26, padding: '22px 34px', borderRadius: 34, background: 'linear-gradient(#22304f,#121a2e)', border: `6px solid ${accent}`, boxShadow: '0 18px 34px rgba(0,0,0,.45)' }}>
+    <span style={{ fontFamily: 'Alfa Slab One', fontSize: 82, lineHeight: 1, color: '#fff6e2' }}>{c.label}</span><span style={{ fontFamily: 'Alfa Slab One', fontSize: 150, lineHeight: 1, width: 130, height: 168, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 18, background: 'linear-gradient(#0a0f1c 49.4%,#000 49.6%,#141c30 50.4%)', color: done ? accent : '#fff' }}><span style={{ transform: `scaleY(${f})` }}>{n}</span></span></div></div>);
+};
+const KIND = { counter: Counter, stat: Stat, brand: Brand, title: Title, slam: Slam, place: Place, dial: Dial };
 export const Overlay = ({ captions = [], cards = [], subtitles, branding }) => {
   const f = useCurrentFrame(), { fps, width } = useVideoConfig(), t = f / fps;
   return (<div style={{ position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transform: `scale(${width / 1080})`, transformOrigin: '0 0' }}>

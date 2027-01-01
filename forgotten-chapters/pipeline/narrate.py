@@ -147,7 +147,28 @@ def human(a):
     n = np.random.default_rng(3).normal(size=len(a)); room = f(n, 1, [90, 1400], "bp"); return a + room / np.sqrt((room ** 2).mean()) * 10 ** (-63 / 20)
 
 
+def recorded(cfg, out, rec):
+    """One finished performance of the whole script (voice.file). Nothing is cut or moved: pauses stay as spoken, only word times are measured."""
+    from scipy.ndimage import uniform_filter1d
+    v = cfg["voice"]; raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(ROOT / v["file"]), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    a = np.frombuffer(raw, np.float32).astype(float); lo = resample_poly(a, 1, 3).astype(np.float32); lead = cfg.get("lead", .12); N = cfg["narration"]
+    say = [[norm(w) for w in re.split(r"[\s\-]+", L.get("say", L["text"])) if norm(w)] for L in N]; flat = [w for q in say for w in q]; h, _ = heard_words(rec, lo, 16000); at = {}
+    for b in difflib.SequenceMatcher(None, flat, [x[0] for x in h], autojunk=False).get_matching_blocks():
+        for k in range(b.size): at[b.a + k] = h[b.b + k][1]
+    env = np.sqrt(uniform_filter1d(a ** 2, int(.03 * SR)) + 1e-12); cuts, k = [0], 0
+    for q in say[:-1]:  # the quietest moment between two lines
+        k += len(q); i0, i1 = max(j for j in at if j < k), min(j for j in at if j >= k); x0, x1 = int((at[i0] + .12) * SR), int((at[i1] + .03) * SR); cuts.append(x0 + int(env[x0:x1].argmin()))
+    cuts.append(len(a)); words, lines, heard, thr = [], [], [], .03 * np.percentile(env, 98)
+    for L, c0, c1 in zip(N, cuts, cuts[1:]):
+        on = np.flatnonzero(env[c0:c1] > thr); s, e = c0 + max(0, on[0] - int(.03 * SR)), min(c1, c0 + on[-1] + int(.06 * SR)); w, txt, m = align(L, resample_poly(a[s:e], 1, 3).astype(np.float32), 16000, rec, lead + s / SR)
+        words += w; heard.append({"id": L["id"], "heard": txt, "match": round(m, 2)}); lines.append({"id": L["id"], "s": round(lead + s / SR, 3), "e": round(lead + e / SR, 3)})
+    y = {"soothing": soothing, "human": human}.get(v.get("tone"), master)(np.concatenate([np.zeros(int(lead * SR)), a])); sf.write(out / "narration.wav", y, SR, subtype="PCM_24"); end = lines[-1]["e"]; f0, rng = movement(lo.astype(float), 16000)
+    info = {"end": end, "wpm": round(len(words) / end * 60), "words": words, "lines": lines, "heard": heard, "takes": [f"recorded {v['file']}: pitch {f0:.0f} Hz, movement {rng:.1f} st"]}
+    (out / "words.json").write_text(json.dumps(info, indent=1, ensure_ascii=False)); return info
+
+
 def run(cfg, out: Path):
+    if cfg["voice"]["engine"] == "recorded": return recorded(cfg, out, recogniser())
     v = cfg["voice"]; rec = recogniser(); log = []; speak = pocket_speaker(v, rec, log) if v["engine"] == "pocket" else kokoro_speaker(v)
     lead = cfg.get("lead", 0.12)
     t, chunks, words, lines, heard = lead, [np.zeros(int(lead * SR))], [], [], []

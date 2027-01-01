@@ -12,6 +12,8 @@ const G = {
   cyl8: () => (geoCache.cyl8 ??= new THREE.CylinderGeometry(1, 1, 1, 8)),
   cone: () => (geoCache.cone ??= new THREE.CylinderGeometry(0.62, 1, 1, 20)),
   sph: () => (geoCache.sph ??= new THREE.SphereGeometry(1, 20, 14)),
+  cone4: () => (geoCache.cone4 ??= new THREE.ConeGeometry(0.7072, 1, 4).rotateY(Math.PI / 4)),
+  prism: () => (geoCache.prism ??= (() => { const s = new THREE.Shape(); s.moveTo(-0.5, 0); s.lineTo(0.5, 0); s.lineTo(0, 1); s.closePath(); return new THREE.ExtrudeGeometry(s, { depth: 1, bevelEnabled: false }).translate(0, 0, -0.5); })()),
   ico: () => (geoCache.ico ??= new THREE.IcosahedronGeometry(0.5, 2)),
 };
 

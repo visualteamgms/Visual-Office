@@ -241,6 +241,58 @@ def shimmer(c, r):
     d = c["dur"] + .8; t = tt(d); y = sum(stereo(np.sin(2 * np.pi * f * (1 + .0016 * np.sin(2 * np.pi * v * t + f)) * t) * a * (.6 + .4 * np.sin(2 * np.pi * v * 2 * t + f)), p) for f, a, v, p in ((523.3, .7, .31, -.4), (659.3, .45, .23, .4), (784, .4, .37, -.2), (1174.7, .22, .29, .5), (1568, .12, .41, 0))); return fade(nrm(reverb(y, 2.6, 5000, .8, 66), .28), .5, .8)
 def jet_far(c, r): d = c["dur"] + .3; y = wide(lambda d, r: filt(noise(d, r), "bp", [80, 700]) * slowmod(d, r, 1, .6, 1), d, r) * np.sin(np.pi * np.clip(tt(d) / d, 0, 1))[:, None] ** .8; return fade(nrm(reverb(y, 1.6, 900, .5, 67), .34), .3, .5)
 
+# --- river, flags, calendar, treaty
+def river(c, r):
+    """Small river close by: low murmur with liquid, wandering gurgles."""
+    d = c["dur"] + .3; y = wide(lambda d, r: filt(noise(d, r), "bp", [260, 1100]) * slowmod(d, r, 1.6, .5, 1) + filt(noise(d, r), "bp", [1400, 4200]) * slowmod(d, r, 3.5, .1, .4) * .55, d, r)
+    for _ in range(int(d * 16)):
+        q = r.uniform(.03, .09); t = tt(q); f = r.uniform(420, 1500); h = np.sin(2 * np.pi * np.cumsum(f * (1 + .7 * t / q)) / SR) * np.sin(np.pi * t / q) ** 1.5 * r.uniform(.04, .22); i = int(r.uniform(0, d - .1) * SR); y[i:i + len(h)] += stereo(h, r.uniform(-.7, .7))
+    return fade(nrm(reverb(y, .9, 4200, .2, 71), .38), .2, .35)
+def songbirds(c, r):
+    """European garden birds: quick bright phrases, far apart and far away."""
+    d = c["dur"]; y = np.zeros((int((d + .6) * SR), 2)); t0 = r.uniform(.05, .4)
+    while t0 < d - .45:
+        f, k, p, g, tw = r.uniform(2600, 4300), int(r.integers(3, 8)), r.uniform(-.8, .8), r.uniform(.35, 1), r.uniform(.07, .13)
+        for j in range(k):
+            q = tw * r.uniform(.55, .9); t = tt(q); u = t / q; a, b = r.uniform(-.16, .2), r.uniform(-.12, .12); h = np.sin(2 * np.pi * np.cumsum(f * (1 + a * u + b * np.sin(np.pi * u))) / SR) * np.sin(np.pi * u) ** 1.3 * g; i = int((t0 + j * tw) * SR)
+            if i + len(h) < len(y): y[i:i + len(h)] += stereo(h, p)
+        t0 += k * tw + r.uniform(.5, 1.5)
+    return nrm(filt(reverb(y, 2, 5200, .7, 72), "lp", 6500, 1), .26)
+def cal_flip(c, r):
+    """n stiff pages turning, every: seconds between them."""
+    n, ev = c.get("n", 6), c.get("every", .25)
+    def one(i): t = tt(.24); return filt(noise(.24, r), "bp", [1100, 5200]) * np.exp(-((t - .06) / .035) ** 2) * slowmod(.24, r, 60, .3, 1) * .8 + (filt(noise(.24, r), "bp", [350, 2200]) * 1.3 + np.sin(2 * np.pi * (230 + 14 * i) * t)) * np.exp(-np.maximum(0, t - .13) * 60) * (t > .13) * .8
+    return nrm(seq(n * ev + .1, [(k * ev, 1 if k == n - 1 else .75) for k in range(n)], one, r, (.7, 5000, .16)), .55)
+def flag_flap(c, r):
+    d = c["dur"]; ts, t = [], .05
+    while t < d - .25: ts.append((t, r.uniform(.4, 1))); t += r.uniform(.2, .36)
+    def one(i): q = .22; t = tt(q); return filt(noise(q, r), "bp", [140, 1300]) * np.sin(np.pi * t / q) ** 2 + filt(noise(q, r), "bp", [900, 2600]) * np.exp(-((t - .09) / .02) ** 2) * .5
+    return fade(nrm(seq(d, ts, one, r, (.8, 3000, .2)), .42), .05, .3)
+def quill(c, r):
+    """Goose quill on parchment: short dry strokes."""
+    d = min(c["dur"], c.get("len", 1.3)); y = np.zeros(int((d + .3) * SR)); t0 = 0.0
+    while t0 < d - .1:
+        q = r.uniform(.06, .17); t = tt(q); h = filt(noise(q, r), "bp", [1800, 6200]) * np.sin(np.pi * t / q) ** .6 * slowmod(q, r, 130, .2, 1) * r.uniform(.5, 1); i = int(t0 * SR); y[i:i + len(h)] += h; t0 += q + r.uniform(.01, .05)
+    return nrm(reverb(y, .6, 6000, .12, 73), .42)
+def wax_stamp(c, r):
+    t = tt(.9); y = np.sin(2 * np.pi * np.cumsum(64 + 70 * np.exp(-t * 36)) / SR) * np.exp(-t * 14) * 1.4 + filt(noise(.9, r), "lp", 700) * np.exp(-t * 30) * 2 + filt(noise(.9, r), "bp", [500, 2100]) * np.exp(-((t - .1) / .05) ** 2) * slowmod(.9, r, 40, .2, 1) * .35
+    return nrm(reverb(y, .9, 2600, .2, 74), .85)
+def sparkle(c, r):
+    """Flag changing colour: a soft run of small chimes. down: 1 reverses it."""
+    f = [1046.5, 1318.5, 1568, 1976, 2349]; f = f[::-1] if c.get("down") else f; return nrm(filt(seq(1.2, [(k * .07, .6 + .1 * k) for k in range(5)], lambda i: bell(f[i], 1.1, r, ((1, 1, 1.5), (2.76, .18, 4))), r, (2.2, 6000, .45)), "lp", 6000, 1), .36)
+def quack(c, r):
+    """One unimpressed duck."""
+    n = c.get("n", 1); y = np.zeros(int((n * .3 + .4) * SR))
+    for k in range(n):
+        q = .2; t = tt(q); u = t / q; f = 232 * (1 + .16 * np.sin(np.pi * u) - .2 * u) * (1 - .04 * k); ph = np.cumsum(f) / SR; b = np.exp(-(ph % 1) * 7) - .14; h = (filt(b, "bp", [780, 1250]) * 1.7 + filt(b, "bp", [1900, 2900]) + .3 * b + filt(noise(q, r), "bp", [900, 2600]) * .12) * np.minimum(1, t / .012) * np.minimum(1, (q - t) / .06); i = int(k * .27 * SR); y[i:i + len(h)] += h * (1 - .2 * k)
+    return nrm(reverb(y, .9, 4000, .2, 75), .6)
+def woof(c, r):
+    t = tt(.26); f = 190 + 210 * np.exp(-((t - .05) / .05) ** 2); ph = np.cumsum(f) / SR; b = np.exp(-(ph % 1) * 5) - .2; y = (filt(b, "bp", [350, 1100]) * 1.5 + filt(b, "bp", [1300, 2400]) * .6 + filt(noise(.26, r), "bp", [500, 2600]) * .22) * np.minimum(1, t / .012) * np.exp(-np.maximum(0, t - .09) * 24); return nrm(reverb(y, .9, 3600, .2, 76), .55)
+def shin_kick(c, r):
+    t = tt(.5); y = np.sin(2 * np.pi * np.cumsum(120 + 160 * np.exp(-t * 60)) / SR) * np.exp(-t * 24) * 1.2 + filt(noise(.5, r), "bp", [700, 2600]) * np.exp(-t * 90) * 1.2 + np.sin(2 * np.pi * 410 * t) * np.exp(-t * 48) * .5; return nrm(reverb(y, .6, 3600, .15, 77), .75)
+def boing(c, r):
+    d = .7; t = tt(d); f = 330 * (1 + .35 * np.exp(-t * 3) * np.sin(2 * np.pi * 11 * t)); return nrm(reverb((np.sin(2 * np.pi * np.cumsum(f) / SR) + .3 * np.sin(4 * np.pi * np.cumsum(f) / SR)) * np.exp(-t * 6) * np.minimum(1, t / .006), .9, 4000, .2, 78), .4)
+
 # ---------------------------------------------------------------- score
 def midi(n): return 440 * 2 ** ((n - 69) / 12)
 def saw(f, d, r, voices=5, det=.006):

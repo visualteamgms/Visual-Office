@@ -14,6 +14,8 @@ MOODS = {
     "curious": dict(prog=["ii", "IV", "I", "V"], piano=.9, strings=.45, pad=.6, dens=.65, cel=.7),
     "motion": dict(prog=["vi", "IV", "I", "V"], piano=1, strings=.85, pad=.6, dens=1, cel=.35),
     "wistful": dict(prog=["vi", "ii", "IV", "V"], piano=.85, strings=.8, pad=.8, dens=.5, cel=0),
+    "playful": dict(prog=["I", "IV", "ii", "V"], piano=.45, strings=.3, pad=.45, dens=.3, cel=.6, pizz=1, gain=1.6),
+    "sly": dict(prog=["vi", "iii", "ii", "V"], piano=.3, strings=.35, pad=.6, dens=.2, cel=.35, pizz=.8, gain=1.7),
     "finale": dict(prog=["IV", "V", "I", "Imaj"], piano=1, strings=1, pad=.9, dens=.75, cel=.4)}
 SCALE = [0, 2, 4, 5, 7, 9, 11]
 MOTIFS = [[(0, 4), (1.5, 5), (2, 7), (3, 6)], [(0, 6), (1, 4), (2.5, 2)], [(.5, 2), (1.5, 4), (2, 5), (3, 4)], [(0, 7), (1.5, 6), (2, 4), (3.5, 2)], [(0, 4), (2, 2), (3, 1)]]
@@ -40,7 +42,7 @@ def score(m, D):
     from audio import reverb, filt, rs
     font = next((f for f in FONTS if f and Path(f).exists()), None)
     if not font or not shutil.which("fluidsynth"): sys.exit("[music] needs fluidsynth and FluidR3_GM.sf2: sudo apt-get install fluidsynth fluid-soundfont-gm")
-    r = rs(m.get("seed", 1)); root, barlen = m["root"], 240 / m["bpm"]; secs = m["sections"]; P, S, C, X, W = [], [], [], [], []; last = None
+    r = rs(m.get("seed", 1)); root, barlen = m["root"], 240 / m["bpm"]; secs = m["sections"]; P, S, C, X, W, Z = [], [], [], [], [], []; last = None
     for i, (t0, mood) in enumerate(secs):
         t1 = secs[i + 1][0] if i + 1 < len(secs) else D + 1; M = MOODS[mood]; n = max(1, round((t1 - t0) / barlen)); bar = (t1 - t0) / n; bt = bar / 4
         for b in range(n):
@@ -57,14 +59,20 @@ def score(m, D):
                     note = 12 * (deg // 7) + SCALE[deg % 7]; tones = {(x % 12) for x in up} | {bass % 12}
                     if q in (0, 2) and note % 12 not in tones: note = min((x for x in range(note - 3, note + 4) if x % 12 in tones), key=lambda x: abs(x - note), default=note)
                     P.append((max(0, s + q * bt + h()), bt * 2.2, root + 24 + note, 46 + 8 * r.random() + 6 * (q == 0)))
+            if M.get("pizz"):  # tiptoeing plucked strings: bass on the beat, chord tones between
+                for q in range(8):
+                    if q % 4 == 0 or r.random() < .78: u = [bass, up[0], up[1], up[0], bass + 7, up[1], up[2], up[1]][q] if q % 4 else [bass + 12, 0, 0, 0, bass + 7][q]; Z.append((s + q * bt / 2 + h() * .5, .22, root + u, (74 if q % 4 == 0 else 58) * M["pizz"]))
             if M["cel"] > 0 and r.random() < M["cel"]:
                 for j, q in enumerate(r.choice([.5, 1.5, 2.5, 3], 2, replace=False)): C.append((s + q * bt, bt, root + 36 + up[j] - 12, 40 * (.6 + .4 * M["cel"])))
     with tempfile.TemporaryDirectory() as d:
-        d = Path(d); L = {k: play(v, p, D + 4, font, d, k) for k, v, p in (("piano", P, 0), ("strings", S, 48), ("cello", X, 42), ("cel", C or [(0, .1, 60, 1)], 8), ("pad", W, 89))}
+        d = Path(d); L = {k: play(v, p, D + 4, font, d, k) for k, v, p in (("piano", P, 0), ("strings", S, 48), ("cello", X, 42), ("cel", C or [(0, .1, 60, 1)], 8), ("pad", W, 89), *([("pizz", Z, 45)] if Z else []))}
     N = len(L["piano"]); t = np.arange(N) / SR; T = [x for x, _ in secs] + [D]
     def lev(k): v = [MOODS[q][k] for _, q in secs]; return np.interp(t, np.array([[x - .5, x + .7] for x in T[:-1]]).ravel(), np.repeat(v, 2))[:, None] if len(v) > 1 else v[0]
     lp = lambda x, f: filt(x, "lp", f, 1)
     rms = lambda x: x / (np.sqrt((x ** 2).mean()) + 1e-9)
     mix = rms(lp(L["piano"], 5200)) * .95 + rms(lp(L["strings"], 3000)) * .55 * lev("strings") + rms(lp(L["cello"], 1500)) * .32 * lev("strings") + rms(lp(L["pad"], 2200)) * .3 * lev("pad") + rms(L["cel"]) * .16
+    if Z: mix = mix + rms(lp(L["pizz"], 5600)) * .42
+    if any("gain" in MOODS[q] for _, q in secs): mix = mix * np.interp(t, np.array([[x - .3, x + .3] for x in T[:-1]]).ravel(), np.repeat([MOODS[q].get("gain", 1) for _, q in secs], 2))[:, None]
     y = reverb(mix, 3.4, 4200, .34, 31)[:int(round(D * SR))]; n = int(1.2 * SR); y[:n] *= (np.linspace(.35, 1, n) ** 1)[:, None]
+    for a, b in m.get("silence", []): q = np.arange(len(y)) / SR; y *= (1 - np.clip((q - a) / .1, 0, 1) * np.clip((b - q) / .12, 0, 1))[:, None]
     return filt(y, "hp", 45, 2)
