@@ -12,6 +12,7 @@ const G = {
   cyl8: () => (geoCache.cyl8 ??= new THREE.CylinderGeometry(1, 1, 1, 8)),
   cone: () => (geoCache.cone ??= new THREE.CylinderGeometry(0.62, 1, 1, 20)),
   sph: () => (geoCache.sph ??= new THREE.SphereGeometry(1, 20, 14)),
+  ico: () => (geoCache.ico ??= new THREE.IcosahedronGeometry(0.5, 2)),
 };
 
 /** Collects thousands of primitives and emits a few InstancedMeshes. Entries may carry `frag` data (see debris). */

@@ -33,7 +33,7 @@ def play(notes, program, D, font, tmp, name, reverb=False):
     for t, m in ev: k = int(round(t * 960)); body += vlq(k - tick) + m; tick = k   # 480 per beat at 120 bpm = 960 per second
     body += vlq(960) + b"\xff\x2f\x00"; f = tmp / f"{name}.mid"; f.write_bytes(b"MThd" + struct.pack(">IHHH", 6, 0, 1, 480) + b"MTrk" + struct.pack(">I", len(body)) + body)
     subprocess.run(["fluidsynth", "-ni", "-q", "-g", "0.6", "-R", "0", "-C", "0", "-r", str(SR), "-F", str(tmp / f"{name}.wav"), font, str(f)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    a, _ = sf.read(tmp / f"{name}.wav"); out = np.zeros((int(D * SR), 2)); n = min(len(a), len(out)); out[:n] = a[:n]; return out
+    a, _ = sf.read(tmp / f"{name}.wav"); out = np.zeros((int(round(D * SR)), 2)); n = min(len(a), len(out)); out[:n] = a[:n]; return out
 
 
 def score(m, D):
@@ -66,5 +66,5 @@ def score(m, D):
     lp = lambda x, f: filt(x, "lp", f, 1)
     rms = lambda x: x / (np.sqrt((x ** 2).mean()) + 1e-9)
     mix = rms(lp(L["piano"], 5200)) * .95 + rms(lp(L["strings"], 3000)) * .55 * lev("strings") + rms(lp(L["cello"], 1500)) * .32 * lev("strings") + rms(lp(L["pad"], 2200)) * .3 * lev("pad") + rms(L["cel"]) * .16
-    y = reverb(mix, 3.4, 4200, .34, 31)[:int(D * SR)]; n = int(1.2 * SR); y[:n] *= (np.linspace(.35, 1, n) ** 1)[:, None]
+    y = reverb(mix, 3.4, 4200, .34, 31)[:int(round(D * SR))]; n = int(1.2 * SR); y[:n] *= (np.linspace(.35, 1, n) ** 1)[:, None]
     return filt(y, "hp", 45, 2)

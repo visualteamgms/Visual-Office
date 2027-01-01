@@ -81,6 +81,38 @@ def whoosh(c, r):
 def riser(c, r, d=1.5): d = min(d, c["dur"]); t = tt(d); u = t / d; y = filt(noise(d, r), "hp", 900) * u ** 2.6 * .5 + sum(np.sin(2 * np.pi * np.cumsum(f * (1 + .7 * u ** 2)) / SR) for f in (220, 233, 331)) * u ** 2 * .22; return fade(nrm(stereo(y), .55), .05, .03)
 def riser_short(c, r): return riser(c, r, .7)
 def globe_spin(c, r): d = 1.7; t = tt(d); u = t / d; y = filt(noise(d, r), "bp", [260, 900]) * (1 - u) ** 1.6 * (.6 + .4 * np.sin(2 * np.pi * np.cumsum(11 * (1 - u) ** 1.3) / SR)); return nrm(stereo(y), .5)
+# --- football: everything synthesised, kept rounder and quieter than the narrator
+def ball_kick(c, r):
+    t = tt(.5); y = np.sin(2 * np.pi * np.cumsum(88 + 150 * np.exp(-t * 55)) / SR) * np.exp(-t * 17) + filt(noise(.5, r), "bp", [500, 2100]) * np.exp(-t * 85) * 1.1 + filt(noise(.5, r), "lp", 420) * np.exp(-t * 32) * 1.3
+    return nrm(reverb(y, .7, 3600, .12, 61), .75)
+def net_swish(c, r):
+    d = .75; t = tt(d); y = filt(noise(d, r), "bp", [1700, 7800]) * np.exp(-((t - .05) / .05) ** 2) + filt(noise(d, r), "bp", [1100, 5200]) * np.exp(-((t - .17) / .11) ** 2) * slowmod(d, r, 60, .25, 1) * .6 + filt(noise(d, r), "bp", [150, 500]) * np.exp(-t * 14) * .5
+    return nrm(reverb(y, .7, 6500, .14, 62), .6)
+def stadium_bed(c, r):
+    """Far-off crowd: many soft vowels drifting over filtered air."""
+    d = c["dur"] + .2; t = tt(d); y = wide(lambda d, r: filt(noise(d, r), "bp", [240, 900]) * slowmod(d, r, 2.2, .55, 1) + filt(noise(d, r), "bp", [900, 2400]) * slowmod(d, r, 5, .1, .45) * .6, d, r)
+    for _ in range(int(9 * d)): q = r.uniform(.18, .5); u = tt(q); f = r.uniform(190, 430); v = np.sin(2 * np.pi * f * (u + .012 * np.sin(u * 30))) * np.sin(np.pi * u / q) ** 2 * r.uniform(.03, .12); a = int(r.uniform(0, max(.01, d - q)) * SR); e = stereo(v, r.uniform(-.8, .8)); y[a:a + len(e)] += e[:len(y) - a]
+    return fade(nrm(filt(y, "lp", 2600, 1), .5), .12, .25)
+def crowd_gasp(c, r):
+    d = 1.5; t = tt(d); g = np.minimum(1, t / .14) * np.exp(-np.maximum(0, t - .22) * 3.2); y = wide(lambda d, r: sum(filt(noise(d, r), "bp", b) * k for b, k in (([380, 640], 1.2), ([900, 1300], .6), ([2200, 3000], .2))), d, r) * g[:, None]
+    for _ in range(26): f = r.uniform(170, 380); v = (2 * ((f * t + .004 * np.sin(t * 31) * f) % 1) - 1) * np.minimum(1, t / r.uniform(.08, .25)) * np.exp(-t * r.uniform(2.4, 4)); y += stereo(filt(v, "bp", [350, 1100], 1), r.uniform(-.8, .8)) * .05
+    return nrm(reverb(y, 1.6, 2600, .4, 63), .6)
+def ref_whistle(c, r):
+    def one(d): t = tt(d); w = 2 * np.pi * np.cumsum(2850 + 130 * np.sin(2 * np.pi * 34 * t) + 40 * np.minimum(1, t / .04)) / SR; return (np.sin(w) + .35 * np.sin(w * 1.09)) * (.62 + .38 * np.sin(2 * np.pi * 34 * t)) * np.minimum(1, t / .015) * np.minimum(1, (d - t) / .05) + filt(noise(d, r), "bp", [2200, 5200]) * .12 * np.minimum(1, (d - t) / .05)
+    L = c.get("len", .6); parts = [one(.18), np.zeros(int(.09 * SR)), one(.18), np.zeros(int(.09 * SR)), one(L)] if c.get("triple") else [one(L)]
+    return nrm(filt(reverb(np.concatenate(parts), 1.5, 4200, .38, 64), "lp", 5200, 1), .5)
+def grass_steps(c, r):
+    d = c["dur"]; ts = np.arange(.05, max(.1, d - .1), .36); return nrm(seq(d, [(t, r.uniform(.7, 1)) for t in ts], lambda i: filt(noise(.16, r), "bp", [300, 2400]) * np.sin(np.pi * tt(.16) / .16) ** 2 + np.sin(2 * np.pi * 78 * tt(.16)) * np.exp(-tt(.16) * 30) * .8, r, (.5, 3500, .1)), .45)
+def score_roll(c, r):
+    """Mechanical number flaps: n of them, settling on a last firmer one."""
+    n = c.get("n", 8); d = min(c["dur"], .07 * n + .2); ts = [(k * max(.045, (d - .2) / max(1, n)), .6) for k in range(n)]; ts[-1] = (ts[-1][0], 1)
+    return nrm(seq(d, ts, lambda i: filt(noise(.07, r), "bp", [900, 4200]) * np.exp(-tt(.07) * 95) + np.sin(2 * np.pi * (310 + 30 * (i % 3)) * tt(.07)) * np.exp(-tt(.07) * 70) * .7, r, (.8, 4200, .2)), .55)
+def stamp_thud(c, r):
+    t = tt(.9); y = np.sin(2 * np.pi * np.cumsum(70 + 90 * np.exp(-t * 40)) / SR) * np.exp(-t * 13) * 1.3 + filt(noise(.9, r), "bp", [180, 1100]) * np.exp(-t * 42) * 2 + filt(noise(.9, r), "hp", 2600) * np.exp(-t * 110) * .35
+    return nrm(reverb(y, .8, 3000, .18, 65), .9)
+def light_off(c, r):
+    t = tt(.6); y = filt(noise(.6, r), "bp", [500, 2400]) * np.exp(-t * 75) * 1.4 + np.sin(2 * np.pi * 96 * t) * np.exp(-t * 15) + np.sin(2 * np.pi * 1180 * t) * np.exp(-t * 24) * .1
+    return nrm(reverb(y, 1.6, 2400, .45, 66), .7)
 def paper(c, r):
     d = .6; t = tt(d); y = filt(noise(d, r), "hp", 1900) * sum(np.exp(-((t - m) / w) ** 2) * g for m, w, g in ((.07, .03, .8), (.16, .02, 1), (.24, .045, .6), (.4, .05, .35))) * slowmod(d, r, 70, .2, 1); return nrm(reverb(y, .7, 7000, .14, 15), .7)
 def cloth(c, r): d = .7; t = tt(d); return nrm(stereo(filt(noise(d, r), "bp", [300, 2400]) * np.exp(-((t - .25) / .13) ** 2) * slowmod(d, r, 30, .4, 1)), .5)
@@ -243,7 +275,7 @@ def score(m, D):
     mix = reverb(L["pad"], 3, 3500, .5, 21)[:N] + reverb(L["ost"], 1.6, 5000, .28, 22)[:N] + reverb(L["drum"], 2.2, 2600, .3, 23)[:N] + L["low"] + reverb(L["bell"], 3, 5000, .7, 24)[:N]
     tN = np.arange(N) / SR; g = .55 + .45 * np.interp(tN, T, I)
     for a, b in m["silence"]: g *= 1 - np.clip((tN - a) / .06, 0, 1) * (tN < b)
-    return (mix * g[:, None])[:int(D * SR)]
+    return (mix * g[:, None])[:int(round(D * SR))]
 
 
 def run_mix(tl, cfg, out: Path):

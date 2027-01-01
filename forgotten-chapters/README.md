@@ -63,8 +63,9 @@ Times are anchored to speech, so nothing needs retiming when the script changes:
 | `chase` | `pursuit gunner race` | |
 | `hill` | emu at sunset | |
 | `air` | `act`: `descend formation turn vanish empty mariner cloudglow light storm modern memory sunrise`: everything above the open ocean | `gone`, `dark`, `loop` |
-| `earth` | `act`: `triangle hurricane stream traffic`: globe and western Atlantic map | `draw`, `labels`, `fade` |
+| `earth` | `act`: `triangle hurricane stream traffic madagascar`: globe, western Atlantic map, zoom to Madagascar | `draw`, `labels`, `fade` |
 | `deep` | `act`: `wreck portal city`: underwater | |
+| `football` | `act`: `hook stare walk over why ref huddle kickoff turn net front board watch final letter four`: own-goal match, scoreboard, disciplinary letter, silhouettes. `hook` with `params.loop` plays up to its own first frame for a seamless replay | `params`: `hit` (score change or stamp), `from`/`to`/`steps` (score climb), `side`, `out` |
 | `airfield` | `act`: `line takeoff`: 1945 Florida airfield | |
 | `cockpit` | `act`: `panel pilot`: inside an Avenger | |
 | `radio` | 1945 radio room, signal needle sinks | `lost` |

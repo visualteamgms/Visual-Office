@@ -6,6 +6,7 @@ export const SKIES = {
   gold: { zenith: '#51697f', mid: '#c79f7b', horizon: '#f8bd76', sun: '#ffbf78', cloud: '#ffdcae', shade: '#8a6d6b', cover: 0.5, sunI: 3.9, ambI: 0.62, fog: 0.0016 },
   storm: { zenith: '#3b4a55', mid: '#7f8785', horizon: '#d3a578', sun: '#ffc48a', cloud: '#c9b9a5', shade: '#4d5054', cover: 0.68, sunI: 3.1, ambI: 0.6, fog: 0.0021 },
 };
+SKIES.matchday = { zenith: '#3f93cf', mid: '#8cc6e6', horizon: '#e6f0e4', sun: '#fff0cf', cloud: '#ffffff', shade: '#b9c8d6', cover: 0.5, sunI: 3.7, ambI: 0.95, fog: 0.0012 };
 export function makeSky(preset, sunDir) {
   const p = SKIES[preset]; const C = (c) => ({ value: new THREE.Color(c) });
   const m = new THREE.ShaderMaterial({
