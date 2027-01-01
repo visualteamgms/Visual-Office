@@ -727,7 +727,7 @@
   },
   {
    "kind": "title",
-   "at": "where:5-0.1",
+   "at": "where:2+0.1",
    "until": "where:6-0.15",
    "y": 230,
    "lines": [
@@ -796,7 +796,7 @@
   "sfx": 0.5
  },
  "thumbnail": {
-  "time": 0.12,
+  "time": 0.5,
   "kind": "title",
   "shot": {
    "scene": "football",
@@ -805,18 +805,18 @@
    },
    "params": {}
   },
-  "y": 1180,
+  "y": 120,
   "w": 900,
   "lines": [
    {
     "t": "149 OWN GOALS",
-    "size": 124,
+    "size": 104,
     "at": 0,
     "hot": true
    },
    {
-    "t": "IN ONE MATCH",
-    "size": 112,
+    "t": "ON PURPOSE",
+    "size": 104,
     "at": 0.05
    }
   ]
