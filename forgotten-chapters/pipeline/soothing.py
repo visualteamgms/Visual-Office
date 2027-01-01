@@ -16,6 +16,7 @@ MOODS = {
     "wistful": dict(prog=["vi", "ii", "IV", "V"], piano=.85, strings=.8, pad=.8, dens=.5, cel=0),
     "playful": dict(prog=["I", "IV", "ii", "V"], piano=.45, strings=.3, pad=.45, dens=.3, cel=.6, pizz=1, gain=1.6),
     "sly": dict(prog=["vi", "iii", "ii", "V"], piano=.3, strings=.35, pad=.6, dens=.2, cel=.35, pizz=.8, gain=1.7),
+    "tension": dict(prog=["vi", "ii", "vi", "iii"], piano=.4, strings=1, pad=1, dens=.3, cel=0, gain=1.15),
     "finale": dict(prog=["IV", "V", "I", "Imaj"], piano=1, strings=1, pad=.9, dens=.75, cel=.4)}
 SCALE = [0, 2, 4, 5, 7, 9, 11]
 MOTIFS = [[(0, 4), (1.5, 5), (2, 7), (3, 6)], [(0, 6), (1, 4), (2.5, 2)], [(.5, 2), (1.5, 4), (2, 5), (3, 4)], [(0, 7), (1.5, 6), (2, 4), (3.5, 2)], [(0, 4), (2, 2), (3, 1)]]

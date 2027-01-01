@@ -9,7 +9,7 @@ const stroke = (w, c = '#0b0705') => ({ WebkitTextStroke: `${w}px ${c}`, paintOr
 const Gentle = ({ groups, sub, t }) => {
   const g = groups.find((x) => t >= x.s && t < x.e); if (!g) return null; const out = interpolate(t, [g.e - 0.12, g.e], [1, 0], cl);
   return (<div style={{ position: 'absolute', left: 90, right: 130, top: g.y ?? sub.y, transform: 'translateY(-50%)', textAlign: 'center', fontFamily: 'Nunito', fontWeight: 900, fontSize: sub.fontSize, lineHeight: 1.16, letterSpacing: '-0.005em', wordSpacing: '.1em', opacity: Math.max(out, 0.001) }}>
-    {g.words.map((w, i) => { const p = interpolate(t, [w.s - 0.12, w.s + 0.12], [0, 1], { ...cl, easing: ease }), hot = w.hot ? p : 0; return (<React.Fragment key={i}><span style={{ display: 'inline-block', opacity: p, transform: `translateY(${(1 - p) * 12}px)`, color: `color-mix(in srgb, ${sub.highlight} ${Math.round(hot * 100)}%, #fff)`, ...stroke(sub.outline, '#120d0b'), filter: 'drop-shadow(0 5px 7px rgba(0,0,0,.5))' }}>{w.w}</span>{i < g.words.length - 1 ? ' ' : ''}</React.Fragment>); })}
+    {g.words.map((w, i) => { const p = interpolate(t, [w.s - 0.12, w.s + 0.12], [0, 1], { ...cl, easing: ease }), hot = w.hot ? p : 0; return (<React.Fragment key={i}><span style={{ display: 'inline-block', opacity: p, transform: `translateY(${(1 - p) * 12}px)`, color: `color-mix(in srgb, ${w.color ?? sub.highlight} ${Math.round(hot * 100)}%, #fff)`, ...stroke(sub.outline, '#120d0b'), filter: 'drop-shadow(0 5px 7px rgba(0,0,0,.5))' }}>{w.w}</span>{i < g.words.length - 1 ? ' ' : ''}</React.Fragment>); })}
   </div>);
 };
 const Captions = ({ groups, sub, t, fps }) => {
@@ -18,7 +18,7 @@ const Captions = ({ groups, sub, t, fps }) => {
     <div style={{ position: 'absolute', left: 90, right: 130, top: g.y ?? sub.y, transform: 'translateY(-50%)', textAlign: 'center', fontFamily: 'Nunito', fontWeight: 900, fontSize: sub.fontSize, lineHeight: 1.12, letterSpacing: '-0.01em', wordSpacing: '.1em' }}>
       {g.words.map((w, i) => {
         const p = spring({ frame: (t - w.s + 0.05) * fps, fps, config: { damping: 11, stiffness: 240, mass: 0.55 } }), on = t >= w.s - 0.05, now = t >= w.s - 0.05 && t < w.e;
-        return (<React.Fragment key={i}><span style={{ display: 'inline-block', opacity: on ? 1 : 0.42, transform: on ? `translateY(${(1 - p) * 16}px) scale(${(0.8 + 0.2 * p) * (now ? 1.05 : 1)})` : 'scale(.94)', color: w.hot && on ? sub.highlight : '#fff', ...stroke(sub.outline), filter: 'drop-shadow(0 6px 5px rgba(0,0,0,.45))' }}>{w.w}</span>{i < g.words.length - 1 ? ' ' : ''}</React.Fragment>);
+        return (<React.Fragment key={i}><span style={{ display: 'inline-block', opacity: on ? 1 : 0.42, transform: on ? `translateY(${(1 - p) * 16}px) scale(${(0.8 + 0.2 * p) * (now ? 1.05 : 1)})` : 'scale(.94)', color: w.hot && on ? (w.color ?? sub.highlight) : '#fff', ...stroke(sub.outline), filter: 'drop-shadow(0 6px 5px rgba(0,0,0,.45))' }}>{w.w}</span>{i < g.words.length - 1 ? ' ' : ''}</React.Fragment>);
       })}
     </div>);
 };

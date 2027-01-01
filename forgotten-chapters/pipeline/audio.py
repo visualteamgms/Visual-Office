@@ -293,6 +293,71 @@ def shin_kick(c, r):
 def boing(c, r):
     d = .7; t = tt(d); f = 330 * (1 + .35 * np.exp(-t * 3) * np.sin(2 * np.pi * 11 * t)); return nrm(reverb((np.sin(2 * np.pi * np.cumsum(f) / SR) + .3 * np.sin(4 * np.pi * np.cumsum(f) / SR)) * np.exp(-t * 6) * np.minimum(1, t / .006), .9, 4000, .2, 78), .4)
 
+def town_air(c, r):
+    """Small-town square: soft breeze with a little distant life."""
+    d = c["dur"] + .3; return fade(nrm(reverb(wide(lambda d, r: filt(noise(d, r), "bp", [180, 1100]) * slowmod(d, r, .8, .4, 1) + filt(noise(d, r), "bp", [500, 1600]) * slowmod(d, r, 4, 0, .22), d, r), 1.4, 3200, .3, 81), .3), .2, .35)
+def boot_land(c, r):
+    """Two heavy football boots hitting cobbles: thud, stud clatter, leather."""
+    def one(i): t = tt(.5); return np.sin(2 * np.pi * np.cumsum(56 + 120 * np.exp(-t * 34)) / SR) * np.exp(-t * 11) * 1.5 + filt(noise(.5, r), "bp", [250, 1400]) * np.exp(-t * 46) * 2 + sum(np.sin(2 * np.pi * f * t) * np.exp(-t * 85) * .28 for f in (1480, 2210, 2950))
+    return nrm(seq(.7, [(0, 1), (.045, .8), (.15, .16)], one, r, (1.1, 3600, .2)), .95)
+def boot_bonk(c, r):
+    t = tt(.6); y = np.sin(2 * np.pi * np.cumsum(105 + 190 * np.exp(-t * 52)) / SR) * np.exp(-t * 17) * 1.4 + filt(noise(.6, r), "bp", [420, 2000]) * np.exp(-t * 62) * 1.7; return nrm(reverb(y, .8, 3600, .16, 82), .85)
+def ground_split(c, r):
+    """Cobbles tearing apart: crack, then grinding stone and falling grit."""
+    d = min(max(.8, c["dur"]), 1.9); y = wide(lambda d, r: filt(noise(d, r), "lp", 210) * 2.2 * slowmod(d, r, 14, .4, 1) + filt(noise(d, r), "bp", [300, 1500]) * slowmod(d, r, 32, 0, 1) * .8, d, r) * (np.minimum(1, tt(d) / .05) * np.exp(-tt(d) * 1.7))[:, None]
+    for _ in range(int(30 * d)):
+        q = .09; t = tt(q); i = int(r.uniform(0, d - .1) ** 1.2 * SR); i = min(i, len(y) - int(q * SR) - 1); h = (filt(noise(q, r), "bp", [700, 3600]) * np.exp(-t * 70) + np.sin(2 * np.pi * r.uniform(300, 900) * t) * np.exp(-t * 60) * .5) * r.uniform(.1, .7); y[i:i + len(h)] += stereo(h, r.uniform(-.8, .8))[:len(y) - i]
+    k = tt(.25); h = filt(noise(.25, r), "bp", [500, 4200]) * np.exp(-k * 38) * 2.2; y[:len(h)] += stereo(h, 0); return fade(nrm(reverb(y, 1.1, 3400, .18, 83), .9), .004, .4)
+def town_rise(c, r):
+    """Miniature town coming up: soft wooden and stone taps, rising in pitch."""
+    n = 11; return nrm(seq(1.3, [(.1 * k, .5 + .04 * k) for k in range(n)], lambda i: np.sin(2 * np.pi * (330 * 2 ** (SCL[i % 7] / 12 + i // 7)) * tt(.16)) * np.exp(-tt(.16) * 34) + filt(noise(.16, r), "bp", [700, 2600]) * np.exp(-tt(.16) * 80) * .5, r, (1.3, 4200, .28)), .5)
+SCL = [0, 2, 4, 5, 7, 9, 11]
+def light_wave(c, r):
+    """Lamps coming on across a town: a run of little glass notes, left then right."""
+    f = [587, 740, 880, 1175, 1480, 1760]; d = 2.2; y = np.zeros((int(d * SR), 2))
+    for k in range(18): h = bell(f[int(r.integers(6))], .9, r, ((1, 1, 2.5), (2.76, .12, 6))) * (.3 + .5 * r.random()); i = int((.05 + k * .06) * SR); y[i:i + len(h)] += stereo(h, -.7 if k % 2 == 0 else .7)[:len(y) - i]
+    return nrm(filt(reverb(y, 2, 5200, .4, 84), "lp", 5200, 1), .4)
+def stretch(c, r):
+    """A rubbery creak that rises as a very long dog gets longer."""
+    d = min(1.5, c["dur"]); t = tt(d); f = 170 + 260 * (t / d) ** 1.4 + 9 * np.sin(2 * np.pi * 13 * t); ph = np.cumsum(f) / SR; return fade(nrm(reverb(filt(np.exp(-(ph % 1) * 6) - .16, "bp", [400, 2200]) * slowmod(d, r, 24, .5, 1), .7, 4200, .14, 85), .4), .05, .1)
+def workshop(c, r):
+    """Small workshop: room tone, distant tapping hammers and a treadle turning."""
+    d = c["dur"] + .3; y = wide(lambda d, r: filt(noise(d, r), "bp", [110, 520]) * .5 * slowmod(d, r, 1, .6, 1), d, r); t = .15
+    while t < d - .2: q = .12; k = tt(q); h = (np.sin(2 * np.pi * r.uniform(290, 420) * k) * np.exp(-k * 62) + filt(noise(q, r), "bp", [700, 2600]) * np.exp(-k * 95)) * r.uniform(.25, .6); i = int(t * SR); y[i:i + len(h)] += stereo(h, r.uniform(-.7, .7))[:len(y) - i]; t += r.choice([.3, .3, .45, .8])
+    return fade(nrm(reverb(y, .9, 3200, .26, 86), .4), .12, .3)
+def sewing(c, r):
+    """Old treadle sewing machine: quick needle clicks over a wheel rumble."""
+    d = min(c["dur"], 2.6); ts = []; t = .05
+    while t < d - .12: ts.append((t, .7 + .3 * r.random())); t += .083 + .012 * np.sin(t * 4)
+    y = seq(d, ts, lambda i: filt(noise(.05, r), "bp", [1100, 3800]) * np.exp(-tt(.05) * 130) + np.sin(2 * np.pi * (190 if i % 2 else 240) * tt(.05)) * np.exp(-tt(.05) * 75) * .7, r, (.6, 3600, .14)); return fade(nrm(y, .45), .08, .25)
+def leather_cut(c, r):
+    """Blade drawn through thick leather."""
+    d = min(1.0, max(.5, c["dur"] - .2)); t = tt(d); y = filt(noise(d, r), "bp", [600, 3400]) * slowmod(d, r, 46, .35, 1) * np.sin(np.pi * np.clip(t / d, 0, 1)) ** .7 + filt(noise(d, r), "lp", 420) * .5 * np.sin(np.pi * t / d); return nrm(reverb(y, .5, 4800, .1, 87), .6)
+def leather_creak(c, r):
+    d = .55; t = tt(d); f = 62 + 50 * np.sin(np.pi * t / d) + 12 * slowmod(d, r, 12, -1, 1); ph = np.cumsum(f) / SR; return nrm(reverb(filt(np.exp(-(ph % 1) * 16), "bp", [480, 2300]) * np.sin(np.pi * t / d) ** .8 * slowmod(d, r, 22, .2, 1), .6, 3800, .14, 88), .4)
+def shoe_set(c, r):
+    t = tt(.35); return nrm(reverb(np.sin(2 * np.pi * np.cumsum(150 + 90 * np.exp(-t * 50)) / SR) * np.exp(-t * 26) + filt(noise(.35, r), "bp", [500, 2000]) * np.exp(-t * 70), .6, 3200, .15, 89), .6)
+def shoe_nudge(c, r):
+    t = tt(.4); y = filt(noise(.4, r), "bp", [380, 1700]) * np.exp(-((t - .05) / .035) ** 2) * slowmod(.4, r, 60, .4, 1) + np.sin(2 * np.pi * 165 * t) * np.exp(-np.maximum(0, t - .09) * 48) * (t > .09) * .8; return nrm(reverb(y, .6, 3600, .15, 90), .6)
+def fall_whistle(c, r):
+    d = .5; t = tt(d); return fade(nrm(reverb(filt(np.sin(2 * np.pi * np.cumsum(1250 * np.exp(-t * 1.9)) / SR), "lp", 2200), .5, 3000, .12, 94), .3), .03, .15)
+def paper_tear(c, r):
+    """Thick document ripped down the middle."""
+    d = .75; t = tt(d); y = filt(noise(d, r), "bp", [900, 7200]) * slowmod(d, r, 90, .1, 1) ** 1.5 * np.minimum(1, t / .03) * np.exp(-np.maximum(0, t - .5) * 16) * (1 + .7 * t / d); return nrm(reverb(y, .7, 7000, .12, 91), .8)
+def low_hit(c, r):
+    d = 2.2; t = tt(d); return fade(nrm(reverb(np.sin(2 * np.pi * np.cumsum(41 + 34 * np.exp(-t * 16)) / SR) * np.exp(-t * 2.6) + filt(noise(d, r), "lp", 160) * np.exp(-t * 6), 2, 1600, .25, 92), .85), .004, .5)
+def factory(c, r):
+    """Shoe works: rhythmic belt-driven presses behind a wall."""
+    d = c["dur"] + .3; per = .52; y = seq(d, [(k * per + o, g) for k in range(int(d / per)) for o, g in ((.05, 1), (.3, .55))], lambda i: np.sin(2 * np.pi * np.cumsum(72 + 40 * np.exp(-tt(.3) * 30)) / SR) * np.exp(-tt(.3) * 17) + filt(noise(.3, r), "bp", [300, 1700]) * np.exp(-tt(.3) * 34) * .7, r, (.9, 1900, .3)); z = filt(noise(len(y) / SR + .01, r), "bp", [120, 700])[:len(y)] * .06; return fade(nrm(y + stereo(z, 0) if y.ndim > 1 else y + z, .4), .12, .3)
+def chimney(c, r):
+    """A chimney growing one size taller out of spite: a slide-whistle pop over grinding brick. f: pitch"""
+    d = .42; t = tt(d); f = c.get("f", 1) * (260 + 420 * (t / d) ** 1.5); return nrm(reverb(np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / d) ** .6 * .6 + filt(noise(d, r), "bp", [250, 1300]) * np.sin(np.pi * t / d) * .8, .8, 3600, .18, 93), .55)
+def cobble_steps(c, r):
+    """n people walking on cobbles in hard soles."""
+    d = min(c["dur"], c.get("until", 99)); n = c.get("n", 2); ts = sorted((k * .52 + o * .52 / n + .04 + r.normal(0, .012), r.uniform(.5, 1)) for o in range(n) for k in range(int(d / .52) + 1)); ts = [(max(0, a), g) for a, g in ts if a < d - .05]
+    return nrm(seq(d, ts, lambda i: np.sin(2 * np.pi * r.uniform(130, 175) * tt(.14)) * np.exp(-tt(.14) * 50) + filt(noise(.14, r), "bp", [900, 3600]) * np.exp(-tt(.14) * 105) * .9 + filt(noise(.14, r), "bp", [1600, 5000]) * np.exp(-((tt(.14) - .045) / .012) ** 2) * .25, r, (.9, 4200, .2)), .6)
+def shop_bell(c, r): return nrm(seq(.9, [(0, 1), (.11, .7), (.2, .4)], lambda i: bell([2093, 2349, 2093][i], .8, r, ((1, 1, 5), (2.7, .3, 9))), r, (1.3, 6000, .25)), .35)
+
 # ---------------------------------------------------------------- score
 def midi(n): return 440 * 2 ** ((n - 69) / 12)
 def saw(f, d, r, voices=5, det=.006):
