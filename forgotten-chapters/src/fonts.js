@@ -1,0 +1,10 @@
+import { delayRender, continueRender } from 'remotion';
+import nunito from '@fontsource/nunito/files/nunito-latin-900-normal.woff2';
+import nunitoExt from '@fontsource/nunito/files/nunito-latin-ext-900-normal.woff2';
+import slab from '@fontsource/alfa-slab-one/files/alfa-slab-one-latin-400-normal.woff2';
+import old from '@fontsource/old-standard-tt/files/old-standard-tt-latin-400-normal.woff2';
+import oldB from '@fontsource/old-standard-tt/files/old-standard-tt-latin-700-normal.woff2';
+import oldI from '@fontsource/old-standard-tt/files/old-standard-tt-latin-400-italic.woff2';
+import fell from '@fontsource/im-fell-english/files/im-fell-english-latin-400-italic.woff2';
+const h = delayRender('fonts');
+export const fontsReady = Promise.all([['Nunito', nunito, { weight: '900' }], ['Alfa Slab One', slab, {}], ['Old Standard TT', old, { weight: '400' }], ['Old Standard TT', oldB, { weight: '700' }], ['Old Standard TT', oldI, { weight: '400', style: 'italic' }], ['IM Fell English', fell, { style: 'italic' }]].map(([n, u, d]) => new FontFace(n, `url(${u})`, d).load().then((f) => document.fonts.add(f)))).then(() => continueRender(h));

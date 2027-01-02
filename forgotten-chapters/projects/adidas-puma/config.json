@@ -1,0 +1,1122 @@
+{
+ "topic": "Adidas and Puma",
+ "template": "soothing-history",
+ "explicit": true,
+ "episode": 6,
+ "slug": "adidas-puma",
+ "title": "How Adidas and Puma Divided an Entire Town",
+ "voice": {
+  "engine": "recorded",
+  "file": "assets/voices/adidas-puma_clyde.mp3",
+  "tone": "human",
+  "credit": "ElevenLabs, voice Clyde (wyWA56cQNU2KqUW4eCsI), model eleven_v4"
+ },
+ "lead": 0.12,
+ "duration": {
+  "min": 38,
+  "max": 43,
+  "tail": 1.95
+ },
+ "pace": {
+  "min": 130,
+  "max": 158
+ },
+ "narration": [
+  {
+   "id": "hook",
+   "text": "Adidas and Puma were founded by two brothers who became bitter fucking rivals.",
+   "pause": 0,
+   "emphasis": [
+    "Adidas",
+    "Puma",
+    "two",
+    "brothers",
+    "rivals."
+   ]
+  },
+  {
+   "id": "rival",
+   "text": "And their rivalry got so fucking intense, it divided an entire town.",
+   "pause": 0,
+   "emphasis": [
+    "divided",
+    "entire",
+    "town."
+   ]
+  },
+  {
+   "id": "how",
+   "text": "But how the fuck did this happen?",
+   "pause": 0,
+   "emphasis": [
+    "how",
+    "happen?"
+   ]
+  },
+  {
+   "id": "twenties",
+   "text": "In the 1920s, two German brothers, Adolf and Rudolf Dassler, ran a successful shoe company together.",
+   "pause": 0,
+   "emphasis": [
+    "1920s,",
+    "Adolf",
+    "Rudolf",
+    "together."
+   ],
+   "say": "In the nineteen twenties, two German brothers, Adolf and Rudolf Dassler, ran a successful shoe company together.",
+   "spokenCounts": {
+    "1920s,": 2
+   }
+  },
+  {
+   "id": "split",
+   "text": "But after years of pissing each other off, they went their separate ways in 1948.",
+   "pause": 0,
+   "emphasis": [
+    "separate",
+    "ways",
+    "1948."
+   ],
+   "say": "But after years of pissing each other off, they went their separate ways in nineteen forty eight.",
+   "spokenCounts": {
+    "1948.": 3
+   }
+  },
+  {
+   "id": "adi",
+   "text": "Adolf created Adidas.",
+   "pause": 0,
+   "emphasis": [
+    "Adidas."
+   ]
+  },
+  {
+   "id": "rudi",
+   "text": "Rudolf founded Puma… in the same fucking town.",
+   "pause": 0,
+   "emphasis": [
+    "Puma…",
+    "same",
+    "town."
+   ]
+  },
+  {
+   "id": "shoes",
+   "text": "It got so bad, people would look at each other's fucking shoes before deciding which side they were on.",
+   "pause": 0,
+   "emphasis": [
+    "shoes",
+    "side"
+   ]
+  },
+  {
+   "id": "nick",
+   "text": "Earning it the fucking nickname…",
+   "pause": 0,
+   "emphasis": [
+    "nickname…"
+   ]
+  },
+  {
+   "id": "town",
+   "text": "The town of downward glances.",
+   "pause": 0,
+   "emphasis": [
+    "downward",
+    "glances."
+   ],
+   "captionY": 1480
+  }
+ ],
+ "shots": [
+  {
+   "scene": "square",
+   "at": 0,
+   "build": {
+    "act": "street"
+   },
+   "params": {
+    "view": "hook",
+    "bonk": "@hook:9-0.03"
+   },
+   "sfx": [
+    {
+     "name": "town_air",
+     "at": 0,
+     "gain": 0.3
+    },
+    {
+     "name": "songbirds",
+     "at": 0,
+     "gain": 0.22
+    },
+    {
+     "name": "boot_land",
+     "at": 0.19,
+     "gain": 0.95
+    },
+    {
+     "name": "leather_creak",
+     "at": "@hook:5",
+     "gain": 0.3
+    },
+    {
+     "name": "whoosh",
+     "at": "@hook:9-0.32",
+     "gain": 0.25
+    },
+    {
+     "name": "boot_bonk",
+     "at": "@hook:9-0.03",
+     "gain": 0.8
+    },
+    {
+     "name": "ground_split",
+     "at": "@hook:9+0.02",
+     "gain": 0.8
+    }
+   ]
+  },
+  {
+   "scene": "square",
+   "at": "hook:11-0.05",
+   "build": {
+    "act": "street"
+   },
+   "params": {
+    "view": "rise"
+   },
+   "sfx": [
+    {
+     "name": "town_air",
+     "at": 0,
+     "gain": 0.2
+    },
+    {
+     "name": "songbirds",
+     "at": 0,
+     "gain": 0.15
+    },
+    {
+     "name": "ground_split",
+     "at": 0,
+     "gain": 0.55
+    },
+    {
+     "name": "town_rise",
+     "at": 0.1,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "scene": "aurach",
+   "at": "rival-0.12",
+   "build": {
+    "act": "town"
+   },
+   "params": {
+    "view": "lights",
+    "go": "@rival:3-0.1"
+   },
+   "sfx": [
+    {
+     "name": "town_air",
+     "at": 0,
+     "gain": 0.3
+    },
+    {
+     "name": "songbirds",
+     "at": 0,
+     "gain": 0.3
+    },
+    {
+     "name": "river",
+     "at": 0,
+     "gain": 0.2
+    },
+    {
+     "name": "light_wave",
+     "at": "@rival:3-0.1",
+     "gain": 0.45
+    }
+   ],
+   "transition": {
+    "type": "zoom",
+    "dur": 0.3
+   }
+  },
+  {
+   "scene": "square",
+   "at": "rival:7-0.1",
+   "build": {
+    "act": "street"
+   },
+   "params": {
+    "view": "dog",
+    "go": "@rival:8-0.05",
+    "to": "@rival:end"
+   },
+   "sfx": [
+    {
+     "name": "town_air",
+     "at": 0,
+     "gain": 0.3
+    },
+    {
+     "name": "songbirds",
+     "at": 0,
+     "gain": 0.22
+    },
+    {
+     "name": "ground_split",
+     "at": "@rival:8-0.1",
+     "gain": 0.5
+    },
+    {
+     "name": "stretch",
+     "at": "@rival:8",
+     "gain": 0.5
+    },
+    {
+     "name": "woof",
+     "at": "@rival:end+0.02",
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "scene": "aurach",
+   "at": "how-0.15",
+   "build": {
+    "act": "town"
+   },
+   "params": {
+    "view": "ask",
+    "pop": "@how:1-0.05"
+   },
+   "sfx": [
+    {
+     "name": "town_air",
+     "at": 0,
+     "gain": 0.18
+    },
+    {
+     "name": "songbirds",
+     "at": 0,
+     "gain": 0.1
+    },
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.35
+    },
+    {
+     "name": "chime",
+     "at": "@how:1-0.05",
+     "gain": 0.45
+    }
+   ],
+   "transition": {
+    "type": "zoom",
+    "dur": 0.3
+   }
+  },
+  {
+   "scene": "workshop",
+   "at": "twenties-0.15",
+   "build": {
+    "act": "room"
+   },
+   "params": {
+    "view": "wide"
+   },
+   "sfx": [
+    {
+     "name": "workshop",
+     "at": 0,
+     "gain": 0.45
+    },
+    {
+     "name": "sewing",
+     "at": 0.15,
+     "gain": 0.35
+    }
+   ],
+   "transition": {
+    "type": "smoke",
+    "dur": 0.45
+   }
+  },
+  {
+   "scene": "workshop",
+   "at": "twenties:3-0.08",
+   "build": {
+    "act": "room"
+   },
+   "params": {
+    "view": "cut"
+   },
+   "sfx": [
+    {
+     "name": "workshop",
+     "at": 0,
+     "gain": 0.35
+    },
+    {
+     "name": "leather_cut",
+     "at": 0.06,
+     "gain": 0.6
+    }
+   ]
+  },
+  {
+   "scene": "workshop",
+   "at": "twenties:6-0.08",
+   "build": {
+    "act": "room"
+   },
+   "params": {
+    "view": "plates",
+    "b": "@twenties:8"
+   },
+   "sfx": [
+    {
+     "name": "workshop",
+     "at": 0,
+     "gain": 0.35
+    },
+    {
+     "name": "sewing",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "scene": "workshop",
+   "at": "twenties:9-0.05",
+   "build": {
+    "act": "room"
+   },
+   "params": {
+    "view": "shelf",
+    "b": "@twenties:end-0.35"
+   },
+   "sfx": [
+    {
+     "name": "workshop",
+     "at": 0,
+     "gain": 0.35
+    },
+    {
+     "name": "shoe_set",
+     "at": 0.34,
+     "gain": 0.5
+    },
+    {
+     "name": "shoe_set",
+     "at": 0.62,
+     "gain": 0.55
+    },
+    {
+     "name": "shoe_set",
+     "at": "@twenties:end-0.25",
+     "gain": 0.4
+    }
+   ]
+  },
+  {
+   "scene": "workshop",
+   "at": "split-0.1",
+   "build": {
+    "act": "room"
+   },
+   "params": {
+    "view": "nudge",
+    "a": "@split:4-0.05",
+    "b": "@split:5",
+    "c": "@split:7-0.05"
+   },
+   "sfx": [
+    {
+     "name": "workshop",
+     "at": 0,
+     "gain": 0.25
+    },
+    {
+     "name": "shoe_nudge",
+     "at": "@split:4-0.05",
+     "gain": 0.5
+    },
+    {
+     "name": "shoe_nudge",
+     "at": "@split:5",
+     "gain": 0.65
+    },
+    {
+     "name": "boot_bonk",
+     "at": "@split:7-0.05",
+     "gain": 0.5
+    },
+    {
+     "name": "fall_whistle",
+     "at": "@split:7+0.1",
+     "gain": 0.3
+    }
+   ]
+  },
+  {
+   "scene": "workshop",
+   "at": "split:8-0.1",
+   "build": {
+    "act": "room"
+   },
+   "params": {
+    "view": "tear",
+    "go": "@split:10+0.02"
+   },
+   "sfx": [
+    {
+     "name": "air",
+     "at": 0,
+     "gain": 0.3
+    },
+    {
+     "name": "paper_tear",
+     "at": "@split:10",
+     "gain": 0.8
+    }
+   ]
+  },
+  {
+   "scene": "workshop",
+   "at": "split:13-0.12",
+   "build": {
+    "act": "room"
+   },
+   "params": {
+    "view": "apart",
+    "go": "@split:14"
+   },
+   "sfx": [
+    {
+     "name": "workshop",
+     "at": 0,
+     "gain": 0.15
+    },
+    {
+     "name": "ground_split",
+     "at": "@split:14-0.05",
+     "gain": 0.75
+    },
+    {
+     "name": "low_hit",
+     "at": "@split:14",
+     "gain": 0.7
+    }
+   ]
+  },
+  {
+   "scene": "aurach",
+   "at": "adi-0.1",
+   "build": {
+    "act": "fab"
+   },
+   "params": {
+    "view": "adi",
+    "morph": "@adi:2-0.1"
+   },
+   "sfx": [
+    {
+     "name": "town_air",
+     "at": 0,
+     "gain": 0.2
+    },
+    {
+     "name": "songbirds",
+     "at": 0,
+     "gain": 0.2
+    },
+    {
+     "name": "factory",
+     "at": 0,
+     "gain": 0.4
+    },
+    {
+     "name": "whoosh",
+     "at": "@adi:2-0.3",
+     "gain": 0.25
+    },
+    {
+     "name": "sparkle",
+     "at": "@adi:2+0.1",
+     "gain": 0.5
+    }
+   ],
+   "transition": {
+    "type": "whip",
+    "dur": 0.24
+   }
+  },
+  {
+   "scene": "aurach",
+   "at": "rudi-0.1",
+   "build": {
+    "act": "fab"
+   },
+   "params": {
+    "view": "rudi",
+    "morph": "@rudi:2-0.1"
+   },
+   "sfx": [
+    {
+     "name": "town_air",
+     "at": 0,
+     "gain": 0.2
+    },
+    {
+     "name": "songbirds",
+     "at": 0,
+     "gain": 0.2
+    },
+    {
+     "name": "factory",
+     "at": 0,
+     "gain": 0.4
+    },
+    {
+     "name": "whoosh",
+     "at": "@rudi:2-0.3",
+     "gain": 0.25
+    },
+    {
+     "name": "sparkle",
+     "at": "@rudi:2+0.1",
+     "gain": 0.5
+    }
+   ],
+   "transition": {
+    "type": "whip",
+    "dur": 0.24
+   }
+  },
+  {
+   "scene": "aurach",
+   "at": "rudi:3-0.05",
+   "build": {
+    "act": "fab"
+   },
+   "params": {
+    "view": "same",
+    "a": "@rudi:5-0.05",
+    "b": "@rudi:6",
+    "c": "@rudi:7"
+   },
+   "sfx": [
+    {
+     "name": "town_air",
+     "at": 0,
+     "gain": 0.25
+    },
+    {
+     "name": "songbirds",
+     "at": 0,
+     "gain": 0.2
+    },
+    {
+     "name": "river",
+     "at": 0,
+     "gain": 0.25
+    },
+    {
+     "name": "factory",
+     "at": 0,
+     "gain": 0.35
+    },
+    {
+     "name": "chimney",
+     "at": "@rudi:5-0.05",
+     "gain": 0.5
+    },
+    {
+     "name": "chimney",
+     "at": "@rudi:6",
+     "gain": 0.55,
+     "f": 1.2
+    },
+    {
+     "name": "chimney",
+     "at": "@rudi:7",
+     "gain": 0.6,
+     "f": 1.45
+    }
+   ]
+  },
+  {
+   "scene": "square",
+   "at": "shoes-0.12",
+   "build": {
+    "act": "street"
+   },
+   "params": {
+    "view": "groups"
+   },
+   "sfx": [
+    {
+     "name": "town_air",
+     "at": 0,
+     "gain": 0.4
+    },
+    {
+     "name": "songbirds",
+     "at": 0,
+     "gain": 0.25
+    },
+    {
+     "name": "cobble_steps",
+     "at": 0,
+     "gain": 0.45,
+     "n": 3
+    },
+    {
+     "name": "shop_bell",
+     "at": 0.9,
+     "gain": 0.3
+    }
+   ],
+   "transition": {
+    "type": "whip",
+    "dur": 0.24
+   }
+  },
+  {
+   "scene": "square",
+   "at": "shoes:6-0.06",
+   "build": {
+    "act": "street"
+   },
+   "params": {
+    "view": "feet"
+   },
+   "sfx": [
+    {
+     "name": "town_air",
+     "at": 0,
+     "gain": 0.35
+    },
+    {
+     "name": "songbirds",
+     "at": 0,
+     "gain": 0.15
+    },
+    {
+     "name": "cobble_steps",
+     "at": 0,
+     "gain": 0.7,
+     "n": 3
+    }
+   ]
+  },
+  {
+   "scene": "square",
+   "at": "shoes:12-0.06",
+   "build": {
+    "act": "street"
+   },
+   "params": {
+    "view": "odd",
+    "look": "@shoes:14",
+    "shrug": "@shoes:17"
+   },
+   "sfx": [
+    {
+     "name": "town_air",
+     "at": 0,
+     "gain": 0.3
+    },
+    {
+     "name": "songbirds",
+     "at": 0,
+     "gain": 0.15
+    },
+    {
+     "name": "boing",
+     "at": "@shoes:14",
+     "gain": 0.22
+    }
+   ]
+  },
+  {
+   "scene": "square",
+   "at": "nick-0.15",
+   "build": {
+    "act": "street"
+   },
+   "params": {
+    "view": "meet",
+    "stop": "@nick:3",
+    "look": "@nick:4+0.15"
+   },
+   "sfx": [
+    {
+     "name": "town_air",
+     "at": 0,
+     "gain": 0.3
+    },
+    {
+     "name": "songbirds",
+     "at": 0,
+     "gain": 0.12
+    },
+    {
+     "name": "cobble_steps",
+     "at": 0,
+     "gain": 0.6,
+     "n": 2,
+     "until": "@nick:3"
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "dur": 0.24
+   }
+  },
+  {
+   "scene": "square",
+   "at": "town-0.12",
+   "build": {
+    "act": "street"
+   },
+   "params": {
+    "view": "glance"
+   },
+   "sfx": [
+    {
+     "name": "town_air",
+     "at": 0,
+     "gain": 0.2
+    },
+    {
+     "name": "songbirds",
+     "at": 0,
+     "gain": 0.1
+    },
+    {
+     "name": "leather_creak",
+     "at": 0.5,
+     "gain": 0.3
+    },
+    {
+     "name": "chime",
+     "at": "@town:3-0.05",
+     "gain": 0.35
+    }
+   ]
+  },
+  {
+   "scene": "square",
+   "at": "end-1.45",
+   "build": {
+    "act": "street"
+   },
+   "params": {
+    "view": "hook",
+    "loop": true
+   },
+   "sfx": [
+    {
+     "name": "town_air",
+     "at": 0,
+     "gain": 0.3
+    },
+    {
+     "name": "songbirds",
+     "at": 0,
+     "gain": 0.22
+    },
+    {
+     "name": "leather_creak",
+     "at": 0.75,
+     "gain": 0.35
+    }
+   ],
+   "loopIn": true,
+   "transition": {
+    "type": "fade",
+    "dur": 0.34
+   }
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "at": "hook",
+   "until": "hook:7-0.12",
+   "y": 190,
+   "lines": [
+    {
+     "t": "TWO BRANDS",
+     "size": 112,
+     "at": 0,
+     "color": "#fff6e2"
+    }
+   ]
+  },
+  {
+   "kind": "title",
+   "at": "hook:7-0.05",
+   "until": "rival-0.15",
+   "y": 190,
+   "lines": [
+    {
+     "t": "TWO BROTHERS",
+     "size": 100,
+     "at": 0,
+     "color": "#ffd05a"
+    }
+   ]
+  },
+  {
+   "kind": "title",
+   "at": "rival:8",
+   "until": "how-0.2",
+   "y": 185,
+   "lines": [
+    {
+     "t": "ONE DIVIDED",
+     "size": 118,
+     "at": 0,
+     "color": "#ffd05a"
+    },
+    {
+     "t": "TOWN",
+     "size": 118,
+     "at": 0.3,
+     "color": "#ffd05a"
+    }
+   ]
+  },
+  {
+   "kind": "title",
+   "at": "how:1-0.05",
+   "until": "twenties-0.3",
+   "y": 165,
+   "lines": [
+    {
+     "t": "BUT HOW?",
+     "size": 156,
+     "at": 0,
+     "color": "#ffd05a"
+    }
+   ]
+  },
+  {
+   "kind": "title",
+   "at": "twenties:2",
+   "until": "twenties:6-0.15",
+   "y": 185,
+   "lines": [
+    {
+     "t": "GERMANY",
+     "size": 112,
+     "at": 0,
+     "color": "#fff6e2"
+    },
+    {
+     "t": "1920s",
+     "size": 150,
+     "at": 0.25,
+     "color": "#ffd05a"
+    }
+   ]
+  },
+  {
+   "kind": "title",
+   "at": "split:14",
+   "until": "adi-0.15",
+   "y": 190,
+   "lines": [
+    {
+     "t": "1948",
+     "size": 230,
+     "at": 0,
+     "color": "#ffd05a"
+    }
+   ]
+  },
+  {
+   "kind": "title",
+   "at": "adi:2-0.05",
+   "until": "rudi-0.15",
+   "y": 170,
+   "lines": [
+    {
+     "t": "ADIDAS",
+     "size": 150,
+     "at": 0,
+     "color": "#6fa8ff"
+    },
+    {
+     "t": "REGISTERED 1949",
+     "size": 66,
+     "at": 0.3,
+     "color": "#fff6e2"
+    }
+   ]
+  },
+  {
+   "kind": "title",
+   "at": "rudi:2-0.05",
+   "until": "rudi:5-0.1",
+   "y": 170,
+   "lines": [
+    {
+     "t": "PUMA",
+     "size": 165,
+     "at": 0,
+     "color": "#ff5b4d"
+    },
+    {
+     "t": "FOUNDED 1948",
+     "size": 70,
+     "at": 0.3,
+     "color": "#fff6e2"
+    }
+   ]
+  },
+  {
+   "kind": "title",
+   "at": "rudi:5-0.02",
+   "until": "shoes-0.2",
+   "y": 185,
+   "lines": [
+    {
+     "t": "SAME TOWN",
+     "size": 124,
+     "at": 0,
+     "color": "#ffd05a"
+    }
+   ]
+  },
+  {
+   "kind": "stat",
+   "at": "town-0.02",
+   "until": "end-1.3",
+   "y": 250,
+   "lines": [
+    {
+     "t": "THE TOWN OF",
+     "size": 84,
+     "at": 0.05
+    },
+    {
+     "t": "DOWNWARD",
+     "size": 112,
+     "at": "@town:3-0.05",
+     "hot": true
+    },
+    {
+     "t": "GLANCES",
+     "size": 112,
+     "at": "@town:4-0.05",
+     "hot": true
+    }
+   ],
+   "w": 640,
+   "shade": 0.85
+  }
+ ],
+ "subtitles": {
+  "colors": {
+   "adidas": "#6fa8ff",
+   "puma": "#ff5b4d"
+  }
+ },
+ "music": {
+  "bpm": 72,
+  "sections": [
+   [
+    0,
+    "playful"
+   ],
+   [
+    "rival-0.12",
+    "motion"
+   ],
+   [
+    "how-0.15",
+    "mystery"
+   ],
+   [
+    "twenties-0.15",
+    "warm"
+   ],
+   [
+    "split-0.1",
+    "sly"
+   ],
+   [
+    "split:8-0.1",
+    "tension"
+   ],
+   [
+    "adi-0.1",
+    "curious"
+   ],
+   [
+    "shoes-0.12",
+    "playful"
+   ],
+   [
+    "nick-0.15",
+    "mystery"
+   ],
+   [
+    "end-1.45",
+    "playful"
+   ]
+  ],
+  "silence": [
+   [
+    "how:end+0.02",
+    "twenties-0.25"
+   ],
+   [
+    "nick:end-0.1",
+    "town-0.05"
+   ]
+  ]
+ },
+ "mix": {
+  "sfx": 0.5
+ },
+ "thumbnail": {
+  "time": 1.0,
+  "kind": "title",
+  "y": 110,
+  "shot": {
+   "scene": "square",
+   "build": {
+    "act": "street"
+   },
+   "params": {
+    "view": "thumb"
+   }
+  },
+  "lines": [
+   {
+    "t": "2 BROTHERS",
+    "size": 134,
+    "at": 0,
+    "color": "#fff6e2"
+   },
+   {
+    "t": "SPLIT A TOWN",
+    "size": 112,
+    "at": 0.05,
+    "color": "#ffd05a"
+   }
+  ]
+ }
+}

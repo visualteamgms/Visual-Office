@@ -1,0 +1,261 @@
+{
+ "name": "Forgotten Chapters – Soothing History",
+ "about": "Calm late-night storytelling: slow warm narrator, piano and strings, gentle captions, navy/gold/crimson/parchment branding. Use with \"template\": \"soothing-history\" in a project config; anything set there overrides this file.",
+ "settings": {
+  "duration": {
+   "min": 60,
+   "max": 75,
+   "tail": 2.6
+  },
+  "pace": {
+   "min": 125,
+   "max": 140
+  },
+  "export": {
+   "width": 1080,
+   "height": 1920,
+   "fps": 30,
+   "crf": 17,
+   "maxrate": "9M",
+   "audioBitrate": "256k",
+   "loudness": -15,
+   "truePeak": -1.5
+  },
+  "branding": {
+   "channel": "Forgotten Chapters",
+   "accent": "#e2b14e",
+   "ink": "#101a2e",
+   "paper": "#f3e7cd",
+   "crimson": "#8f1f2b",
+   "navy": "#101a2e"
+  },
+  "voice": {
+   "engine": "kokoro",
+   "blend": {
+    "bm_lewis": 0.8,
+    "bm_george": 0.2
+   },
+   "lang": "en-gb",
+   "speed": 0.975,
+   "tone": "soothing"
+  },
+  "subtitles": {
+   "style": "gentle",
+   "maxWords": 4,
+   "maxChars": 21,
+   "fontSize": 74,
+   "y": 1300,
+   "outline": 13,
+   "highlight": "#ffd05a"
+  },
+  "music": {
+   "style": "soothing",
+   "bpm": 60,
+   "root": 50,
+   "seed": 5,
+   "silence": []
+  },
+  "mix": {
+   "music": 0.3,
+   "sfx": 0.62,
+   "voice": 1.0,
+   "duckMusic": 0.42,
+   "duckSfx": 0.45
+  }
+ },
+ "starter": {
+  "narration": [
+   {
+    "id": "open",
+    "text": "Every map keeps a few quiet secrets.",
+    "pause": 1.4,
+    "emphasis": [
+     "secrets"
+    ]
+   },
+   {
+    "id": "place",
+    "text": "This is one of them.",
+    "pause": 1.6,
+    "emphasis": [
+     "one"
+    ]
+   },
+   {
+    "id": "story",
+    "text": "It began on an ordinary morning, a very long time ago.",
+    "pause": 1.4,
+    "emphasis": [
+     "ordinary"
+    ]
+   },
+   {
+    "id": "close",
+    "text": "And nobody, at the time, thought to write it down.",
+    "pause": 0,
+    "emphasis": [
+     "nobody"
+    ]
+   }
+  ],
+  "duration": {
+   "min": 10,
+   "max": 75
+  },
+  "shots": [
+   {
+    "scene": "dawn",
+    "at": 0,
+    "params": {
+     "view": "far"
+    },
+    "sfx": [
+     {
+      "name": "wind",
+      "at": 0,
+      "gain": 0.35
+     },
+     {
+      "name": "wheat",
+      "at": 0,
+      "gain": 0.4
+     },
+     {
+      "name": "bush_birds",
+      "at": 0,
+      "gain": 0.4
+     }
+    ]
+   },
+   {
+    "scene": "globe",
+    "at": "place-0.2",
+    "build": {
+     "lat": 51.5,
+     "lon": -0.1,
+     "label": "London"
+    },
+    "transition": {
+     "type": "fade",
+     "dur": 0.6
+    },
+    "sfx": [
+     {
+      "name": "map_slide",
+      "at": 0,
+      "gain": 0.5
+     }
+    ]
+   },
+   {
+    "scene": "letter",
+    "at": "story-0.2",
+    "build": {
+     "view": "read",
+     "lines": [
+      [
+       "An ordinary morning",
+       0.2,
+       84
+      ],
+      [
+       "a very long time ago",
+       0.5,
+       70
+      ]
+     ]
+    },
+    "transition": {
+     "type": "fade",
+     "dur": 0.6
+    },
+    "sfx": [
+     {
+      "name": "map_slide",
+      "at": 0,
+      "gain": 0.4
+     }
+    ]
+   },
+   {
+    "scene": "hill",
+    "at": "close-0.2",
+    "transition": {
+     "type": "fade",
+     "dur": 0.6
+    },
+    "sfx": [
+     {
+      "name": "wind",
+      "at": 0,
+      "gain": 0.35
+     }
+    ]
+   }
+  ],
+  "cards": [
+   {
+    "kind": "stat",
+    "at": "place",
+    "until": "story-0.3",
+    "y": 300,
+    "w": 600,
+    "lines": [
+     {
+      "t": "YOUR PLACE",
+      "size": 96,
+      "at": 0
+     },
+     {
+      "t": "YEAR",
+      "size": 130,
+      "at": 0.3,
+      "hot": true
+     }
+    ]
+   },
+   {
+    "kind": "brand",
+    "at": "close+1",
+    "until": "end-0.2",
+    "y": 1560,
+    "text": "Forgotten Chapters"
+   }
+  ],
+  "music": {
+   "sections": [
+    [
+     0,
+     "mystery"
+    ],
+    [
+     "story-0.2",
+     "warm"
+    ],
+    [
+     "close-0.2",
+     "finale"
+    ]
+   ]
+  },
+  "thumbnail": {
+   "time": 1.2,
+   "kind": "stat",
+   "shot": {
+    "scene": "dawn",
+    "params": {
+     "view": "far"
+    }
+   },
+   "y": 240,
+   "w": 760,
+   "lines": [
+    {
+     "t": "YOUR TITLE",
+     "size": 120,
+     "hot": true
+    }
+   ]
+  }
+ }
+}

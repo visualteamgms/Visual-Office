@@ -1,0 +1,30 @@
+{
+  "name": "forgotten-chapters",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "@fontsource/alfa-slab-one": "^6.0.2",
+    "@fontsource/im-fell-english": "^6.0.0",
+    "@fontsource/nunito": "^6.0.2",
+    "@fontsource/old-standard-tt": "^6.0.2",
+    "@remotion/bundler": "^4.0.553",
+    "@remotion/cli": "^4.0.553",
+    "@remotion/renderer": "^4.0.553",
+    "@types/react": "^19.3.4",
+    "@types/three": "^0.188.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.553",
+    "three": "^0.188.0",
+    "topojson-client": "^3.1.0",
+    "typescript": "^7.1.2",
+    "world-atlas": "^2.0.2"
+  },
+  "scripts": {
+    "make": "pipeline/run.sh make",
+    "new": "pipeline/run.sh new",
+    "qc": "pipeline/run.sh qc",
+    "thumb": "pipeline/run.sh thumb"
+  }
+}

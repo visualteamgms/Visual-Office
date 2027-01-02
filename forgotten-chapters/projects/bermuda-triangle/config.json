@@ -1,0 +1,1125 @@
+{
+ "slug": "bermuda-triangle",
+ "title": "The Real Story of the Bermuda Triangle",
+ "topic": "Bermuda Triangle",
+ "template": "soothing-history",
+ "explicit": true,
+ "voice": {
+  "engine": "pocket",
+  "reference": "assets/voices/vctk_p254.wav",
+  "takes": 7,
+  "pitch": 88,
+  "tone": "human",
+  "rate": 2.3,
+  "ceiling": 2.95
+ },
+ "duration": {
+  "min": 75,
+  "max": 90,
+  "tail": 2.45
+ },
+ "narration": [
+  {
+   "id": "open",
+   "text": "Somewhere between Florida, Bermuda and Puerto Rico lies a stretch of ocean that has scared the absolute shit out of people for decades.",
+   "pause": 0.75,
+   "emphasis": [
+    "absolute",
+    "shit"
+   ]
+  },
+  {
+   "id": "name",
+   "text": "The Bermuda fucking Triangle.",
+   "pause": 1.0,
+   "emphasis": [
+    "fucking",
+    "Triangle"
+   ]
+  },
+  {
+   "id": "vanish",
+   "text": "A place where ships and planes supposedly just fuck off without a trace.",
+   "pause": 0.65,
+   "emphasis": [
+    "fuck",
+    "off"
+   ]
+  },
+  {
+   "id": "where",
+   "text": "But where the hell did these stories come from?",
+   "pause": 0.9,
+   "emphasis": [
+    "hell"
+   ]
+  },
+  {
+   "id": "base",
+   "text": "On December 5th, 1945, five Navy planes left Florida on a routine fucking training flight.",
+   "pause": 0.55,
+   "emphasis": [
+    "five",
+    "fucking"
+   ],
+   "say": "On December fifth, nineteen forty-five, five Navy planes left Florida on a routine fucking training flight.",
+   "spokenCounts": {
+    "5th,": 1,
+    "1945,": 3
+   }
+  },
+  {
+   "id": "f19",
+   "text": "They were known as Flight 19.",
+   "pause": 0.8,
+   "emphasis": [
+    "Flight",
+    "19"
+   ],
+   "say": "They were known as Flight Nineteen."
+  },
+  {
+   "id": "lost",
+   "text": "But over the water, the pilots realised they had no fucking idea where they were.",
+   "pause": 0.8,
+   "emphasis": [
+    "fucking",
+    "idea"
+   ]
+  },
+  {
+   "id": "radio",
+   "text": "Eventually, radio contact was lost.",
+   "pause": 1.9,
+   "emphasis": [
+    "lost"
+   ]
+  },
+  {
+   "id": "never",
+   "text": "All five aircraft, and fourteen men, were never seen again.",
+   "pause": 1.0,
+   "emphasis": [
+    "fourteen",
+    "never"
+   ]
+  },
+  {
+   "id": "rescue",
+   "text": "One of the rescue planes never fucking came back either.",
+   "pause": 1.0,
+   "emphasis": [
+    "fucking"
+   ]
+  },
+  {
+   "id": "theories",
+   "text": "So naturally, people blamed aliens, underwater portals, and the lost city of fucking Atlantis.",
+   "pause": 0.95,
+   "emphasis": [
+    "aliens",
+    "portals",
+    "fucking",
+    "Atlantis"
+   ]
+  },
+  {
+   "id": "truth",
+   "text": "But the truth is probably a lot less batshit.",
+   "pause": 0.6,
+   "emphasis": [
+    "batshit"
+   ],
+   "say": "But the truth is probably a lot less bat shit.",
+   "spokenCounts": {
+    "batshit.": 2
+   }
+  },
+  {
+   "id": "weather",
+   "text": "This place has violent storms, a stupidly fast current, and plenty of ways to get properly fucking lost.",
+   "pause": 0.6,
+   "emphasis": [
+    "storms",
+    "current",
+    "fucking",
+    "lost"
+   ]
+  },
+  {
+   "id": "stats",
+   "text": "According to researchers, there's no evidence that any more shit disappears here than in any other busy bit of ocean.",
+   "pause": 0.8,
+   "emphasis": [
+    "no",
+    "evidence",
+    "shit"
+   ]
+  },
+  {
+   "id": "honest",
+   "text": "We still don't know exactly what happened to Flight 19.",
+   "pause": 1.2,
+   "emphasis": [
+    "don't",
+    "know"
+   ],
+   "say": "We still don't know exactly what happened to Flight Nineteen."
+  },
+  {
+   "id": "legend",
+   "text": "But the greatest mystery is how a perfectly ordinary bit of sea",
+   "pause": 0.4,
+   "emphasis": [
+    "greatest",
+    "mystery"
+   ]
+  },
+  {
+   "id": "last",
+   "text": "became one of the most famous fucking legends on Earth.",
+   "pause": 0,
+   "emphasis": [
+    "famous",
+    "fucking",
+    "legends"
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "scene": "air",
+   "at": 0,
+   "build": {
+    "act": "descend"
+   },
+   "params": {},
+   "sfx": [
+    {
+     "name": "night_sea",
+     "at": 0,
+     "gain": 0.62
+    },
+    {
+     "name": "wind",
+     "at": 0,
+     "gain": 0.22
+    },
+    {
+     "name": "radials",
+     "at": 1.6,
+     "gain": 0.26,
+     "far": 0.75,
+     "swell": 0.45
+    }
+   ]
+  },
+  {
+   "scene": "earth",
+   "at": "open:17-0.1",
+   "build": {
+    "act": "triangle"
+   },
+   "params": {
+    "draw": "@name-0.1"
+   },
+   "transition": {
+    "type": "fade",
+    "dur": 0.8
+   },
+   "sfx": [
+    {
+     "name": "air",
+     "at": 0,
+     "gain": 0.3
+    },
+    {
+     "name": "soft_mark",
+     "at": 2.45,
+     "gain": 0.34,
+     "f": 392
+    },
+    {
+     "name": "soft_mark",
+     "at": 3.0,
+     "gain": 0.3,
+     "f": 493.9
+    },
+    {
+     "name": "soft_mark",
+     "at": 3.55,
+     "gain": 0.34,
+     "f": 587.3
+    }
+   ]
+  },
+  {
+   "scene": "deep",
+   "at": "vanish-0.35",
+   "build": {
+    "act": "wreck"
+   },
+   "params": {},
+   "transition": {
+    "type": "fade",
+    "dur": 0.7
+   },
+   "sfx": [
+    {
+     "name": "air",
+     "at": 0,
+     "gain": 0.3
+    },
+    {
+     "name": "underwater",
+     "at": 0,
+     "gain": 0.75
+    },
+    {
+     "name": "bubbles",
+     "at": 0.3,
+     "gain": 0.42
+    }
+   ]
+  },
+  {
+   "scene": "airfield",
+   "at": "where-0.35",
+   "build": {
+    "act": "line"
+   },
+   "params": {},
+   "transition": {
+    "type": "fade",
+    "dur": 0.7
+   },
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain": 0.22
+    },
+    {
+     "name": "radials",
+     "at": 0.3,
+     "gain": 0.5,
+     "n": 4,
+     "start": 2.4,
+     "far": 0.35
+    },
+    {
+     "name": "gulls",
+     "at": 1.5,
+     "gain": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "airfield",
+   "at": "base:7-0.25",
+   "build": {
+    "act": "takeoff"
+   },
+   "params": {},
+   "transition": {
+    "type": "fade",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "name": "radials",
+     "at": 0,
+     "gain": 0.75,
+     "n": 2,
+     "far": 0.12,
+     "swell": 0.62
+    },
+    {
+     "name": "wind",
+     "at": 0,
+     "gain": 0.25
+    }
+   ]
+  },
+  {
+   "scene": "air",
+   "at": "f19-0.3",
+   "build": {
+    "act": "formation"
+   },
+   "params": {},
+   "transition": {
+    "type": "fade",
+    "dur": 0.6
+   },
+   "sfx": [
+    {
+     "name": "radials",
+     "at": 0,
+     "gain": 0.5,
+     "n": 4,
+     "far": 0.4
+    },
+    {
+     "name": "wind",
+     "at": 0,
+     "gain": 0.35
+    }
+   ]
+  },
+  {
+   "scene": "cockpit",
+   "at": "lost-0.35",
+   "build": {
+    "act": "panel"
+   },
+   "params": {},
+   "transition": {
+    "type": "fade",
+    "dur": 0.5
+   },
+   "sfx": [
+    {
+     "name": "radials",
+     "at": 0,
+     "gain": 0.34,
+     "n": 1,
+     "far": 0.75
+    },
+    {
+     "name": "relay",
+     "at": 0,
+     "gain": 0.42
+    }
+   ]
+  },
+  {
+   "scene": "cockpit",
+   "at": "lost:5-0.05",
+   "build": {
+    "act": "pilot"
+   },
+   "params": {},
+   "transition": {
+    "type": "fade",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "name": "radials",
+     "at": 0,
+     "gain": 0.36,
+     "n": 1,
+     "far": 0.75
+    },
+    {
+     "name": "wind",
+     "at": 0,
+     "gain": 0.2
+    },
+    {
+     "name": "relay",
+     "at": 0,
+     "gain": 0.2
+    }
+   ]
+  },
+  {
+   "scene": "air",
+   "at": "lost:11-0.1",
+   "build": {
+    "act": "turn"
+   },
+   "params": {},
+   "transition": {
+    "type": "fade",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "name": "radials",
+     "at": 0,
+     "gain": 0.42,
+     "n": 4,
+     "far": 0.55
+    },
+    {
+     "name": "wind",
+     "at": 0,
+     "gain": 0.36
+    },
+    {
+     "name": "thunder",
+     "at": 0.2,
+     "gain": 0.24
+    }
+   ]
+  },
+  {
+   "scene": "radio",
+   "at": "radio-0.35",
+   "params": {
+    "lost": "@radio:4+0.1"
+   },
+   "transition": {
+    "type": "fade",
+    "dur": 0.5
+   },
+   "sfx": [
+    {
+     "name": "static",
+     "at": 0,
+     "gain": 0.55
+    },
+    {
+     "name": "relay",
+     "at": 0,
+     "gain": 0.22
+    }
+   ]
+  },
+  {
+   "scene": "air",
+   "at": "radio:end+0.1",
+   "build": {
+    "act": "vanish"
+   },
+   "params": {
+    "gone": 5.2,
+    "lead": 0.6
+   },
+   "transition": {
+    "type": "fade",
+    "dur": 0.7
+   },
+   "sfx": [
+    {
+     "name": "radials",
+     "at": 0,
+     "gain": 0.34,
+     "n": 4,
+     "far": 0.92,
+     "fade": true
+    },
+    {
+     "name": "wind",
+     "at": 0,
+     "gain": 0.34
+    }
+   ]
+  },
+  {
+   "scene": "air",
+   "at": "never:4-0.1",
+   "build": {
+    "act": "empty"
+   },
+   "params": {},
+   "transition": {
+    "type": "fade",
+    "dur": 1.0
+   },
+   "sfx": [
+    {
+     "name": "night_sea",
+     "at": 0,
+     "gain": 0.5
+    },
+    {
+     "name": "wind",
+     "at": 0,
+     "gain": 0.3
+    }
+   ]
+  },
+  {
+   "scene": "air",
+   "at": "rescue-0.4",
+   "build": {
+    "act": "mariner"
+   },
+   "params": {},
+   "transition": {
+    "type": "fade",
+    "dur": 0.6
+   },
+   "sfx": [
+    {
+     "name": "radials",
+     "at": 0,
+     "gain": 0.5,
+     "n": 2,
+     "far": 0.5,
+     "fade": true
+    },
+    {
+     "name": "night_sea",
+     "at": 0,
+     "gain": 0.3
+    }
+   ]
+  },
+  {
+   "scene": "air",
+   "at": "theories-0.35",
+   "build": {
+    "act": "cloudglow"
+   },
+   "params": {},
+   "transition": {
+    "type": "fade",
+    "dur": 0.6
+   },
+   "sfx": [
+    {
+     "name": "shimmer",
+     "at": 0,
+     "gain": 0.34
+    },
+    {
+     "name": "wind",
+     "at": 0,
+     "gain": 0.25
+    }
+   ]
+  },
+  {
+   "scene": "air",
+   "at": "theories:3-0.1",
+   "build": {
+    "act": "light"
+   },
+   "params": {},
+   "transition": {
+    "type": "fade",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "name": "shimmer",
+     "at": 0,
+     "gain": 0.42
+    },
+    {
+     "name": "night_sea",
+     "at": 0,
+     "gain": 0.3
+    }
+   ]
+  },
+  {
+   "scene": "deep",
+   "at": "theories:5-0.15",
+   "build": {
+    "act": "portal"
+   },
+   "params": {},
+   "transition": {
+    "type": "fade",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "name": "underwater",
+     "at": 0,
+     "gain": 0.7
+    },
+    {
+     "name": "bubbles",
+     "at": 0,
+     "gain": 0.4
+    },
+    {
+     "name": "shimmer",
+     "at": 0,
+     "gain": 0.25
+    }
+   ]
+  },
+  {
+   "scene": "deep",
+   "at": "theories:8-0.15",
+   "build": {
+    "act": "city"
+   },
+   "params": {},
+   "transition": {
+    "type": "fade",
+    "dur": 0.35
+   },
+   "sfx": [
+    {
+     "name": "underwater",
+     "at": 0,
+     "gain": 0.7
+    },
+    {
+     "name": "bubbles",
+     "at": 0.2,
+     "gain": 0.36
+    }
+   ]
+  },
+  {
+   "scene": "earth",
+   "at": "truth-0.4",
+   "build": {
+    "act": "hurricane"
+   },
+   "params": {},
+   "transition": {
+    "type": "fade",
+    "dur": 0.7
+   },
+   "sfx": [
+    {
+     "name": "air",
+     "at": 0,
+     "gain": 0.3
+    },
+    {
+     "name": "wind",
+     "at": 0,
+     "gain": 0.45
+    },
+    {
+     "name": "thunder",
+     "at": 2.6,
+     "gain": 0.38
+    }
+   ]
+  },
+  {
+   "scene": "earth",
+   "at": "weather:5-0.15",
+   "build": {
+    "act": "stream"
+   },
+   "params": {},
+   "transition": {
+    "type": "fade",
+    "dur": 0.5
+   },
+   "sfx": [
+    {
+     "name": "waves",
+     "at": 0,
+     "gain": 0.4
+    },
+    {
+     "name": "air",
+     "at": 0,
+     "gain": 0.26
+    }
+   ]
+  },
+  {
+   "scene": "air",
+   "at": "weather:9-0.1",
+   "build": {
+    "act": "storm"
+   },
+   "params": {},
+   "transition": {
+    "type": "fade",
+    "dur": 0.5
+   },
+   "sfx": [
+    {
+     "name": "rain",
+     "at": 0,
+     "gain": 0.55
+    },
+    {
+     "name": "waves",
+     "at": 0,
+     "gain": 0.6
+    },
+    {
+     "name": "wind",
+     "at": 0,
+     "gain": 0.45
+    },
+    {
+     "name": "thunder",
+     "at": 0.7,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "scene": "earth",
+   "at": "stats-0.35",
+   "build": {
+    "act": "traffic"
+   },
+   "params": {
+    "fade": 2.0
+   },
+   "transition": {
+    "type": "fade",
+    "dur": 0.6
+   },
+   "sfx": [
+    {
+     "name": "air",
+     "at": 0,
+     "gain": 0.28
+    },
+    {
+     "name": "soft_mark",
+     "at": 2.1,
+     "gain": 0.2,
+     "f": 523.3
+    },
+    {
+     "name": "wind",
+     "at": 0,
+     "gain": 0.18
+    }
+   ]
+  },
+  {
+   "scene": "air",
+   "at": "stats:14-0.2",
+   "build": {
+    "act": "modern"
+   },
+   "params": {},
+   "transition": {
+    "type": "fade",
+    "dur": 0.6
+   },
+   "sfx": [
+    {
+     "name": "jet_far",
+     "at": 0,
+     "gain": 0.36
+    },
+    {
+     "name": "waves",
+     "at": 0,
+     "gain": 0.34
+    },
+    {
+     "name": "gulls",
+     "at": 0.4,
+     "gain": 0.14
+    }
+   ]
+  },
+  {
+   "scene": "air",
+   "at": "honest-0.45",
+   "build": {
+    "act": "memory"
+   },
+   "params": {},
+   "transition": {
+    "type": "fade",
+    "dur": 0.8
+   },
+   "sfx": [
+    {
+     "name": "radials",
+     "at": 0,
+     "gain": 0.26,
+     "n": 4,
+     "far": 0.92,
+     "fade": true
+    },
+    {
+     "name": "wind",
+     "at": 0,
+     "gain": 0.25
+    }
+   ]
+  },
+  {
+   "scene": "air",
+   "at": "legend-0.6",
+   "build": {
+    "act": "sunrise"
+   },
+   "params": {},
+   "transition": {
+    "type": "fade",
+    "dur": 0.9
+   },
+   "sfx": [
+    {
+     "name": "waves",
+     "at": 0,
+     "gain": 0.42
+    },
+    {
+     "name": "wind",
+     "at": 0,
+     "gain": 0.2
+    },
+    {
+     "name": "gulls",
+     "at": 2,
+     "gain": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "air",
+   "at": "last:end+1.35",
+   "build": {
+    "act": "descend"
+   },
+   "params": {
+    "loop": true
+   },
+   "transition": {
+    "type": "fade",
+    "dur": 1.0
+   },
+   "sfx": [
+    {
+     "name": "night_sea",
+     "at": 0,
+     "gain": 0.6
+    },
+    {
+     "name": "wind",
+     "at": 0,
+     "gain": 0.2
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "stat",
+   "at": "name-0.05",
+   "until": "vanish-0.4",
+   "y": 135,
+   "w": 760,
+   "lines": [
+    {
+     "t": "THE BERMUDA",
+     "size": 96,
+     "at": 0
+    },
+    {
+     "t": "TRIANGLE",
+     "size": 128,
+     "at": 0.2,
+     "hot": true
+    },
+    {
+     "t": "NO OFFICIAL BOUNDARIES",
+     "size": 40,
+     "at": 0.9
+    }
+   ]
+  },
+  {
+   "kind": "stat",
+   "at": "base-0.1",
+   "until": "base:7-0.35",
+   "y": 250,
+   "w": 800,
+   "lines": [
+    {
+     "t": "DECEMBER 5, 1945",
+     "size": 88,
+     "at": 0
+    },
+    {
+     "t": "FORT LAUDERDALE, FLORIDA",
+     "size": 46,
+     "at": 0.4,
+     "hot": true
+    }
+   ],
+   "shade": 0.5
+  },
+  {
+   "kind": "stat",
+   "at": "f19:3-0.1",
+   "until": "lost-0.45",
+   "y": 250,
+   "w": 720,
+   "lines": [
+    {
+     "t": "FLIGHT 19",
+     "size": 138,
+     "at": 0,
+     "hot": true
+    },
+    {
+     "t": "5 AIRCRAFT • 14 MEN",
+     "size": 58,
+     "at": 0.35
+    }
+   ],
+   "shade": 0.55
+  },
+  {
+   "kind": "stat",
+   "at": "rescue+0.9",
+   "until": "theories-0.5",
+   "y": 250,
+   "w": 700,
+   "lines": [
+    {
+     "t": "13 MORE MEN LOST",
+     "size": 78,
+     "at": 0
+    },
+    {
+     "t": "PROBABLY AN IN-FLIGHT FIRE",
+     "size": 44,
+     "at": 0.5,
+     "hot": true
+    }
+   ]
+  },
+  {
+   "kind": "stat",
+   "at": "theories-0.05",
+   "until": "truth-0.55",
+   "y": 225,
+   "w": 700,
+   "lines": [
+    {
+     "t": "THE THEORIES",
+     "size": 104,
+     "at": 0
+    },
+    {
+     "t": "LEGEND, NOT EVIDENCE",
+     "size": 46,
+     "at": 0.4,
+     "hot": true
+    }
+   ]
+  },
+  {
+   "kind": "stat",
+   "at": "last:5",
+   "until": "last:end+1.2",
+   "y": 330,
+   "w": 780,
+   "lines": [
+    {
+     "t": "THE BERMUDA",
+     "size": 100,
+     "at": 0
+    },
+    {
+     "t": "TRIANGLE",
+     "size": 134,
+     "at": 0.25,
+     "hot": true
+    }
+   ],
+   "shade": 0.5
+  },
+  {
+   "kind": "brand",
+   "at": "last:end+0.05",
+   "until": "end-0.15",
+   "y": 1500,
+   "text": "Forgotten Chapters"
+  }
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "mystery"
+   ],
+   [
+    "name-0.1",
+    "still"
+   ],
+   [
+    "where-0.2",
+    "warm"
+   ],
+   [
+    "f19-0.2",
+    "motion"
+   ],
+   [
+    "lost-0.2",
+    "curious"
+   ],
+   [
+    "radio-0.2",
+    "wistful"
+   ],
+   [
+    "rescue-0.2",
+    "still"
+   ],
+   [
+    "theories-0.2",
+    "mystery"
+   ],
+   [
+    "truth-0.2",
+    "curious"
+   ],
+   [
+    "stats-0.2",
+    "warm"
+   ],
+   [
+    "honest-0.2",
+    "wistful"
+   ],
+   [
+    "legend-0.3",
+    "finale"
+   ]
+  ]
+ },
+ "lead": 0.5,
+ "episode": 3,
+ "mix": {
+  "sfx": 0.48
+ },
+ "thumbnail": {
+  "time": 2.2,
+  "kind": "stat",
+  "shot": {
+   "scene": "air",
+   "build": {
+    "act": "vanish"
+   },
+   "params": {
+    "gone": 60,
+    "lead": -0.9
+   }
+  },
+  "y": 150,
+  "w": 840, "shade": 0.4,
+  "lines": [
+   {
+    "t": "THE BERMUDA",
+    "size": 112,
+    "at": 0
+   },
+   {
+    "t": "TRIANGLE",
+    "size": 150,
+    "at": 0.05,
+    "hot": true
+   },
+   {
+    "t": "THE REAL STORY",
+    "size": 66,
+    "at": 0.1
+   }
+  ]
+ },
+ "export": {
+  "maxrate": "8M"
+ }
+}

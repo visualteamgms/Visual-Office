@@ -1,0 +1,278 @@
+{
+ "export": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "crf": 17,
+  "audioBitrate": "256k",
+  "loudness": -14,
+  "truePeak": -1.5
+ },
+ "branding": {
+  "channel": "Forgotten Chapters",
+  "accent": "#ffc933",
+  "ink": "#14100c",
+  "paper": "#efe2c4"
+ },
+ "voice": {
+  "engine": "kokoro",
+  "blend": {
+   "bm_lewis": 0.7,
+   "bm_george": 0.3
+  },
+  "lang": "en-gb",
+  "speed": 1.0
+ },
+ "subtitles": {
+  "maxWords": 4,
+  "maxChars": 20,
+  "fontSize": 82,
+  "y": 1330,
+  "outline": 20,
+  "highlight": "#ffd21f"
+ },
+ "mix": {
+  "music": 0.5,
+  "sfx": 0.75,
+  "voice": 1.0,
+  "duckMusic": 0.55,
+  "duckSfx": 0.35
+ },
+ "slug": "_template",
+ "title": "Your Title",
+ "topic": "What the video is about",
+ "duration": {
+  "min": 10,
+  "max": 60,
+  "tail": 2.6
+ },
+ "narration": [
+  {
+   "id": "hook",
+   "text": "In 1752, millions of people went to bed on September 2nd…",
+   "say": "In seventeen fifty-two, millions of people went to bed on September second,",
+   "spokenCounts": {
+    "1752,": 3,
+    "2nd…": 1
+   },
+   "pause": 0.15,
+   "emphasis": [
+    "1752"
+   ]
+  },
+  {
+   "id": "twist",
+   "text": "and woke up on September 14th.",
+   "say": "and woke up, on September fourteenth.",
+   "spokenCounts": {
+    "14th.": 1
+   },
+   "pause": 0.4,
+   "emphasis": [
+    "14th"
+   ]
+  },
+  {
+   "id": "why",
+   "text": "Britain had finally switched calendars, and eleven days simply vanished.",
+   "pause": 0.35,
+   "emphasis": [
+    "eleven",
+    "vanished"
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "scene": "letter",
+   "at": 0,
+   "build": {
+    "view": "watch",
+    "from": 11.7,
+    "to": 12
+   },
+   "params": {
+    "tick": 0.5
+   },
+   "sfx": [
+    {
+     "name": "ticks",
+     "at": 0,
+     "gain": 1
+    }
+   ]
+  },
+  {
+   "scene": "school",
+   "at": "twist-0.1",
+   "build": {
+    "view": "clock",
+    "from": 0,
+    "hours": 7
+   },
+   "transition": {
+    "type": "whip",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.2,
+     "gain": 0.6
+    },
+    {
+     "name": "clock_fast",
+     "at": 0,
+     "gain": 0.6
+    }
+   ]
+  },
+  {
+   "scene": "globe",
+   "at": "why-0.1",
+   "build": {
+    "lat": 51.5,
+    "lon": -0.1,
+    "label": "London"
+   },
+   "transition": {
+    "type": "smoke",
+    "dur": 0.5
+   },
+   "sfx": [
+    {
+     "name": "globe_spin",
+     "at": 0,
+     "gain": 0.6
+    }
+   ]
+  },
+  {
+   "scene": "letter",
+   "at": "why:6",
+   "build": {
+    "view": "read",
+    "lines": [
+     [
+      "September 1752",
+      0.2,
+      84
+     ],
+     [
+      "1   2   14   15   16",
+      0.42,
+      92,
+      "#8e1c17"
+     ],
+     [
+      "eleven days removed",
+      0.6,
+      70
+     ]
+    ]
+   },
+   "transition": {
+    "type": "whip",
+    "dur": 0.24
+   },
+   "sfx": [
+    {
+     "name": "paper",
+     "at": 0.05,
+     "gain": 1
+    }
+   ]
+  },
+  {
+   "scene": "book",
+   "at": "why:end+0.1",
+   "build": {
+    "left": "Forgotten",
+    "right": "Chapters",
+    "sub": [
+     "Britain",
+     "1752"
+    ],
+    "diorama": false,
+    "plate": [
+     "2 Sept",
+     "14 Sept"
+    ]
+   },
+   "transition": {
+    "type": "smoke",
+    "dur": 0.5
+   },
+   "sfx": [
+    {
+     "name": "impact",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "at": "twist",
+   "until": "twist:end+0.3",
+   "y": 290,
+   "lines": [
+    {
+     "t": "11 DAYS",
+     "size": 170,
+     "hot": true
+    },
+    {
+     "t": "DISAPPEARED",
+     "size": 112
+    }
+   ]
+  }
+ ],
+ "music": {
+  "bpm": 96,
+  "root": 38,
+  "seed": 3,
+  "intensity": [
+   [
+    0,
+    0.45
+   ],
+   [
+    "why",
+    0.6
+   ],
+   [
+    "end",
+    0.4
+   ]
+  ],
+  "silence": []
+ },
+ "thumbnail": {
+  "time": 1.2,
+  "shot": {
+   "scene": "globe",
+   "build": {
+    "lat": 51.5,
+    "lon": -0.1,
+    "label": "London"
+   },
+   "params": {}
+  },
+  "lines": [
+   {
+    "t": "11 DAYS",
+    "size": 170,
+    "hot": true
+   },
+   {
+    "t": "VANISHED",
+    "size": 140
+   }
+  ],
+  "y": 215
+ }
+}

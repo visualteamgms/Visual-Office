@@ -1,0 +1,978 @@
+{
+ "topic": "Would you survive Pompeii",
+ "template": "soothing-history",
+ "explicit": true,
+ "episode": 8,
+ "slug": "pompeii",
+ "title": "Would You Survive Pompeii?",
+ "series": "Would You Survive?",
+ "voice": {
+  "engine": "recorded",
+  "file": "assets/voices/pompeii_clyde.mp3",
+  "tone": "human",
+  "gaps": {
+   "look": 0.3,
+   "pomp": 0.5,
+   "next": 0.75,
+   "stones": 0.9,
+   "inst": 1.15,
+   "mist": 0.4,
+   "roofs": 1.0,
+   "worse": 0.95,
+   "morn": 0.85
+  },
+  "credit": "ElevenLabs, voice Clyde (wyWA56cQNU2KqUW4eCsI), model eleven_v4"
+ },
+ "lead": 0.05,
+ "duration": {
+  "min": 37,
+  "max": 43,
+  "tail": 2.1
+ },
+ "pace": {
+  "min": 105,
+  "max": 158
+ },
+ "narration": [
+  {
+   "id": "look",
+   "text": "Imagine looking out your window and seeing a fucking mountain explode.",
+   "pause": 0,
+   "emphasis": [
+    "your",
+    "window",
+    "mountain",
+    "explode."
+   ]
+  },
+  {
+   "id": "pomp",
+   "text": "You're in Pompeii, nearly two thousand years ago.",
+   "pause": 0,
+   "emphasis": [
+    "You're",
+    "Pompeii,"
+   ]
+  },
+  {
+   "id": "next",
+   "text": "What you do next could decide if you fucking survive.",
+   "pause": 0,
+   "emphasis": [
+    "you",
+    "do",
+    "next",
+    "survive."
+   ]
+  },
+  {
+   "id": "stones",
+   "text": "Stones start raining from the fucking sky.",
+   "pause": 0,
+   "emphasis": [
+    "Stones",
+    "raining"
+   ]
+  },
+  {
+   "id": "inst",
+   "text": "First instinct? Fuck that, hide inside.",
+   "pause": 0,
+   "emphasis": [
+    "Fuck",
+    "that,",
+    "hide",
+    "inside."
+   ]
+  },
+  {
+   "id": "mist",
+   "text": "Could be a deadly fucking mistake.",
+   "pause": 0,
+   "emphasis": [
+    "deadly",
+    "mistake."
+   ]
+  },
+  {
+   "id": "roofs",
+   "text": "Roofs start collapsing.",
+   "pause": 0,
+   "emphasis": [
+    "Roofs",
+    "collapsing."
+   ]
+  },
+  {
+   "id": "worse",
+   "text": "Shit's about to get much worse.",
+   "pause": 0,
+   "emphasis": [
+    "much",
+    "worse."
+   ]
+  },
+  {
+   "id": "morn",
+   "text": "By morning, scorching gas and ash sweep the fucking city.",
+   "pause": 0,
+   "emphasis": [
+    "morning,",
+    "scorching",
+    "gas",
+    "ash"
+   ]
+  },
+  {
+   "id": "so",
+   "text": "So… would you stay, or would you fucking run?",
+   "pause": 0,
+   "emphasis": [
+    "you",
+    "stay,",
+    "run?"
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "scene": "domus",
+   "at": 0,
+   "build": {},
+   "params": {
+    "view": "hook"
+   },
+   "sfx": [
+    {
+     "name": "vesuvius",
+     "at": 0,
+     "gain": 0.5
+    },
+    {
+     "name": "shutters",
+     "at": 0.35,
+     "gain": 0.4,
+     "knock": 0.9
+    },
+    {
+     "name": "scatter_birds",
+     "at": 0.35,
+     "gain": 0.5
+    },
+    {
+     "name": "dust",
+     "at": 0.9,
+     "gain": 0.35
+    }
+   ]
+  },
+  {
+   "scene": "domus",
+   "at": "look:8-0.1",
+   "build": {},
+   "params": {
+    "view": "boom"
+   },
+   "sfx": [
+    {
+     "name": "vesuvius",
+     "at": 0,
+     "gain": 0.85
+    },
+    {
+     "name": "scatter_birds",
+     "at": 0.1,
+     "gain": 0.35
+    },
+    {
+     "name": "rattle",
+     "at": 0.1,
+     "gain": 0.14
+    },
+    {
+     "name": "thunder",
+     "at": 0.5,
+     "gain": 0.35
+    }
+   ]
+  },
+  {
+   "scene": "via",
+   "at": "pomp-0.35",
+   "build": {},
+   "params": {
+    "view": "crowd",
+    "drop": 0.5
+   },
+   "sfx": [
+    {
+     "name": "market",
+     "at": 0,
+     "gain": 0.55
+    },
+    {
+     "name": "cobble_steps",
+     "at": 0,
+     "gain": 0.25,
+     "n": 3,
+     "until": 0.9
+    },
+    {
+     "name": "crowd_gasp",
+     "at": 0.5,
+     "gain": 0.16
+    },
+    {
+     "name": "pot_break",
+     "at": 0.88,
+     "gain": 0.5
+    },
+    {
+     "name": "vesuvius",
+     "at": 0,
+     "gain": 0.4
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "dur": 0.2
+   }
+  },
+  {
+   "scene": "via",
+   "at": "pomp:3-0.1",
+   "build": {},
+   "params": {
+    "view": "thief"
+   },
+   "sfx": [
+    {
+     "name": "market",
+     "at": 0,
+     "gain": 0.35
+    },
+    {
+     "name": "emu_walk",
+     "at": 0.05,
+     "gain": 0.12,
+     "period": 0.24
+    },
+    {
+     "name": "sparkle",
+     "at": 1.45,
+     "gain": 0.16
+    },
+    {
+     "name": "vesuvius",
+     "at": 0,
+     "gain": 0.4
+    }
+   ]
+  },
+  {
+   "scene": "domus",
+   "at": "next-0.15",
+   "build": {
+    "door": true
+   },
+   "params": {
+    "view": "choose",
+    "turn": 1.35
+   },
+   "sfx": [
+    {
+     "name": "fire",
+     "at": 0,
+     "gain": 0.12
+    },
+    {
+     "name": "whoosh",
+     "at": 1.35,
+     "gain": 0.16
+    },
+    {
+     "name": "run",
+     "at": 1.6,
+     "gain": 0.2
+    },
+    {
+     "name": "market",
+     "at": 1.3,
+     "gain": 0.3
+    },
+    {
+     "name": "vesuvius",
+     "at": 0,
+     "gain": 0.35
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "dur": 0.2
+   }
+  },
+  {
+   "scene": "via",
+   "at": "stones-0.25",
+   "build": {
+    "m": "ash"
+   },
+   "params": {
+    "view": "rain"
+   },
+   "sfx": [
+    {
+     "name": "pumice",
+     "at": 0,
+     "gain": 0.5
+    },
+    {
+     "name": "vesuvius",
+     "at": 0,
+     "gain": 0.6
+    },
+    {
+     "name": "ash_wind",
+     "at": 0,
+     "gain": 0.3
+    },
+    {
+     "name": "run",
+     "at": 0.1,
+     "gain": 0.16
+    }
+   ],
+   "transition": {
+    "type": "smoke",
+    "dur": 0.3
+   }
+  },
+  {
+   "scene": "via",
+   "at": "stones:5-0.1",
+   "build": {
+    "m": "ash"
+   },
+   "params": {
+    "view": "catch",
+    "hit": 0.6
+   },
+   "sfx": [
+    {
+     "name": "pumice",
+     "at": 0,
+     "gain": 0.35,
+     "rate": 22
+    },
+    {
+     "name": "catch",
+     "at": 0.58,
+     "gain": 0.6
+    },
+    {
+     "name": "ash_wind",
+     "at": 0,
+     "gain": 0.3
+    }
+   ]
+  },
+  {
+   "scene": "via",
+   "at": "inst-0.25",
+   "build": {
+    "m": "ash"
+   },
+   "params": {
+    "view": "pillows"
+   },
+   "sfx": [
+    {
+     "name": "pumice",
+     "at": 0,
+     "gain": 0.4
+    },
+    {
+     "name": "run",
+     "at": 0,
+     "gain": 0.35
+    },
+    {
+     "name": "ash_wind",
+     "at": 0,
+     "gain": 0.25
+    },
+    {
+     "name": "boing",
+     "at": 0.45,
+     "gain": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "domus",
+   "at": "inst:2-0.08",
+   "build": {},
+   "params": {
+    "view": "shut",
+    "k": 0.8,
+    "shutAt": 0.9
+   },
+   "sfx": [
+    {
+     "name": "shutters",
+     "at": 0.05,
+     "gain": 0.6,
+     "knock": 0.85
+    },
+    {
+     "name": "pumice",
+     "at": 0,
+     "gain": 0.22
+    },
+    {
+     "name": "pumice_indoors",
+     "at": 0.9,
+     "gain": 0.35
+    },
+    {
+     "name": "fire",
+     "at": 0.6,
+     "gain": 0.14
+    }
+   ]
+  },
+  {
+   "scene": "domus",
+   "at": "inst:5+0.72",
+   "build": {},
+   "params": {
+    "view": "sip",
+    "k": 0.8,
+    "dust": "@mist:3-0.02"
+   },
+   "sfx": [
+    {
+     "name": "pumice_indoors",
+     "at": 0,
+     "gain": 0.35
+    },
+    {
+     "name": "fire",
+     "at": 0,
+     "gain": 0.16
+    },
+    {
+     "name": "dust",
+     "at": "@mist:3-0.1",
+     "gain": 0.5
+    },
+    {
+     "name": "beam_creak",
+     "at": "@mist:3-0.3",
+     "gain": 0.3,
+     "len": 1.1
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "dur": 0.24
+   }
+  },
+  {
+   "scene": "domus",
+   "at": "mist:5-0.06",
+   "build": {},
+   "params": {
+    "view": "ceiling",
+    "k": 0.8
+   },
+   "sfx": [
+    {
+     "name": "beam_creak",
+     "at": 0,
+     "gain": 0.55,
+     "len": 1.2
+    },
+    {
+     "name": "dust",
+     "at": 0.2,
+     "gain": 0.45
+    },
+    {
+     "name": "pumice_indoors",
+     "at": 0,
+     "gain": 0.35
+    }
+   ]
+  },
+  {
+   "scene": "cutaway",
+   "at": "roofs-0.25",
+   "build": {},
+   "params": {
+    "fall": "@roofs:2-0.02"
+   },
+   "sfx": [
+    {
+     "name": "pumice",
+     "at": 0,
+     "gain": 0.55,
+     "rate": 70
+    },
+    {
+     "name": "beam_creak",
+     "at": 0.05,
+     "gain": 0.45,
+     "len": 1.0
+    },
+    {
+     "name": "roof_fall",
+     "at": "@roofs:2-0.02",
+     "gain": 0.62
+    },
+    {
+     "name": "pot_break",
+     "at": "@roofs:2+0.5",
+     "gain": 0.25
+    },
+    {
+     "name": "dust",
+     "at": "@roofs:2+1.3",
+     "gain": 0.3
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "dur": 0.2
+   }
+  },
+  {
+   "scene": "via",
+   "at": "worse:3-0.1",
+   "build": {
+    "m": "flee"
+   },
+   "params": {
+    "view": "flee"
+   },
+   "sfx": [
+    {
+     "name": "run",
+     "at": 0,
+     "gain": 0.5
+    },
+    {
+     "name": "pumice",
+     "at": 0,
+     "gain": 0.35
+    },
+    {
+     "name": "ash_wind",
+     "at": 0,
+     "gain": 0.4
+    },
+    {
+     "name": "vesuvius",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "scene": "vesuvio",
+   "at": "worse:end+0.5",
+   "build": {},
+   "params": {
+    "view": "night",
+    "fall": 1.0
+   },
+   "sfx": [
+    {
+     "name": "vesuvius",
+     "at": 0,
+     "gain": 0.9
+    },
+    {
+     "name": "clock_fast",
+     "at": 0.1,
+     "gain": 0.07
+    },
+    {
+     "name": "ash_wind",
+     "at": 0,
+     "gain": 0.25
+    },
+    {
+     "name": "explosion_far",
+     "at": 1.3,
+     "gain": 0.2
+    }
+   ],
+   "transition": {
+    "type": "smoke",
+    "dur": 0.3
+   }
+  },
+  {
+   "scene": "vesuvio",
+   "at": "morn:2-0.1",
+   "build": {},
+   "params": {
+    "view": "flow"
+   },
+   "sfx": [
+    {
+     "name": "current",
+     "at": 0,
+     "gain": 0.75
+    },
+    {
+     "name": "ash_wind",
+     "at": 0,
+     "gain": 0.3
+    }
+   ]
+  },
+  {
+   "scene": "via",
+   "at": "morn:7-0.35",
+   "build": {
+    "m": "dawn"
+   },
+   "params": {
+    "view": "engulf",
+    "len": 1.75
+   },
+   "sfx": [
+    {
+     "name": "current",
+     "at": 0,
+     "gain": 1.0
+    },
+    {
+     "name": "ash_wind",
+     "at": 0,
+     "gain": 0.5
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "dur": 0.16
+   }
+  },
+  {
+   "scene": "via",
+   "at": "so-0.72",
+   "build": {
+    "m": "dawn"
+   },
+   "params": {
+    "view": "engulf",
+    "len": 1.75,
+    "rev": 1.65,
+    "rate": 5
+   },
+   "sfx": [
+    {
+     "name": "rewind",
+     "at": 0,
+     "gain": 0.55
+    }
+   ]
+  },
+  {
+   "scene": "cutaway",
+   "at": "so-0.48",
+   "build": {},
+   "params": {
+    "fall": 1.0,
+    "rev": 2.1,
+    "rate": 7
+   },
+   "sfx": []
+  },
+  {
+   "scene": "via",
+   "at": "so-0.24",
+   "build": {
+    "m": "ash"
+   },
+   "params": {
+    "view": "rain",
+    "rev": 2.0,
+    "rate": 6
+   },
+   "sfx": []
+  },
+  {
+   "scene": "domus",
+   "at": "so+0.0",
+   "build": {
+    "door": true
+   },
+   "params": {
+    "view": "end"
+   },
+   "sfx": [
+    {
+     "name": "market",
+     "at": 0,
+     "gain": 0.28
+    },
+    {
+     "name": "vesuvius",
+     "at": 0,
+     "gain": 0.3
+    },
+    {
+     "name": "cobble_steps",
+     "at": 0,
+     "gain": 0.25,
+     "n": 3
+    },
+    {
+     "name": "fire",
+     "at": 0,
+     "gain": 0.1
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "dur": 0.14
+   }
+  },
+  {
+   "scene": "domus",
+   "at": "end-1.55",
+   "build": {},
+   "params": {
+    "view": "loop"
+   },
+   "sfx": [
+    {
+     "name": "shutters",
+     "at": 0.1,
+     "gain": 0.5,
+     "knock": 3
+    },
+    {
+     "name": "vesuvius",
+     "at": 0.2,
+     "gain": 0.5
+    }
+   ],
+   "loopIn": true,
+   "transition": {
+    "type": "fade",
+    "dur": 0.24
+   }
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "at": "pomp:2-0.05",
+   "until": "pomp:6+0.1",
+   "y": 95,
+   "lines": [
+    {
+     "t": "POMPEII",
+     "size": 170,
+     "at": 0,
+     "color": "#ffd05a"
+    },
+    {
+     "t": "AD 79",
+     "size": 120,
+     "at": 0.25,
+     "color": "#fff6e2"
+    }
+   ]
+  },
+  {
+   "kind": "title",
+   "at": "next-0.02",
+   "until": "stones-0.35",
+   "y": 110,
+   "lines": [
+    {
+     "t": "STAY HOME",
+     "size": 130,
+     "at": 0,
+     "color": "#fff6e2"
+    },
+    {
+     "t": "OR",
+     "size": 84,
+     "at": 0.95,
+     "color": "#ffd05a"
+    },
+    {
+     "t": "RUN?",
+     "size": 170,
+     "at": 1.3,
+     "color": "#ff6a4d"
+    }
+   ]
+  },
+  {
+   "kind": "title",
+   "at": "roofs:end-0.05",
+   "until": "worse:3-0.2",
+   "y": 95,
+   "lines": [
+    {
+     "t": "UP TO 3 METRES",
+     "size": 104,
+     "at": 0,
+     "color": "#ffd05a"
+    },
+    {
+     "t": "OF DEBRIS",
+     "size": 118,
+     "at": 0.2,
+     "color": "#fff6e2"
+    }
+   ]
+  },
+  {
+   "kind": "title",
+   "at": "morn:2",
+   "until": "morn:7-0.2",
+   "y": 95,
+   "lines": [
+    {
+     "t": "PYROCLASTIC",
+     "size": 106,
+     "at": 0,
+     "color": "#ff6a4d"
+    },
+    {
+     "t": "FLOW",
+     "size": 150,
+     "at": 0.15,
+     "color": "#fff6e2"
+    }
+   ]
+  },
+  {
+   "kind": "title",
+   "at": "so:1-0.08",
+   "until": "end-1.6",
+   "y": 95,
+   "lines": [
+    {
+     "t": "WOULD YOU STAY?",
+     "size": 83,
+     "at": 0,
+     "color": "#fff6e2"
+    },
+    {
+     "t": "OR RUN?",
+     "size": 165,
+     "at": "@so:5",
+     "color": "#ffd05a"
+    }
+   ]
+  }
+ ],
+ "subtitles": {
+  "colors": {
+   "deadly": "#ff6a4d",
+   "mistake": "#ff6a4d",
+   "collapsing": "#ff6a4d",
+   "scorching": "#ff6a4d",
+   "gas": "#ff6a4d",
+   "ash": "#ff6a4d",
+   "worse": "#ff6a4d"
+  }
+ },
+ "music": {
+  "style": "epic",
+  "bpm": 128,
+  "seed": 8,
+  "sections": [
+   [
+    0,
+    "ignite"
+   ],
+   [
+    "look:8-0.1",
+    "blast"
+   ],
+   [
+    "pomp-0.35",
+    "march"
+   ],
+   [
+    "next-0.15",
+    "choice"
+   ],
+   [
+    "stones-0.25",
+    "assault"
+   ],
+   [
+    "inst:2-0.08",
+    "hide"
+   ],
+   [
+    "mist:5-0.06",
+    "choice"
+   ],
+   [
+    "roofs-0.25",
+    "assault"
+   ],
+   [
+    "worse:3-0.1",
+    "run"
+   ],
+   [
+    "morn:2-0.1",
+    "doom"
+   ],
+   [
+    "so-0.72",
+    "question"
+   ]
+  ],
+  "silence": [
+   [
+    "inst:5+0.9",
+    "mist-0.1"
+   ]
+  ]
+ },
+ "mix": {
+  "sfx": 0.5,
+  "music": 0.42,
+  "duckMusic": 0.72
+ },
+ "thumbnail": {
+  "time": 1.0,
+  "kind": "title",
+  "y": 80,
+  "shot": {
+   "scene": "domus",
+   "build": {},
+   "params": {
+    "view": "thumb"
+   }
+  },
+  "lines": [
+   {
+    "t": "WOULD YOU",
+    "size": 140,
+    "at": 0,
+    "color": "#fff6e2"
+   },
+   {
+    "t": "SURVIVE?",
+    "size": 185,
+    "at": 0.05,
+    "color": "#ffd05a"
+   }
+  ]
+ }
+}

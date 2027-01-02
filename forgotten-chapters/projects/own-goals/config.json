@@ -1,0 +1,824 @@
+{
+ "topic": "Bermuda Triangle",
+ "template": "soothing-history",
+ "explicit": true,
+ "voice": {
+  "engine": "pocket",
+  "reference": "assets/voices/vctk_p254.wav",
+  "takes": 7,
+  "pitch": 88,
+  "tone": "human",
+  "rate": 2.5,
+  "ceiling": 2.95
+ },
+ "duration": {
+  "min": 38,
+  "max": 43,
+  "tail": 1.6
+ },
+ "lead": 0.12,
+ "episode": 4,
+ "slug": "own-goals",
+ "title": "The Football Team That Lost 149-0",
+ "pace": {
+  "min": 138,
+  "max": 158
+ },
+ "narration": [
+  {
+   "id": "hook",
+   "text": "Fuck me, this football team scored 149 goals in one match.",
+   "say": "Fuck me, this football team scored a hundred and forty-nine goals in one match.",
+   "pause": 0.35,
+   "emphasis": [
+    "Fuck",
+    "149",
+    "goals"
+   ],
+   "spokenCounts": {
+    "149": 5
+   }
+  },
+  {
+   "id": "lost",
+   "text": "And somehow, they still fucking lost.",
+   "pause": 0.45,
+   "emphasis": [
+    "still",
+    "fucking",
+    "lost."
+   ]
+  },
+  {
+   "id": "own",
+   "text": "Because every single fucking goal was scored against themselves.",
+   "pause": 0.45,
+   "emphasis": [
+    "fucking",
+    "against",
+    "themselves."
+   ]
+  },
+  {
+   "id": "why",
+   "text": "But why the fuck would anyone do that?",
+   "pause": 0.5,
+   "emphasis": [
+    "why",
+    "fuck"
+   ]
+  },
+  {
+   "id": "where",
+   "text": "In 2002, a team in Madagascar decided to protest against refereeing they thought was complete bullshit.",
+   "say": "In two thousand and two, a team in Madagascar decided to protest against refereeing they thought was complete bullshit.",
+   "pause": 0.35,
+   "emphasis": [
+    "Madagascar",
+    "bullshit."
+   ],
+   "spokenCounts": {
+    "2002,": 4
+   }
+  },
+  {
+   "id": "plan",
+   "text": "So every time they kicked off, they just turned around and scored another fucking own goal.",
+   "pause": 0.35,
+   "emphasis": [
+    "own",
+    "goal.",
+    "fucking"
+   ]
+  },
+  {
+   "id": "watch",
+   "text": "Their opponents could only stand there and watch this shit.",
+   "pause": 0.35,
+   "emphasis": [
+    "watch",
+    "shit."
+   ]
+  },
+  {
+   "id": "final",
+   "text": "By full-time, it was 149 fucking nil.",
+   "say": "By full-time, it was a hundred and forty-nine fucking nil.",
+   "pause": 0.45,
+   "emphasis": [
+    "149",
+    "fucking",
+    "nil."
+   ],
+   "spokenCounts": {
+    "149": 5,
+    "full-time,": 2
+   }
+  },
+  {
+   "id": "coach",
+   "text": "Their coach got a 3-year fucking ban.",
+   "pause": 0.3,
+   "emphasis": [
+    "3-year",
+    "fucking",
+    "ban."
+   ],
+   "say": "Their coach got a three-year fucking ban.",
+   "spokenCounts": {
+    "3-year": 2
+   }
+  },
+  {
+   "id": "four",
+   "text": "And four players were suspended.",
+   "pause": 0,
+   "emphasis": [
+    "suspended."
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "scene": "football",
+   "at": 0,
+   "build": {
+    "act": "hook"
+   },
+   "params": {},
+   "sfx": [
+    {
+     "name": "stadium_bed",
+     "at": 0,
+     "gain": 0.32
+    },
+    {
+     "name": "ball_kick",
+     "at": 0.12,
+     "gain": 0.8
+    },
+    {
+     "name": "net_swish",
+     "at": 0.54,
+     "gain": 0.7
+    },
+    {
+     "name": "crowd_gasp",
+     "at": 0.62,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "scene": "football",
+   "at": "hook:6-0.1",
+   "build": {
+    "act": "stare"
+   },
+   "params": {},
+   "sfx": [
+    {
+     "name": "stadium_bed",
+     "at": 0,
+     "gain": 0.25
+    },
+    {
+     "name": "soft_mark",
+     "at": 1.45,
+     "gain": 0.35,
+     "f": 330
+    }
+   ]
+  },
+  {
+   "scene": "football",
+   "at": "lost-0.15",
+   "build": {
+    "act": "walk"
+   },
+   "params": {},
+   "sfx": [
+    {
+     "name": "stadium_bed",
+     "at": 0,
+     "gain": 0.32
+    },
+    {
+     "name": "grass_steps",
+     "at": 0,
+     "gain": 0.35
+    }
+   ]
+  },
+  {
+   "scene": "football",
+   "at": "own-0.2",
+   "build": {
+    "act": "over"
+   },
+   "params": {},
+   "transition": {
+    "type": "whip",
+    "dur": 0.24
+   },
+   "sfx": [
+    {
+     "name": "stadium_bed",
+     "at": 0,
+     "gain": 0.32
+    },
+    {
+     "name": "whoosh",
+     "at": -0.12,
+     "gain": 0.3
+    },
+    {
+     "name": "ball_kick",
+     "at": 0.0,
+     "gain": 0.4
+    },
+    {
+     "name": "ball_kick",
+     "at": 1.42,
+     "gain": 0.8
+    },
+    {
+     "name": "net_swish",
+     "at": 1.92,
+     "gain": 0.7
+    },
+    {
+     "name": "crowd_gasp",
+     "at": 2.0,
+     "gain": 0.35
+    }
+   ]
+  },
+  {
+   "scene": "football",
+   "at": "why-0.25",
+   "build": {
+    "act": "why"
+   },
+   "params": {},
+   "sfx": [
+    {
+     "name": "stadium_bed",
+     "at": 0,
+     "gain": 0.16
+    }
+   ]
+  },
+  {
+   "scene": "earth",
+   "at": "where-0.25",
+   "build": {
+    "act": "madagascar"
+   },
+   "params": {},
+   "transition": {
+    "type": "zoom",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "name": "globe_spin",
+     "at": 0.05,
+     "gain": 0.4
+    },
+    {
+     "name": "soft_mark",
+     "at": 1.25,
+     "gain": 0.5,
+     "f": 392
+    },
+    {
+     "name": "soft_mark",
+     "at": 1.75,
+     "gain": 0.4,
+     "f": 587
+    }
+   ]
+  },
+  {
+   "scene": "football",
+   "at": "where:6-0.1",
+   "build": {
+    "act": "ref"
+   },
+   "params": {},
+   "transition": {
+    "type": "whip",
+    "dur": 0.24
+   },
+   "sfx": [
+    {
+     "name": "stadium_bed",
+     "at": 0,
+     "gain": 0.32
+    },
+    {
+     "name": "whoosh",
+     "at": -0.12,
+     "gain": 0.3
+    },
+    {
+     "name": "ref_whistle",
+     "at": 0.12,
+     "gain": 0.42,
+     "len": 0.75
+    }
+   ]
+  },
+  {
+   "scene": "football",
+   "at": "where:10-0.1",
+   "build": {
+    "act": "huddle"
+   },
+   "params": {},
+   "sfx": [
+    {
+     "name": "stadium_bed",
+     "at": 0,
+     "gain": 0.22
+    },
+    {
+     "name": "cloth",
+     "at": 0.1,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "scene": "football",
+   "at": "plan-0.05",
+   "build": {
+    "act": "kickoff"
+   },
+   "params": {},
+   "sfx": [
+    {
+     "name": "stadium_bed",
+     "at": 0,
+     "gain": 0.32
+    },
+    {
+     "name": "ref_whistle",
+     "at": 0.0,
+     "gain": 0.26,
+     "len": 0.3
+    },
+    {
+     "name": "ball_kick",
+     "at": 0.16,
+     "gain": 0.7
+    }
+   ]
+  },
+  {
+   "scene": "football",
+   "at": "plan:4+0.25",
+   "build": {
+    "act": "turn"
+   },
+   "params": {
+    "n": 0
+   },
+   "sfx": [
+    {
+     "name": "stadium_bed",
+     "at": 0,
+     "gain": 0.32
+    },
+    {
+     "name": "grass_steps",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "scene": "football",
+   "at": "plan:8-0.1",
+   "build": {
+    "act": "net"
+   },
+   "params": {},
+   "sfx": [
+    {
+     "name": "stadium_bed",
+     "at": 0,
+     "gain": 0.32
+    },
+    {
+     "name": "ball_kick",
+     "at": 0.12,
+     "gain": 0.8
+    },
+    {
+     "name": "net_swish",
+     "at": 0.46,
+     "gain": 0.8
+    },
+    {
+     "name": "score_roll",
+     "at": 0.5,
+     "gain": 0.35,
+     "n": 1
+    }
+   ]
+  },
+  {
+   "scene": "football",
+   "at": "plan:11-0.15",
+   "build": {
+    "act": "front"
+   },
+   "params": {
+    "from": 1,
+    "to": 12
+   },
+   "sfx": [
+    {
+     "name": "stadium_bed",
+     "at": 0,
+     "gain": 0.32
+    },
+    {
+     "name": "ball_kick",
+     "at": 0.14,
+     "gain": 0.8
+    },
+    {
+     "name": "net_swish",
+     "at": 0.44,
+     "gain": 0.7
+    },
+    {
+     "name": "score_roll",
+     "at": 0.05,
+     "gain": 0.4,
+     "n": 8
+    }
+   ]
+  },
+  {
+   "scene": "football",
+   "at": "plan:12+0.1",
+   "build": {
+    "act": "front"
+   },
+   "params": {
+    "from": 12,
+    "to": 37,
+    "side": -1,
+    "y1": 1.5,
+    "ph": 9
+   },
+   "sfx": [
+    {
+     "name": "stadium_bed",
+     "at": 0,
+     "gain": 0.32
+    },
+    {
+     "name": "ball_kick",
+     "at": 0.14,
+     "gain": 0.8
+    },
+    {
+     "name": "net_swish",
+     "at": 0.44,
+     "gain": 0.7
+    },
+    {
+     "name": "score_roll",
+     "at": 0.05,
+     "gain": 0.4,
+     "n": 10
+    }
+   ]
+  },
+  {
+   "scene": "football",
+   "at": "plan:14-0.05",
+   "build": {
+    "act": "board"
+   },
+   "params": {
+    "steps": [
+     [
+      0,
+      37
+     ],
+     [
+      0.45,
+      68
+     ],
+     [
+      0.96,
+      100
+     ],
+     [
+      1,
+      100
+     ]
+    ]
+   },
+   "sfx": [
+    {
+     "name": "stadium_bed",
+     "at": 0,
+     "gain": 0.32
+    },
+    {
+     "name": "score_roll",
+     "at": 0,
+     "gain": 0.55,
+     "n": 16
+    }
+   ]
+  },
+  {
+   "scene": "football",
+   "at": "watch:1",
+   "build": {
+    "act": "watch"
+   },
+   "params": {},
+   "sfx": [
+    {
+     "name": "stadium_bed",
+     "at": 0,
+     "gain": 0.2
+    }
+   ]
+  },
+  {
+   "scene": "football",
+   "at": "final-0.25",
+   "build": {
+    "act": "final"
+   },
+   "params": {
+    "hit": "@final:4-0.05"
+   },
+   "sfx": [
+    {
+     "name": "stadium_bed",
+     "at": 0,
+     "gain": 0.32
+    },
+    {
+     "name": "ref_whistle",
+     "at": 0.05,
+     "gain": 0.45,
+     "len": 1.0,
+     "triple": 1
+    },
+    {
+     "name": "score_roll",
+     "at": "@final:4-0.05",
+     "gain": 0.6,
+     "n": 1
+    },
+    {
+     "name": "crowd_gasp",
+     "at": "@final:4+0.05",
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "scene": "football",
+   "at": "coach-0.2",
+   "build": {
+    "act": "letter"
+   },
+   "params": {
+    "hit": "@coach:4"
+   },
+   "transition": {
+    "type": "fade",
+    "dur": 0.24
+   },
+   "sfx": [
+    {
+     "name": "paper",
+     "at": 0.0,
+     "gain": 0.6
+    },
+    {
+     "name": "stamp_thud",
+     "at": "@coach:4",
+     "gain": 0.95
+    }
+   ]
+  },
+  {
+   "scene": "football",
+   "at": "four-0.1",
+   "build": {
+    "act": "four"
+   },
+   "params": {
+    "out": [
+     "@four:1",
+     "@four:1+0.28",
+     "@four:1+0.56",
+     "@four:1+0.84"
+    ]
+   },
+   "sfx": [
+    {
+     "name": "light_off",
+     "at": "@four:1",
+     "gain": 0.5
+    },
+    {
+     "name": "light_off",
+     "at": "@four:1+0.28",
+     "gain": 0.5
+    },
+    {
+     "name": "light_off",
+     "at": "@four:1+0.56",
+     "gain": 0.5
+    },
+    {
+     "name": "light_off",
+     "at": "@four:1+0.84",
+     "gain": 0.55
+    }
+   ]
+  },
+  {
+   "scene": "football",
+   "at": "four:end+0.15",
+   "build": {
+    "act": "hook"
+   },
+   "params": {
+    "loop": true
+   },
+   "transition": {
+    "type": "whip",
+    "dur": 0.24
+   },
+   "sfx": [
+    {
+     "name": "stadium_bed",
+     "at": 0,
+     "gain": 0.32
+    },
+    {
+     "name": "whoosh",
+     "at": -0.12,
+     "gain": 0.3
+    },
+    {
+     "name": "net_swish",
+     "at": 0.62,
+     "gain": 0.3
+    },
+    {
+     "name": "grass_steps",
+     "at": 0.3,
+     "gain": 0.4
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "at": "lost-0.05",
+   "until": "own-0.2",
+   "y": 190,
+   "lines": [
+    {
+     "t": "149 GOALS",
+     "size": 130,
+     "at": 0,
+     "hot": true
+    },
+    {
+     "t": "STILL LOST?!",
+     "size": 108,
+     "at": "@lost:3",
+     "hot": false
+    }
+   ]
+  },
+  {
+   "kind": "title",
+   "at": "why:1-0.05",
+   "until": "where-0.3",
+   "y": 210,
+   "lines": [
+    {
+     "t": "BUT WHY?",
+     "size": 146,
+     "at": 0,
+     "hot": true
+    }
+   ]
+  },
+  {
+   "kind": "title",
+   "at": "where:2+0.1",
+   "until": "where:6-0.15",
+   "y": 230,
+   "lines": [
+    {
+     "t": "MADAGASCAR",
+     "size": 116,
+     "at": 0,
+     "hot": true
+    },
+    {
+     "t": "31 OCTOBER 2002",
+     "size": 82,
+     "at": 0.3,
+     "hot": false
+    }
+   ]
+  },
+  {
+   "kind": "title",
+   "at": "four:3",
+   "until": "four:end+0.12",
+   "y": 280,
+   "lines": [
+    {
+     "t": "SUSPENDED",
+     "size": 124,
+     "at": 0,
+     "hot": true
+    }
+   ]
+  }
+ ],
+ "music": {
+  "sections": [
+   [
+    0,
+    "curious"
+   ],
+   [
+    "why-0.25",
+    "mystery"
+   ],
+   [
+    "where:6-0.1",
+    "warm"
+   ],
+   [
+    "plan-0.05",
+    "motion"
+   ],
+   [
+    "watch:1",
+    "curious"
+   ],
+   [
+    "final-0.25",
+    "finale"
+   ],
+   [
+    "four-0.1",
+    "wistful"
+   ]
+  ]
+ },
+ "mix": {
+  "sfx": 0.5
+ },
+ "thumbnail": {
+  "time": 0.5,
+  "kind": "title",
+  "shot": {
+   "scene": "football",
+   "build": {
+    "act": "hook"
+   },
+   "params": {}
+  },
+  "y": 120,
+  "w": 900,
+  "lines": [
+   {
+    "t": "149 OWN GOALS",
+    "size": 104,
+    "at": 0,
+    "hot": true
+   },
+   {
+    "t": "ON PURPOSE",
+    "size": 104,
+    "at": 0.05
+   }
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+numpy
+scipy
+soundfile
+kokoro-onnx
+sherpa-onnx
+pillow

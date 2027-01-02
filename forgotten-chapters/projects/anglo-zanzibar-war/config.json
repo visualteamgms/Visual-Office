@@ -1,0 +1,1240 @@
+{
+ "slug": "anglo-zanzibar-war",
+ "title": "The War That Lasted Less Than an Hour",
+ "topic": "The Anglo-Zanzibar War of 1896",
+ "duration": {
+  "min": 45,
+  "max": 55,
+  "tail": 2.75
+ },
+ "export": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "crf": 17,
+  "audioBitrate": "256k",
+  "loudness": -14,
+  "truePeak": -1.5
+ },
+ "branding": {
+  "channel": "Forgotten Chapters",
+  "accent": "#ffc933",
+  "ink": "#14100c",
+  "paper": "#efe2c4"
+ },
+ "voice": {
+  "engine": "kokoro",
+  "blend": {
+   "bm_lewis": 0.7,
+   "bm_george": 0.3
+  },
+  "lang": "en-gb",
+  "speed": 1.0
+ },
+ "subtitles": {
+  "maxWords": 4,
+  "maxChars": 20,
+  "fontSize": 82,
+  "y": 1330,
+  "outline": 20,
+  "highlight": "#ffd21f"
+ },
+ "narration": [
+  {
+   "id": "hook1",
+   "text": "Imagine going to school in the morning…",
+   "say": "Imagine going to school in the morning,",
+   "pause": 0.1,
+   "speed": 1.08
+  },
+  {
+   "id": "hook2",
+   "text": "and having an entire war start, and finish,",
+   "say": "and having an entire war, start, and finish,",
+   "pause": 0.1,
+   "speed": 1.0,
+   "emphasis": [
+    "entire",
+    "war"
+   ]
+  },
+  {
+   "id": "hook3",
+   "text": "before your first lesson ends.",
+   "pause": 0.35,
+   "speed": 1.03,
+   "emphasis": [
+    "first",
+    "lesson"
+   ]
+  },
+  {
+   "id": "place",
+   "text": "Well, that's almost exactly what happened in 1896.",
+   "say": "Well, that's almost exactly what happened, in eighteen ninety-six.",
+   "pause": 0.4,
+   "speed": 1.0,
+   "emphasis": [
+    "1896"
+   ]
+  },
+  {
+   "id": "death",
+   "text": "On August 25th, the Sultan of Zanzibar suddenly died.",
+   "say": "On August twenty-fifth, the Sultan of Zanzibar, suddenly died.",
+   "pause": 0.35,
+   "speed": 1.0,
+   "emphasis": [
+    "suddenly",
+    "died"
+   ]
+  },
+  {
+   "id": "khalid",
+   "text": "His cousin, Khalid, quickly seized the throne.",
+   "say": "His cousin, Khalid, quickly seized the throne.",
+   "pause": 0.3,
+   "speed": 1.0,
+   "emphasis": [
+    "seized",
+    "throne"
+   ]
+  },
+  {
+   "id": "empire",
+   "text": "But the British Empire wanted someone else in power.",
+   "pause": 0.35,
+   "speed": 1.03,
+   "emphasis": [
+    "British",
+    "Empire"
+   ]
+  },
+  {
+   "id": "ultimatum",
+   "text": "They gave Khalid until nine in the morning, on August 27th, to surrender.",
+   "say": "They gave Khalid until nine in the morning, on August twenty-seventh, to surrender.",
+   "pause": 0.75,
+   "speed": 1.03,
+   "emphasis": [
+    "nine",
+    "surrender"
+   ]
+  },
+  {
+   "id": "refused",
+   "text": "He refused.",
+   "pause": 0.75,
+   "speed": 0.86,
+   "gain": 1.12,
+   "emphasis": [
+    "He",
+    "refused"
+   ],
+   "caption": false
+  },
+  {
+   "id": "bombard",
+   "text": "British warships opened fire on his palace, destroying much of it, and forcing Khalid to flee.",
+   "pause": 0.35,
+   "speed": 1.05,
+   "gain": 1.05,
+   "emphasis": [
+    "opened",
+    "fire",
+    "destroying",
+    "flee"
+   ]
+  },
+  {
+   "id": "toll",
+   "text": "Around 500 of his people were killed or wounded.",
+   "say": "Around five hundred of his people were killed, or wounded.",
+   "pause": 0.4,
+   "speed": 1.0,
+   "emphasis": [
+    "500"
+   ]
+  },
+  {
+   "id": "over",
+   "text": "Before ten in the morning, the fighting was already over.",
+   "pause": 0.45,
+   "speed": 0.98,
+   "gain": 1.05,
+   "emphasis": [
+    "Before",
+    "ten",
+    "already",
+    "over"
+   ]
+  },
+  {
+   "id": "reveal",
+   "text": "Making it the shortest recorded war in human history.",
+   "say": "Making it, the shortest recorded war, in human history.",
+   "pause": 0,
+   "speed": 0.95,
+   "gain": 1.06,
+   "emphasis": [
+    "shortest",
+    "recorded",
+    "war"
+   ],
+   "captionY": 1490
+  }
+ ],
+ "sources": "SOURCES.md",
+ "shots": [
+  {
+   "scene": "gun",
+   "at": 0,
+   "build": {
+    "fireAt": 0.45,
+    "impact": 0.6
+   },
+   "flashes": [
+    {
+     "at": 0.45,
+     "k": 0.55
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cannon",
+     "at": 0.45,
+     "gain": 1.0
+    },
+    {
+     "name": "impact",
+     "at": 0.45,
+     "gain": 0.7
+    },
+    {
+     "name": "explosion_far",
+     "at": 1.1,
+     "gain": 0.7
+    },
+    {
+     "name": "waves",
+     "at": 0,
+     "gain": 0.35
+    }
+   ]
+  },
+  {
+   "scene": "school",
+   "at": "hook1:6-0.1",
+   "build": {
+    "view": "clock"
+   },
+   "transition": {
+    "type": "whip",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.25,
+     "gain": 0.6
+    },
+    {
+     "name": "clock_fast",
+     "at": 0,
+     "gain": 0.6
+    }
+   ]
+  },
+  {
+   "scene": "school",
+   "at": "hook2:5-0.12",
+   "build": {
+    "view": "desk",
+    "hitAt": [
+     "@hook2:7-0.05",
+     "@hook3:2"
+    ]
+   },
+   "transition": {
+    "type": "whip",
+    "dur": 0.24
+   },
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.2,
+     "gain": 0.5
+    },
+    {
+     "name": "toy_pop",
+     "at": "@hook2:7-0.2",
+     "gain": 0.8
+    },
+    {
+     "name": "blocks",
+     "at": "@hook2:7-0.05",
+     "gain": 0.8
+    },
+    {
+     "name": "toy_pop",
+     "at": "@hook3:2-0.15",
+     "gain": 0.7
+    },
+    {
+     "name": "blocks",
+     "at": "@hook3:2",
+     "gain": 0.9
+    },
+    {
+     "name": "school_bell",
+     "at": "@hook3:4-0.05",
+     "gain": 0.32
+    }
+   ]
+  },
+  {
+   "scene": "globe",
+   "at": "place-0.15",
+   "build": {
+    "lat": -6.16,
+    "lon": 39.2,
+    "label": "Zanzibar"
+   },
+   "transition": {
+    "type": "smoke",
+    "dur": 0.5
+   },
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.25,
+     "gain": 0.4
+    },
+    {
+     "name": "globe_spin",
+     "at": 0,
+     "gain": 0.6
+    },
+    {
+     "name": "riser",
+     "at": 0.9,
+     "gain": 0.4
+    }
+   ]
+  },
+  {
+   "scene": "harbour",
+   "at": "place:6-0.4",
+   "build": {
+    "view": "aerial",
+    "sky": "morning"
+   },
+   "transition": {
+    "type": "zoom",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.2,
+     "gain": 0.8
+    },
+    {
+     "name": "waves",
+     "at": 0,
+     "gain": 0.8
+    },
+    {
+     "name": "wind",
+     "at": 0,
+     "gain": 0.35
+    },
+    {
+     "name": "gulls",
+     "at": 0.4,
+     "gain": 0.3
+    }
+   ]
+  },
+  {
+   "scene": "throne",
+   "at": "death+0.1",
+   "build": {
+    "view": "empty"
+   },
+   "transition": {
+    "type": "fade",
+    "dur": 0.5
+   },
+   "sfx": [
+    {
+     "name": "wind",
+     "at": 0,
+     "gain": 0.7
+    },
+    {
+     "name": "toll",
+     "at": "@death:7-0.02",
+     "gain": 0.65
+    }
+   ]
+  },
+  {
+   "scene": "throne",
+   "at": "khalid-0.15",
+   "build": {
+    "view": "claim"
+   },
+   "sfx": [
+    {
+     "name": "footsteps",
+     "at": 0.05,
+     "gain": 0.75
+    },
+    {
+     "name": "cloth",
+     "at": 0.95,
+     "gain": 0.5
+    },
+    {
+     "name": "impact",
+     "at": "@khalid:6",
+     "gain": 0.45
+    }
+   ]
+  },
+  {
+   "scene": "gate",
+   "at": "khalid:6-0.35",
+   "build": {
+    "view": "closing"
+   },
+   "params": {
+    "shutAt": 0.72
+   },
+   "sfx": [
+    {
+     "name": "door_creak",
+     "at": 0,
+     "gain": 0.6
+    },
+    {
+     "name": "door_slam",
+     "at": 0.72,
+     "gain": 1.0
+    },
+    {
+     "name": "bar_drop",
+     "at": 0.98,
+     "gain": 0.7
+    }
+   ]
+  },
+  {
+   "scene": "harbour",
+   "at": "empire+0.02",
+   "build": {
+    "view": "fleet",
+    "sky": "gold"
+   },
+   "transition": {
+    "type": "smoke",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "name": "waves",
+     "at": 0,
+     "gain": 0.8
+    },
+    {
+     "name": "ship_horn",
+     "at": 0.15,
+     "gain": 0.5
+    },
+    {
+     "name": "engine",
+     "at": 0,
+     "gain": 0.4
+    }
+   ]
+  },
+  {
+   "scene": "letter",
+   "at": "ultimatum-0.1",
+   "build": {
+    "view": "deliver",
+    "lines": [
+     [
+      "To Sayyid Khalid bin Barghash",
+      0.13,
+      60
+     ],
+     [
+      "Haul down your flag",
+      0.32,
+      86
+     ],
+     [
+      "and leave the palace",
+      0.41,
+      86
+     ],
+     [
+      "by 9 o'clock",
+      0.53,
+      128,
+      "#8e1c17"
+     ],
+     [
+      "27th August 1896",
+      0.66,
+      66
+     ]
+    ]
+   },
+   "transition": {
+    "type": "whip",
+    "dur": 0.24
+   },
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.2,
+     "gain": 0.45
+    },
+    {
+     "name": "footsteps",
+     "at": 0.0,
+     "gain": 0.35
+    },
+    {
+     "name": "paper",
+     "at": 0.75,
+     "gain": 0.7
+    },
+    {
+     "name": "waves",
+     "at": 0,
+     "gain": 0.35
+    }
+   ]
+  },
+  {
+   "scene": "letter",
+   "at": "ultimatum:3-0.05",
+   "build": {
+    "view": "read",
+    "lines": [
+     [
+      "To Sayyid Khalid bin Barghash",
+      0.13,
+      60
+     ],
+     [
+      "Haul down your flag",
+      0.32,
+      86
+     ],
+     [
+      "and leave the palace",
+      0.41,
+      86
+     ],
+     [
+      "by 9 o'clock",
+      0.53,
+      128,
+      "#8e1c17"
+     ],
+     [
+      "27th August 1896",
+      0.66,
+      66
+     ]
+    ]
+   },
+   "sfx": [
+    {
+     "name": "paper",
+     "at": 0.08,
+     "gain": 1.0
+    }
+   ]
+  },
+  {
+   "scene": "letter",
+   "at": "ultimatum:7+0.45",
+   "build": {
+    "view": "watch",
+    "from": 8.86,
+    "to": 9.0
+   },
+   "params": {
+    "tick": 0.5
+   },
+   "sfx": [
+    {
+     "name": "ticks",
+     "at": 0,
+     "gain": 1.0
+    },
+    {
+     "name": "riser",
+     "at": 0.9,
+     "gain": 0.6
+    },
+    {
+     "name": "chime",
+     "at": "@refused-0.3",
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "scene": "gate",
+   "at": "refused-0.08",
+   "build": {
+    "view": "shut"
+   },
+   "params": {
+    "slamAt": "@refused:1"
+   },
+   "sfx": [
+    {
+     "name": "impact",
+     "at": "@refused:0",
+     "gain": 0.75
+    },
+    {
+     "name": "impact",
+     "at": "@refused:1",
+     "gain": 1.0
+    },
+    {
+     "name": "door_slam",
+     "at": "@refused:1",
+     "gain": 0.8
+    },
+    {
+     "name": "wind",
+     "at": 0,
+     "gain": 0.6
+    }
+   ]
+  },
+  {
+   "scene": "harbour",
+   "at": "bombard-0.18",
+   "build": {
+    "view": "broadside",
+    "sky": "gold",
+    "volleys": [
+     {
+      "t": "@bombard-0.08",
+      "ship": 0,
+      "gun": 2,
+      "to": [
+       -8,
+       12,
+       -14
+      ]
+     },
+     {
+      "t": "@bombard:1",
+      "ship": 0,
+      "gun": 4,
+      "to": [
+       20,
+       12,
+       -10
+      ]
+     },
+     {
+      "t": "@bombard:2",
+      "ship": 0,
+      "gun": 3,
+      "to": [
+       -30,
+       12,
+       -14
+      ]
+     },
+     {
+      "t": "@bombard:3-0.08",
+      "ship": 0,
+      "gun": 5,
+      "to": [
+       0,
+       14,
+       -14
+      ]
+     },
+     {
+      "t": "@bombard:3+0.12",
+      "ship": 0,
+      "gun": 6,
+      "to": [
+       -20,
+       12,
+       -14
+      ]
+     }
+    ]
+   },
+   "flashes": [
+    {
+     "at": "@bombard-0.08",
+     "k": 0.5
+    },
+    {
+     "at": "@bombard:3-0.08",
+     "k": 0.4
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cannon",
+     "at": "@bombard-0.08",
+     "gain": 1.0
+    },
+    {
+     "name": "cannon",
+     "at": "@bombard:1",
+     "gain": 0.7
+    },
+    {
+     "name": "cannon",
+     "at": "@bombard:2",
+     "gain": 0.75
+    },
+    {
+     "name": "cannon",
+     "at": "@bombard:3-0.08",
+     "gain": 1.0
+    },
+    {
+     "name": "cannon",
+     "at": "@bombard:3+0.12",
+     "gain": 0.8
+    },
+    {
+     "name": "waves",
+     "at": 0,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "scene": "harbour",
+   "at": "bombard:6-0.12",
+   "build": {
+    "view": "strike",
+    "sky": "gold",
+    "hits": [
+     {
+      "t": "@bombard:6+0.05",
+      "p": [
+       -8,
+       9,
+       -12
+      ],
+      "r": 9,
+      "power": 13
+     },
+     {
+      "t": "@bombard:7+0.1",
+      "p": [
+       24,
+       14,
+       8
+      ],
+      "r": 6,
+      "power": 9
+     },
+     {
+      "t": "@bombard:8+0.1",
+      "p": [
+       -46,
+       10,
+       -13
+      ],
+      "r": 8,
+      "power": 12
+     }
+    ]
+   },
+   "params": {
+    "flagFall": "@bombard:7"
+   },
+   "flashes": [
+    {
+     "at": "@bombard:6+0.05",
+     "k": 0.6
+    },
+    {
+     "at": "@bombard:7+0.1",
+     "k": 0.35
+    }
+   ],
+   "sfx": [
+    {
+     "name": "shell_whistle",
+     "at": -0.35,
+     "gain": 0.5
+    },
+    {
+     "name": "explosion",
+     "at": "@bombard:6+0.05",
+     "gain": 1.0
+    },
+    {
+     "name": "rubble",
+     "at": "@bombard:6+0.3",
+     "gain": 0.8
+    },
+    {
+     "name": "explosion",
+     "at": "@bombard:7+0.1",
+     "gain": 0.85
+    },
+    {
+     "name": "explosion",
+     "at": "@bombard:8+0.1",
+     "gain": 0.8
+    },
+    {
+     "name": "rubble",
+     "at": "@bombard:8+0.2",
+     "gain": 0.8
+    }
+   ]
+  },
+  {
+   "scene": "street",
+   "at": "bombard:11-0.05",
+   "build": {},
+   "transition": {
+    "type": "flash",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "name": "run",
+     "at": 0,
+     "gain": 1.0
+    },
+    {
+     "name": "explosion_far",
+     "at": 0.35,
+     "gain": 1.0
+    },
+    {
+     "name": "rubble",
+     "at": 0.5,
+     "gain": 0.45
+    }
+   ]
+  },
+  {
+   "scene": "throne",
+   "at": "toll+0.0",
+   "build": {
+    "view": "ruin"
+   },
+   "transition": {
+    "type": "smoke",
+    "dur": 0.6
+   },
+   "sfx": [
+    {
+     "name": "fire",
+     "at": 0,
+     "gain": 0.6
+    },
+    {
+     "name": "wind",
+     "at": 0,
+     "gain": 0.8
+    },
+    {
+     "name": "toll",
+     "at": "@toll:5",
+     "gain": 0.7
+    }
+   ]
+  },
+  {
+   "scene": "harbour",
+   "at": "over-0.12",
+   "build": {
+    "view": "after",
+    "sky": "storm",
+    "damaged": true,
+    "hits": [
+     {
+      "t": 0.55,
+      "p": [
+       -8,
+       9,
+       -12
+      ],
+      "r": 9,
+      "power": 13
+     },
+     {
+      "t": 1.05,
+      "p": [
+       24,
+       14,
+       8
+      ],
+      "r": 6,
+      "power": 9
+     },
+     {
+      "t": 1.5,
+      "p": [
+       -46,
+       10,
+       -13
+      ],
+      "r": 8,
+      "power": 12
+     }
+    ]
+   },
+   "transition": {
+    "type": "fade",
+    "dur": 0.5
+   },
+   "sfx": [
+    {
+     "name": "fire",
+     "at": 0,
+     "gain": 0.35
+    },
+    {
+     "name": "waves",
+     "at": 0,
+     "gain": 0.7
+    },
+    {
+     "name": "ticks",
+     "at": 0.2,
+     "gain": 0.45
+    },
+    {
+     "name": "wind",
+     "at": 0,
+     "gain": 0.4
+    }
+   ]
+  },
+  {
+   "scene": "book",
+   "at": "reveal-0.12",
+   "build": {
+    "left": "Forgotten",
+    "right": "Chapters",
+    "sub": [
+     "Zanzibar",
+     "1896"
+    ]
+   },
+   "transition": {
+    "type": "smoke",
+    "dur": 0.5
+   },
+   "sfx": [
+    {
+     "name": "impact",
+     "at": 0,
+     "gain": 0.5
+    },
+    {
+     "name": "paper",
+     "at": "@reveal:end+0.1",
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "scene": "gun",
+   "at": "end-0.6",
+   "build": {
+    "fireAt": 0.45,
+    "impact": 0.6
+   },
+   "loopIn": true,
+   "transition": {
+    "type": "zoom",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": -0.2,
+     "gain": 0.7
+    },
+    {
+     "name": "riser_short",
+     "at": -0.1,
+     "gain": 0.5
+    },
+    {
+     "name": "waves",
+     "at": 0,
+     "gain": 0.35
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "at": 0.5,
+   "until": "hook2:3",
+   "y": 270,
+   "lines": [
+    {
+     "t": "THE",
+     "size": 84
+    },
+    {
+     "t": "SHORTEST",
+     "size": 148,
+     "hot": true
+    },
+    {
+     "t": "WAR",
+     "size": 190,
+     "hot": true
+    },
+    {
+     "t": "IN HISTORY",
+     "size": 106
+    }
+   ]
+  },
+  {
+   "kind": "place",
+   "at": "place:6-0.05",
+   "until": "death+0.05",
+   "y": 290,
+   "lines": [
+    {
+     "t": "ZANZIBAR"
+    },
+    {
+     "t": "1896"
+    }
+   ]
+  },
+  {
+   "kind": "slam",
+   "at": "refused:0",
+   "until": "bombard-0.2",
+   "y": 300,
+   "lines": [
+    {
+     "t": "HE",
+     "size": 230,
+     "at": 0
+    },
+    {
+     "t": "REFUSED",
+     "size": 172,
+     "at": "@refused:1",
+     "hot": true
+    }
+   ]
+  },
+  {
+   "kind": "dial",
+   "at": "over+0.05",
+   "until": "over:9+0.05",
+   "y": 250,
+   "hour": 9,
+   "minutes": 50,
+   "sweep": 3.9
+  },
+  {
+   "kind": "title",
+   "at": "over:9+0.05",
+   "until": "reveal:3-0.1",
+   "y": 290,
+   "lines": [
+    {
+     "t": "LESS THAN",
+     "size": 128
+    },
+    {
+     "t": "ONE HOUR",
+     "size": 164,
+     "hot": true
+    }
+   ]
+  },
+  {
+   "kind": "title",
+   "at": "reveal:3-0.08",
+   "until": "reveal:end+0.55",
+   "y": 250,
+   "lines": [
+    {
+     "t": "THE SHORTEST",
+     "size": 106,
+     "at": 0
+    },
+    {
+     "t": "RECORDED",
+     "size": 150,
+     "at": "@reveal:4",
+     "hot": true
+    },
+    {
+     "t": "WAR",
+     "size": 200,
+     "at": "@reveal:5",
+     "hot": true
+    }
+   ]
+  }
+ ],
+ "music": {
+  "bpm": 104,
+  "root": 38,
+  "seed": 7,
+  "intensity": [
+   [
+    0,
+    0.55
+   ],
+   [
+    "hook3:end",
+    0.4
+   ],
+   [
+    "place",
+    0.35
+   ],
+   [
+    "death",
+    0.2
+   ],
+   [
+    "khalid",
+    0.35
+   ],
+   [
+    "khalid:end",
+    0.5
+   ],
+   [
+    "empire",
+    0.45
+   ],
+   [
+    "ultimatum",
+    0.5
+   ],
+   [
+    "refused-0.35",
+    0.8
+   ],
+   [
+    "bombard-0.15",
+    1.0
+   ],
+   [
+    "bombard:end",
+    1.0
+   ],
+   [
+    "toll+0.2",
+    0.18
+   ],
+   [
+    "over",
+    0.35
+   ],
+   [
+    "reveal-0.1",
+    0.75
+   ],
+   [
+    "reveal:end",
+    0.6
+   ],
+   [
+    "end",
+    0.5
+   ]
+  ],
+  "silence": [
+   [
+    "refused-0.3",
+    "bombard-0.12"
+   ]
+  ]
+ },
+ "mix": {
+  "music": 0.5,
+  "sfx": 0.75,
+  "voice": 1.0,
+  "duckMusic": 0.55,
+  "duckSfx": 0.35
+ },
+ "thumbnail": {
+  "time": 0.78,
+  "shot": {
+   "scene": "harbour",
+   "build": {
+    "view": "strike",
+    "sky": "gold",
+    "hits": [
+     {
+      "t": 0.55,
+      "p": [
+       -8,
+       9,
+       -12
+      ],
+      "r": 9,
+      "power": 13
+     },
+     {
+      "t": 0.8,
+      "p": [
+       24,
+       14,
+       8
+      ],
+      "r": 6,
+      "power": 9
+     }
+    ],
+    "exposure": 1.35
+   },
+   "params": {}
+  },
+  "lines": [
+   {
+    "t": "THIS WAR LASTED",
+    "size": 86
+   },
+   {
+    "t": "LESS THAN",
+    "size": 136,
+    "hot": true
+   },
+   {
+    "t": "AN HOUR",
+    "size": 172,
+    "hot": true
+   }
+  ],
+  "y": 215
+ }
+}

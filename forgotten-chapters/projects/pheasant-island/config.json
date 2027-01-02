@@ -1,0 +1,930 @@
+{
+ "topic": "Pheasant Island",
+ "template": "soothing-history",
+ "explicit": true,
+ "episode": 5,
+ "slug": "pheasant-island",
+ "title": "The Island That Changes Hands Every 6 Months",
+ "voice": {
+  "engine": "recorded",
+  "file": "assets/voices/pheasant-island_clyde.mp3",
+  "tone": "human",
+  "credit": "ElevenLabs, voice Clyde (wyWA56cQNU2KqUW4eCsI), model eleven_v4"
+ },
+ "lead": 0.12,
+ "duration": {
+  "min": 38,
+  "max": 43,
+  "tail": 2.95
+ },
+ "pace": {
+  "min": 130,
+  "max": 158
+ },
+ "narration": [
+  {
+   "id": "hook",
+   "text": "Every six fucking months, France hands this tiny island over to Spain.",
+   "pause": 0,
+   "emphasis": [
+    "six",
+    "months,",
+    "France",
+    "Spain."
+   ]
+  },
+  {
+   "id": "back",
+   "text": "And six months later… Spain gives the fucking thing right back.",
+   "pause": 0,
+   "emphasis": [
+    "Spain",
+    "right",
+    "back."
+   ]
+  },
+  {
+   "id": "why",
+   "text": "But why?",
+   "pause": 0,
+   "emphasis": [
+    "why?"
+   ]
+  },
+  {
+   "id": "wtf",
+   "text": "What the actual fuck?",
+   "pause": 0,
+   "emphasis": [
+    "fuck?"
+   ]
+  },
+  {
+   "id": "isle",
+   "text": "This is Pheasant Island, sat in the middle of a fucking river between France and Spain.",
+   "pause": 0,
+   "emphasis": [
+    "Pheasant",
+    "Island,",
+    "France",
+    "Spain."
+   ]
+  },
+  {
+   "id": "treaty",
+   "text": "In 1659, they met here to sign a peace treaty, after decades of kicking the shit out of each other.",
+   "pause": 0,
+   "emphasis": [
+    "1659,",
+    "treaty,",
+    "shit"
+   ],
+   "say": "In sixteen fifty nine, they met here to sign a peace treaty, after decades of kicking the shit out of each other.",
+   "spokenCounts": {
+    "1659,": 3
+   }
+  },
+  {
+   "id": "share",
+   "text": "Today, they share it… like divorced parents with a fucking dog.",
+   "pause": 0,
+   "emphasis": [
+    "share",
+    "it…",
+    "dog."
+   ]
+  },
+  {
+   "id": "feb",
+   "text": "Spain gets it February to July.",
+   "pause": 0,
+   "emphasis": [
+    "Spain",
+    "February",
+    "July."
+   ],
+   "captionY": 1470
+  },
+  {
+   "id": "aug",
+   "text": "France gets it August to fucking January.",
+   "pause": 0,
+   "emphasis": [
+    "France",
+    "August",
+    "January."
+   ],
+   "captionY": 1470
+  },
+  {
+   "id": "strange",
+   "text": "And the strangest part?",
+   "pause": 0,
+   "emphasis": [
+    "strangest"
+   ]
+  },
+  {
+   "id": "nobody",
+   "text": "Nobody fucking lives there.",
+   "pause": 0,
+   "emphasis": [
+    "Nobody"
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "scene": "isle",
+   "at": 0,
+   "build": {
+    "act": "now"
+   },
+   "params": {
+    "view": "hook",
+    "flip": [
+     "@hook:3-0.55",
+     0.5
+    ],
+    "swap": "@hook:11-0.12"
+   },
+   "sfx": [
+    {
+     "name": "river",
+     "at": 0,
+     "gain": 0.5
+    },
+    {
+     "name": "songbirds",
+     "at": 0,
+     "gain": 0.35
+    },
+    {
+     "name": "flag_flap",
+     "at": 0,
+     "gain": 0.4
+    },
+    {
+     "name": "cal_flip",
+     "at": "@hook:3-0.55",
+     "gain": 0.6,
+     "n": 6,
+     "every": 0.5
+    },
+    {
+     "name": "sparkle",
+     "at": "@hook:11-0.15",
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "scene": "isle",
+   "at": "back-0.12",
+   "build": {
+    "act": "now"
+   },
+   "params": {
+    "view": "back",
+    "flip": [
+     "@back:1",
+     0.2
+    ],
+    "swap": "@back:9-0.1"
+   },
+   "sfx": [
+    {
+     "name": "river",
+     "at": 0,
+     "gain": 0.5
+    },
+    {
+     "name": "songbirds",
+     "at": 0,
+     "gain": 0.35
+    },
+    {
+     "name": "flag_flap",
+     "at": 0,
+     "gain": 0.4
+    },
+    {
+     "name": "cal_flip",
+     "at": "@back:1",
+     "gain": 0.6,
+     "n": 6,
+     "every": 0.2
+    },
+    {
+     "name": "sparkle",
+     "at": "@back:9-0.1",
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "scene": "isle",
+   "at": "why-0.2",
+   "build": {
+    "act": "now"
+   },
+   "params": {
+    "view": "why",
+    "pop": "@why:1-0.08"
+   },
+   "sfx": [
+    {
+     "name": "river",
+     "at": 0,
+     "gain": 0.28
+    },
+    {
+     "name": "songbirds",
+     "at": 0,
+     "gain": 0.12
+    },
+    {
+     "name": "air",
+     "at": 0,
+     "gain": 0.35
+    },
+    {
+     "name": "chime",
+     "at": "@why:1-0.08",
+     "gain": 0.4
+    }
+   ]
+  },
+  {
+   "scene": "isle",
+   "at": "wtf-0.1",
+   "build": {
+    "act": "now"
+   },
+   "params": {
+    "view": "wtf"
+   },
+   "sfx": [
+    {
+     "name": "river",
+     "at": 0,
+     "gain": 0.35
+    },
+    {
+     "name": "songbirds",
+     "at": 0,
+     "gain": 0.1
+    },
+    {
+     "name": "quack",
+     "at": "@wtf:end+0.12",
+     "gain": 0.6
+    }
+   ]
+  },
+  {
+   "scene": "europe",
+   "at": "isle-0.15",
+   "build": {},
+   "params": {
+    "pin": "@isle:2"
+   },
+   "sfx": [
+    {
+     "name": "map_slide",
+     "at": 0,
+     "gain": 0.5
+    },
+    {
+     "name": "air",
+     "at": 1.1,
+     "gain": 0.4
+    },
+    {
+     "name": "soft_mark",
+     "at": "@isle:2",
+     "gain": 0.45,
+     "f": 523
+    }
+   ],
+   "transition": {
+    "type": "zoom",
+    "dur": 0.3
+   }
+  },
+  {
+   "scene": "isle",
+   "at": "isle:8-0.1",
+   "build": {
+    "act": "now"
+   },
+   "params": {
+    "view": "between",
+    "fr": "@isle:13-0.05",
+    "es": "@isle:15-0.05"
+   },
+   "sfx": [
+    {
+     "name": "river",
+     "at": 0,
+     "gain": 0.5
+    },
+    {
+     "name": "songbirds",
+     "at": 0,
+     "gain": 0.35
+    },
+    {
+     "name": "whoosh",
+     "at": -0.15,
+     "gain": 0.25
+    },
+    {
+     "name": "soft_mark",
+     "at": "@isle:13",
+     "gain": 0.4,
+     "f": 392
+    },
+    {
+     "name": "soft_mark",
+     "at": "@isle:15",
+     "gain": 0.4,
+     "f": 330
+    }
+   ],
+   "transition": {
+    "type": "zoom",
+    "dur": 0.3
+   }
+  },
+  {
+   "scene": "isle",
+   "at": "treaty-0.18",
+   "build": {
+    "act": "1659"
+   },
+   "params": {
+    "view": "arrive"
+   },
+   "sfx": [
+    {
+     "name": "river",
+     "at": 0,
+     "gain": 0.4
+    },
+    {
+     "name": "songbirds",
+     "at": 0,
+     "gain": 0.3
+    },
+    {
+     "name": "grass_steps",
+     "at": 0,
+     "gain": 0.3
+    },
+    {
+     "name": "paper",
+     "at": -0.05,
+     "gain": 0.5
+    }
+   ],
+   "transition": {
+    "type": "smoke",
+    "dur": 0.45
+   }
+  },
+  {
+   "scene": "treaty",
+   "at": "treaty:5+0.05",
+   "build": {
+    "act": "table"
+   },
+   "params": {
+    "view": "sign"
+   },
+   "sfx": [
+    {
+     "name": "river",
+     "at": 0,
+     "gain": 0.15
+    },
+    {
+     "name": "songbirds",
+     "at": 0,
+     "gain": 0.2
+    },
+    {
+     "name": "quill",
+     "at": 0.05,
+     "gain": 0.6,
+     "len": 1.15
+    }
+   ]
+  },
+  {
+   "scene": "treaty",
+   "at": "treaty:10-0.1",
+   "build": {
+    "act": "table"
+   },
+   "params": {
+    "view": "kick",
+    "kick": "@treaty:13+0.06"
+   },
+   "sfx": [
+    {
+     "name": "river",
+     "at": 0,
+     "gain": 0.15
+    },
+    {
+     "name": "songbirds",
+     "at": 0,
+     "gain": 0.15
+    },
+    {
+     "name": "shin_kick",
+     "at": "@treaty:13+0.06",
+     "gain": 0.8
+    },
+    {
+     "name": "boing",
+     "at": "@treaty:13+0.2",
+     "gain": 0.25
+    }
+   ]
+  },
+  {
+   "scene": "treaty",
+   "at": "treaty:18-0.05",
+   "build": {
+    "act": "table"
+   },
+   "params": {
+    "view": "seal",
+    "hit": "@treaty:end-0.1"
+   },
+   "sfx": [
+    {
+     "name": "river",
+     "at": 0,
+     "gain": 0.12
+    },
+    {
+     "name": "songbirds",
+     "at": 0,
+     "gain": 0.15
+    },
+    {
+     "name": "wax_stamp",
+     "at": "@treaty:end-0.1",
+     "gain": 0.95
+    }
+   ]
+  },
+  {
+   "scene": "isle",
+   "at": "share-0.15",
+   "build": {
+    "act": "now"
+   },
+   "params": {
+    "view": "share",
+    "link": "@share:1",
+    "dog": "@share:5-0.05"
+   },
+   "sfx": [
+    {
+     "name": "river",
+     "at": 0,
+     "gain": 0.5
+    },
+    {
+     "name": "songbirds",
+     "at": 0,
+     "gain": 0.35
+    },
+    {
+     "name": "flag_flap",
+     "at": 0,
+     "gain": 0.35
+    },
+    {
+     "name": "sparkle",
+     "at": "@share:1",
+     "gain": 0.4
+    },
+    {
+     "name": "woof",
+     "at": "@share:end+0.03",
+     "gain": 0.5
+    }
+   ],
+   "transition": {
+    "type": "smoke",
+    "dur": 0.4
+   }
+  },
+  {
+   "scene": "isle",
+   "at": "feb-0.12",
+   "build": {
+    "act": "now"
+   },
+   "params": {
+    "view": "ring",
+    "es": [
+     "@feb",
+     "@feb:end"
+    ],
+    "fr": [
+     "@aug",
+     "@aug:end"
+    ],
+    "mid": "@aug-0.1"
+   },
+   "sfx": [
+    {
+     "name": "river",
+     "at": 0,
+     "gain": 0.35
+    },
+    {
+     "name": "songbirds",
+     "at": 0,
+     "gain": 0.3
+    },
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.22
+    },
+    {
+     "name": "soft_mark",
+     "at": "@feb:3",
+     "gain": 0.4,
+     "f": 330
+    },
+    {
+     "name": "soft_mark",
+     "at": "@aug:3",
+     "gain": 0.4,
+     "f": 392
+    }
+   ],
+   "transition": {
+    "type": "whip",
+    "dur": 0.24
+   }
+  },
+  {
+   "scene": "isle",
+   "at": "strange-0.15",
+   "build": {
+    "act": "now"
+   },
+   "params": {
+    "view": "lower"
+   },
+   "sfx": [
+    {
+     "name": "river",
+     "at": 0,
+     "gain": 0.5
+    },
+    {
+     "name": "songbirds",
+     "at": 0,
+     "gain": 0.3
+    },
+    {
+     "name": "air",
+     "at": 0,
+     "gain": 0.35
+    }
+   ],
+   "transition": {
+    "type": "fade",
+    "dur": 0.3
+   }
+  },
+  {
+   "scene": "isle",
+   "at": "nobody-0.12",
+   "build": {
+    "act": "now"
+   },
+   "params": {
+    "view": "empty",
+    "count": "@nobody:3"
+   },
+   "sfx": [
+    {
+     "name": "river",
+     "at": 0,
+     "gain": 0.5
+    },
+    {
+     "name": "songbirds",
+     "at": 0,
+     "gain": 0.35
+    },
+    {
+     "name": "score_roll",
+     "at": "@nobody:1",
+     "gain": 0.25,
+     "n": 9
+    },
+    {
+     "name": "quack",
+     "at": "@nobody:end+0.42",
+     "gain": 0.65,
+     "n": 2
+    }
+   ]
+  },
+  {
+   "scene": "isle",
+   "at": "end-1.65",
+   "build": {
+    "act": "now"
+   },
+   "params": {
+    "view": "hook",
+    "loop": true
+   },
+   "sfx": [
+    {
+     "name": "river",
+     "at": 0,
+     "gain": 0.5
+    },
+    {
+     "name": "songbirds",
+     "at": 0,
+     "gain": 0.35
+    },
+    {
+     "name": "whoosh",
+     "at": -0.1,
+     "gain": 0.2
+    },
+    {
+     "name": "flag_flap",
+     "at": 0,
+     "gain": 0.4
+    }
+   ],
+   "loopIn": true,
+   "transition": {
+    "type": "whip",
+    "dur": 0.24
+   }
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "at": "hook:1-0.05",
+   "until": "back-0.15",
+   "y": 165,
+   "lines": [
+    {
+     "t": "EVERY",
+     "size": 92,
+     "at": 0,
+     "color": "#fff6e2"
+    },
+    {
+     "t": "6 MONTHS",
+     "size": 138,
+     "at": 0.12,
+     "color": "#ffd05a"
+    }
+   ]
+  },
+  {
+   "kind": "title",
+   "at": "back-0.02",
+   "until": "why-0.25",
+   "y": 185,
+   "lines": [
+    {
+     "t": "AND BACK AGAIN",
+     "size": 92,
+     "at": 0,
+     "color": "#ffd05a"
+    }
+   ]
+  },
+  {
+   "kind": "title",
+   "at": "why:1-0.05",
+   "until": "wtf-0.15",
+   "y": 150,
+   "lines": [
+    {
+     "t": "BUT WHY?",
+     "size": 150,
+     "at": 0,
+     "color": "#ffd05a"
+    }
+   ]
+  },
+  {
+   "kind": "title",
+   "at": "isle:2",
+   "until": "isle:8-0.15",
+   "y": 190,
+   "lines": [
+    {
+     "t": "PHEASANT",
+     "size": 104,
+     "at": 0,
+     "color": "#ffd05a"
+    },
+    {
+     "t": "ISLAND",
+     "size": 104,
+     "at": 0.35,
+     "color": "#ffd05a"
+    }
+   ]
+  },
+  {
+   "kind": "title",
+   "at": "treaty:1",
+   "until": "treaty:5",
+   "y": 170,
+   "lines": [
+    {
+     "t": "1659",
+     "size": 170,
+     "at": 0,
+     "color": "#ffd05a"
+    },
+    {
+     "t": "TREATY OF THE PYRENEES",
+     "size": 62,
+     "at": 0.3,
+     "color": "#fff6e2"
+    }
+   ]
+  },
+  {
+   "kind": "title",
+   "at": "share:2",
+   "until": "feb-0.2",
+   "y": 130,
+   "lines": [
+    {
+     "t": "SHARED",
+     "size": 118,
+     "at": 0,
+     "color": "#ffd05a"
+    },
+    {
+     "t": "OWNERSHIP",
+     "size": 118,
+     "at": 0.2,
+     "color": "#ffd05a"
+    }
+   ]
+  },
+  {
+   "kind": "title",
+   "at": "feb",
+   "until": "aug-0.15",
+   "y": 150,
+   "lines": [
+    {
+     "t": "SPAIN",
+     "size": 130,
+     "at": 0,
+     "color": "#ff5b4d"
+    },
+    {
+     "t": "FEB 1 – JUL 31",
+     "size": 84,
+     "at": "@feb:3",
+     "color": "#fff6e2"
+    }
+   ]
+  },
+  {
+   "kind": "title",
+   "at": "aug",
+   "until": "strange-0.2",
+   "y": 150,
+   "lines": [
+    {
+     "t": "FRANCE",
+     "size": 130,
+     "at": 0,
+     "color": "#6fa8ff"
+    },
+    {
+     "t": "AUG 1 – JAN 31",
+     "size": 84,
+     "at": "@aug:3",
+     "color": "#fff6e2"
+    }
+   ]
+  },
+  {
+   "kind": "counter",
+   "at": "nobody",
+   "until": "end-1.75",
+   "y": 215,
+   "label": "POPULATION:",
+   "from": 9,
+   "to": 0,
+   "lines": [
+    {
+     "t": "0",
+     "at": "@nobody:3"
+    }
+   ]
+  }
+ ],
+ "music": {
+  "bpm": 72,
+  "sections": [
+   [
+    0,
+    "playful"
+   ],
+   [
+    "why-0.1",
+    "mystery"
+   ],
+   [
+    "isle-0.15",
+    "curious"
+   ],
+   [
+    "treaty-0.18",
+    "warm"
+   ],
+   [
+    "share-0.15",
+    "playful"
+   ],
+   [
+    "strange-0.15",
+    "sly"
+   ],
+   [
+    "end-1.65",
+    "playful"
+   ]
+  ],
+  "silence": [
+   [
+    "why:end+0.05",
+    "isle-0.3"
+   ],
+   [
+    "nobody:end-0.05",
+    "end-1.7"
+   ]
+  ]
+ },
+ "mix": {
+  "sfx": 0.5
+ },
+ "thumbnail": {
+  "time": 1.0,
+  "kind": "title",
+  "y": 110,
+  "shot": {
+   "scene": "isle",
+   "build": {
+    "act": "now"
+   },
+   "params": {
+    "view": "thumb"
+   }
+  },
+  "lines": [
+   {
+    "t": "THIS ISLAND",
+    "size": 112,
+    "at": 0,
+    "color": "#fff6e2"
+   },
+   {
+    "t": "CHANGES COUNTRY",
+    "size": 80,
+    "at": 0.05,
+    "color": "#ffd05a"
+   },
+   {
+    "t": "EVERY 6 MONTHS",
+    "size": 88,
+    "at": 0.1,
+    "color": "#ffd05a"
+   }
+  ]
+ }
+}
