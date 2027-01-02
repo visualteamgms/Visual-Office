@@ -888,35 +888,53 @@
   }
  },
  "music": {
-  "bpm": 66,
+  "style": "epic",
+  "bpm": 128,
+  "seed": 8,
   "sections": [
    [
     0,
-    "pompeii"
+    "ignite"
+   ],
+   [
+    "look:8-0.1",
+    "blast"
+   ],
+   [
+    "pomp-0.35",
+    "march"
    ],
    [
     "next-0.15",
-    "mystery"
+    "choice"
    ],
    [
     "stones-0.25",
-    "ashfall"
+    "assault"
    ],
    [
     "inst:2-0.08",
-    "hearth"
+    "hide"
    ],
    [
     "mist:5-0.06",
-    "dread"
+    "choice"
+   ],
+   [
+    "roofs-0.25",
+    "assault"
+   ],
+   [
+    "worse:3-0.1",
+    "run"
+   ],
+   [
+    "morn:2-0.1",
+    "doom"
    ],
    [
     "so-0.72",
-    "mystery"
-   ],
-   [
-    "so",
-    "pompeii"
+    "question"
    ]
   ],
   "silence": [
@@ -927,7 +945,9 @@
   ]
  },
  "mix": {
-  "sfx": 0.55
+  "sfx": 0.5,
+  "music": 0.42,
+  "duckMusic": 0.72
  },
  "thumbnail": {
   "time": 1.0,

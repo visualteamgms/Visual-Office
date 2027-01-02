@@ -524,7 +524,7 @@ def run_mix(tl, cfg, out: Path):
         a = int(c["t"] * SR)
         if a < 0: y = y[-a:]; a = 0
         sfx[a:a + len(y)] += (y * c.get("gain", 1))[:len(sfx) - a]
-    sfx = sfx[:N]; music = (__import__("soothing") if tl["music"].get("style") == "soothing" else sys.modules[__name__]).score(tl["music"], D); music = music / np.abs(music).max() * .9; sf.write(out / "music.wav", music, SR, subtype="PCM_24"); sf.write(out / "sfx_mix.wav", sfx * .5, SR, subtype="PCM_24")
+    sfx = sfx[:N]; music = (__import__(tl["music"]["style"]) if tl["music"].get("style") in ("soothing", "epic") else sys.modules[__name__]).score(tl["music"], D); music = music / np.abs(music).max() * .9; sf.write(out / "music.wav", music, SR, subtype="PCM_24"); sf.write(out / "sfx_mix.wav", sfx * .5, SR, subtype="PCM_24")
     m = music * mx["music"] * (1 - mx["duckMusic"] * duck)[:, None] + np.tanh(sfx * mx["sfx"]) * (1 - mx["duckSfx"] * duck)[:, None]
     m = m - .30 * np.stack([sosfilt(butter(1, [900, 3500], "bp", fs=SR, output="sos"), m[:, c]) for c in (0, 1)], 1) * duck[:, None]  # carve room for speech
     y = m + (reverb(voice, .5, 5000, .05, 30)[:N] * .82) * mx["voice"]; e = int(.012 * SR); y[:e] *= np.linspace(0, 1, e)[:, None]; y[-e:] *= np.linspace(1, 0, e)[:, None]

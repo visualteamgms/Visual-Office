@@ -30,6 +30,8 @@ A style lives in `templates/<name>.json`. A project that says `"template": "soot
 
 The soothing score is composed by `pipeline/soothing.py` from moods placed on story beats: `"music": {"sections": [[0, "mystery"], ["reveal", "still"], ["battle", "motion"], ["end-8", "finale"]]}`. Moods: `mystery still warm curious motion wistful finale`. It is played by FluidSynth (`sudo apt-get install fluidsynth fluid-soundfont-gm`).
 
+For a tense, driving score instead, use `"music": {"style": "epic", "bpm": 128, "sections": [[0, "ignite"], ["boom", "blast"], ...]}` (`pipeline/epic.py`): string pulse, war drums, low brass and choir, one steady tempo that loops. Moods: `ignite blast march choice assault hide run doom question`. Louder music needs a deeper dip under the voice, e.g. `"mix": {"music": 0.42, "duckMusic": 0.72}`.
+
 ## Making a new video
 
 Everything is in `projects/<slug>/config.json`:
